@@ -242,6 +242,8 @@ test("every route has an explicit canonical, meaningful metadata and one main he
     );
     assert.equal(doc.querySelectorAll("h1").length, 1, page);
     assert.equal(doc.querySelectorAll("main#main").length, 1, page);
+    assert.equal(attr(doc.querySelector("main#main"), "tabindex"), "-1", page);
+    assert.equal(attr(doc.querySelector(".skip-link"), "href"), "#main", page);
   }
 });
 

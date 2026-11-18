@@ -97,7 +97,7 @@ h3 {
 }
 
 .skip-link {
-  position: fixed;
+  position: absolute;
   top: 0.75rem;
   left: 0.75rem;
   z-index: 100;
@@ -106,11 +106,23 @@ h3 {
   color: var(--ink);
   font-weight: 800;
   transform: translateY(-150%);
-  transition: transform 180ms ease;
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  position: relative;
+  display: block;
+  top: auto;
+  left: auto;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0.75rem 1rem;
+  transform: none;
+}
+
+/* A focused skip link gets its own row, including when reached after scrolling. */
+.skip-link:focus ~ .site-header {
+  position: relative;
+  top: auto;
 }
 
 .section-shell,

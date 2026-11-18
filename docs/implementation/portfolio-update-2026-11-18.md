@@ -211,3 +211,9 @@ The real local NLWebAgent fixture used a scripted provider with zero model calls
 External checks verified all seven public source revisions and 43 of 44 linked destinations after a successful Mars retry. LinkedIn returned HTTP 999 and remains inconclusive. General resume facts and dates were retained while its project claims were corrected; targeted variants remain optional and absent.
 
 Individual repository repairs, new model training/studies, additional application features and targeted resume variants remain deferred as requested. Final GitHub Pages deployment verification follows the source commit and is recorded separately from local checks.
+
+### User-reported mobile correction
+
+The first browser pass checked that the skip link was visible and functional but missed its focused-state overlap with the header. The owner identified this after initial publication. The correction places the focused link in its own flow row, temporarily unsticks the header, and makes main a native focus target. All 13 routes pass 91 focus/activation/from-scroll cases at 280, 320, 360, 375, 390, 414 and 768 px; no-JavaScript focus transfer also passes. The updated route/contrast checks share the corrected artifact fingerprint. Evidence: `reports/portfolio-update-2026-11-18/browser-proof-skip-link-fix.json`.
+
+Future acceptance must check focused controls for actual overlap with navigation and headings, including after scrolling; visibility or lack of horizontal overflow alone is insufficient.

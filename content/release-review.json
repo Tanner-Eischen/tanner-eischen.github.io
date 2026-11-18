@@ -12,9 +12,9 @@
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "52 direct route/viewport checks, keyboard controls, no-JavaScript reading, download, source wrapping and computed text contrast passed.",
-      "evidence": "reports/portfolio-update-2026-11-18/browser-proof.json",
-      "evidence_sha256": "bbb4cf117ea72528823458a367352062b0c5a7af0216a3bb4f19a445573cf191"
+      "reason": "Corrected user-reported focused skip-link overlap. 91 focus, activation and scroll checks across 13 pages at 280–768 px, 52 route and viewport checks, and contrast checks pass, including no-JavaScript focus transfer.",
+      "evidence": "reports/portfolio-update-2026-11-18/browser-proof-skip-link-fix.json",
+      "evidence_sha256": "9bc0ba2966a7088e07de2ac5d069de17040f42226f27d3a08e2eb6627391be64"
     },
     {
       "id": "publication-approval",

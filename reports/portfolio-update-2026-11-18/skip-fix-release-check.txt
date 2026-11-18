@@ -1,0 +1,353 @@
+
+> tanner-eischen-portfolio@1.0.0 check:release
+> npm run check && node scripts/check-content.mjs --release
+
+
+> tanner-eischen-portfolio@1.0.0 check
+> npm run format:check && npm run check:cards && npm run lint:html && npm run lint:links && npm run lint:js && npm run lint:content && npm run test:content && npm run test:site && npm run test:http && npm run build && npm run check:built && npm run check:http
+
+
+> tanner-eischen-portfolio@1.0.0 format:check
+> prettier --check --no-error-on-unmatched-pattern index.html "case-studies/**/*.html" "for/**/*.html" "projects/**/*.html" "scientific-software/**/*.html" "ai-evaluation/**/*.html" css/style.css js/custom.js README.md "scripts/*.mjs" "content/*.json" ".github/workflows/pages.yml"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> tanner-eischen-portfolio@1.0.0 check:cards
+> node scripts/render-cards.mjs --check
+
+Shared cards agree across 4 pages.
+
+> tanner-eischen-portfolio@1.0.0 lint:html
+> node scripts/check-html.mjs
+
+Validated HTML, landmarks, metadata and image declarations across 13 source pages.
+
+> tanner-eischen-portfolio@1.0.0 lint:links
+> node scripts/check-links.mjs
+
+Checked 383 references across 13 source HTML pages, including CSS dependencies.
+
+> tanner-eischen-portfolio@1.0.0 lint:js
+> node --check js/custom.js
+
+
+> tanner-eischen-portfolio@1.0.0 lint:content
+> node scripts/check-content.mjs
+
+Validated 54 claims and 7 project records; WHU counts independently recomputed.
+
+> tanner-eischen-portfolio@1.0.0 test:content
+> node --test scripts/check-content.test.mjs
+
+TAP version 13
+# Subtest: current content validates
+ok 1 - current content validates
+  ---
+  duration_ms: 193.8066
+  type: 'test'
+  ...
+# Subtest: a pending publication gate still holds a valid release
+ok 2 - a pending publication gate still holds a valid release
+  ---
+  duration_ms: 1049.5372
+  type: 'test'
+  ...
+# Subtest: changed source evidence is rejected
+ok 3 - changed source evidence is rejected
+  ---
+  duration_ms: 1038.656
+  type: 'test'
+  ...
+# Subtest: metric without unit or scientific scope fails schema
+ok 4 - metric without unit or scientific scope fails schema
+  ---
+  duration_ms: 298.004
+  type: 'test'
+  ...
+# Subtest: invented metric cannot be detached from its source
+ok 5 - invented metric cannot be detached from its source
+  ---
+  duration_ms: 1102.2079
+  type: 'test'
+  ...
+# Subtest: quantitative claim cannot drop all metric records
+ok 6 - quantitative claim cannot drop all metric records
+  ---
+  duration_ms: 283.0407
+  type: 'test'
+  ...
+# Subtest: held credential wording cannot silently return
+ok 7 - held credential wording cannot silently return
+  ---
+  duration_ms: 1117.8575
+  type: 'test'
+  ...
+# Subtest: private source cannot become a public source link
+ok 8 - private source cannot become a public source link
+  ---
+  duration_ms: 1067.5636
+  type: 'test'
+  ...
+# Subtest: planned evidence cannot establish completed work
+ok 9 - planned evidence cannot establish completed work
+  ---
+  duration_ms: 1074.4049
+  type: 'test'
+  ...
+# Subtest: imported packet download cannot silently change
+ok 10 - imported packet download cannot silently change
+  ---
+  duration_ms: 1035.5939
+  type: 'test'
+  ...
+# Subtest: per-image corruption is independently detected
+ok 11 - per-image corruption is independently detected
+  ---
+  duration_ms: 1002.4343
+  type: 'test'
+  ...
+# Subtest: required publication gates cannot be removed
+ok 12 - required publication gates cannot be removed
+  ---
+  duration_ms: 1017.8378
+  type: 'test'
+  ...
+# Subtest: API privacy ledger cannot be bypassed by changing a project badge
+ok 13 - API privacy ledger cannot be bypassed by changing a project badge
+  ---
+  duration_ms: 1063.6441
+  type: 'test'
+  ...
+# Subtest: sanitized showcase badge cannot expose the private raw repository
+ok 14 - sanitized showcase badge cannot expose the private raw repository
+  ---
+  duration_ms: 1114.2197
+  type: 'test'
+  ...
+# Subtest: held wording is blocked on secondary pages too
+ok 15 - held wording is blocked on secondary pages too
+  ---
+  duration_ms: 1035.5472
+  type: 'test'
+  ...
+# Subtest: duplicate handoffs cannot replace another required project
+ok 16 - duplicate handoffs cannot replace another required project
+  ---
+  duration_ms: 960.159
+  type: 'test'
+  ...
+# Subtest: a handoff cannot be filed under another project identity
+ok 17 - a handoff cannot be filed under another project identity
+  ---
+  duration_ms: 1026.8777
+  type: 'test'
+  ...
+# Subtest: new verification evidence cannot silently change
+ok 18 - new verification evidence cannot silently change
+  ---
+  duration_ms: 1004.3517
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16743.2933
+
+> tanner-eischen-portfolio@1.0.0 test:site
+> node --test scripts/site-files.test.mjs scripts/check-external.test.mjs scripts/portfolio-structure.test.mjs
+
+TAP version 13
+# Subtest: network classification retains auth, missing and inconclusive states
+ok 1 - network classification retains auth, missing and inconclusive states
+  ---
+  duration_ms: 1.9564
+  type: 'test'
+  ...
+# Subtest: the published page inventory preserves nine endpoints and adds exactly four
+ok 2 - the published page inventory preserves nine endpoints and adds exactly four
+  ---
+  duration_ms: 6.5295
+  type: 'test'
+  ...
+# Subtest: all four collections retain the prescribed 17-card placement order
+ok 3 - all four collections retain the prescribed 17-card placement order
+  ---
+  duration_ms: 321.7441
+  type: 'test'
+  ...
+# Subtest: every placement preserves the shared facts, bounded actions and real image
+ok 4 - every placement preserves the shared facts, bounded actions and real image
+  ---
+  duration_ms: 91.4735
+  type: 'test'
+  ...
+# Subtest: NLWebAgent is a homepage discovery link without becoming a seventh full card
+ok 5 - NLWebAgent is a homepage discovery link without becoming a seventh full card
+  ---
+  duration_ms: 20.1753
+  type: 'test'
+  ...
+# Subtest: the homepage has focus and experience before projects, with all six experience entries
+ok 6 - the homepage has focus and experience before projects, with all six experience entries
+  ---
+  duration_ms: 23.838
+  type: 'test'
+  ...
+# Subtest: focus pages lead with the experience appropriate to their audience
+ok 7 - focus pages lead with the experience appropriate to their audience
+  ---
+  duration_ms: 63.1185
+  type: 'test'
+  ...
+# Subtest: every route has an explicit canonical, meaningful metadata and one main heading
+ok 8 - every route has an explicit canonical, meaningful metadata and one main heading
+  ---
+  duration_ms: 261.202
+  type: 'test'
+  ...
+# Subtest: deep routes provide explicit home, focus, contact and actual resume navigation
+ok 9 - deep routes provide explicit home, focus, contact and actual resume navigation
+  ---
+  duration_ms: 173.5702
+  type: 'test'
+  ...
+# Subtest: nested routes, root paths, PDF fragments and imported CSS form one graph
+ok 10 - nested routes, root paths, PDF fragments and imported CSS form one graph
+  ---
+  duration_ms: 272.2872
+  type: 'test'
+  ...
+# Subtest: missing transitive CSS resource fails before publication
+ok 11 - missing transitive CSS resource fails before publication
+  ---
+  duration_ms: 58.569
+  type: 'test'
+  ...
+# Subtest: broken fragment on another page fails
+ok 12 - broken fragment on another page fails
+  ---
+  duration_ms: 56.5491
+  type: 'test'
+  ...
+# Subtest: encoded download paths and query strings resolve correctly
+ok 13 - encoded download paths and query strings resolve correctly
+  ---
+  duration_ms: 17.097
+  type: 'test'
+  ...
+# Subtest: HTML parsing recognizes single quotes, entities, srcset and object downloads
+ok 14 - HTML parsing recognizes single quotes, entities, srcset and object downloads
+  ---
+  duration_ms: 13.2579
+  type: 'test'
+  ...
+# Subtest: unsupported local schemes and traversal are rejected
+ok 15 - unsupported local schemes and traversal are rejected
+  ---
+  duration_ms: 13.2904
+  type: 'test'
+  ...
+# Subtest: a link cannot accidentally publish source or configuration files
+ok 16 - a link cannot accidentally publish source or configuration files
+  ---
+  duration_ms: 32.86
+  type: 'test'
+  ...
+# Subtest: hidden configuration is excluded even inside an asset directory
+ok 17 - hidden configuration is excluded even inside an asset directory
+  ---
+  duration_ms: 35.7995
+  type: 'test'
+  ...
+# Subtest: CSS import cycles terminate
+ok 18 - CSS import cycles terminate
+  ---
+  duration_ms: 88.3032
+  type: 'test'
+  ...
+# Subtest: built CSS and script entrypoints are content-versioned without changing reading links
+ok 19 - built CSS and script entrypoints are content-versioned without changing reading links
+  ---
+  duration_ms: 64.7782
+  type: 'test'
+  ...
+# Subtest: page discovery excludes docs, content and test workspaces
+ok 20 - page discovery excludes docs, content and test workspaces
+  ---
+  duration_ms: 18.9471
+  type: 'test'
+  ...
+# Subtest: focus pages are discovered and resolved through trailing-slash routes
+ok 21 - focus pages are discovered and resolved through trailing-slash routes
+  ---
+  duration_ms: 87.6984
+  type: 'test'
+  ...
+# Subtest: entrypoint values preserve escaped quotes and ampersands
+ok 22 - entrypoint values preserve escaped quotes and ampersands
+  ---
+  duration_ms: 42.818
+  type: 'test'
+  ...
+# Subtest: entrypoint versioning ignores comments and inline script text, and supports single quotes
+ok 23 - entrypoint versioning ignores comments and inline script text, and supports single quotes
+  ---
+  duration_ms: 31.0061
+  type: 'test'
+  ...
+# Subtest: a filesystem junction cannot expose resources outside the site
+ok 24 - a filesystem junction cannot expose resources outside the site
+  ---
+  duration_ms: 39.194
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1356.3084
+
+> tanner-eischen-portfolio@1.0.0 test:http
+> python -m unittest discover -s scripts -p test_verify_built_site.py
+
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.938s
+
+OK
+
+> tanner-eischen-portfolio@1.0.0 prebuild
+> npm run check:cards
+
+
+> tanner-eischen-portfolio@1.0.0 check:cards
+> node scripts/render-cards.mjs --check
+
+Shared cards agree across 4 pages.
+
+> tanner-eischen-portfolio@1.0.0 build
+> node scripts/build-site.mjs
+
+Built 13 pages and 94 public files, including sitemap, robots and build metadata.
+
+> tanner-eischen-portfolio@1.0.0 check:built
+> node scripts/check-html.mjs --built && node scripts/check-links.mjs --built
+
+Validated HTML, landmarks, metadata and image declarations across 13 built pages.
+Checked 383 references across 13 built HTML pages, including CSS dependencies.
+
+> tanner-eischen-portfolio@1.0.0 check:http
+> python scripts/verify_built_site.py
+
+Verified 94 built files through 99 loopback HTTP requests; home resources 1356649 bytes.
+Validated 54 claims and 7 project records; WHU counts independently recomputed.
