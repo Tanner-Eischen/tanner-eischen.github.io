@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-11-18",
+  "source_repository": "Tanner-Eischen/NLWebAgent",
+  "source_revision": "165e4e40876f2054364ff9175ac4df35363cf39c",
+  "source_dirty": false,
+  "source_files_sha256": {
+    "cli/main.py": "3d5e77dc97a837943183339230457f1d57b3c2d19004d52f299b9c2c56351c0a",
+    "cli/commands/test.py": "f24b8f14065345e979421b644e3446297e76283653481fca2a8a773a0312de7b",
+    "cli/commands/record.py": "0a2e24390b9432d58496c1cd97b2f38b427624ccf03f62b2b4a8626fe9db97b0",
+    "cli/codegen/generator.py": "9439597bf3863ef132f36874a071e5a6eeda7949f666db4c8db611bd8e541867",
+    "cli/assertions/parser.py": "9ff4a1ebb711935e0e87300d9ddef6782f8de1f9cba64920d1eaeed269c715c5",
+    "cli/assertions/evaluator.py": "bf86055f104bc7eb106abf7b14807976a7668736d34e79794ab523700c548cb2",
+    "agent/orchestrator.py": "6f2a01bf45e575aa57d77aaa7706db145b517d6440d4c6c7379eecdd9b3aeafb",
+    "browser/playwright_agent.py": "3e99aa13bad0408dce1838dac2020f815e8e68b6d903d907feea3fc82867492d",
+    "tests/fixtures/search.html": "eb61e2c2ccd4da79f963ab01731daebe942588f3e0532b598934910de7351e13"
+  },
+  "runtime": {
+    "python": "3.14.0",
+    "playwright": "1.65.2"
+  },
+  "browser": "real headless Chromium launched by the unmodified BrowserController",
+  "provider": "scripted_fixture_provider; no model requests or provider spending",
+  "model_calls": 0,
+  "scope": "Two deterministic local-fixture CLI cases and one automated recording; not arbitrary-site or real-model success measurement.",
+  "expectation": "count(#results .result-item) >= 4",
+  "fixture": "assets/downloads/nlwebagent-search-fixture.html",
+  "fixture_sha256": "eb61e2c2ccd4da79f963ab01731daebe942588f3e0532b598934910de7351e13",
+  "fixture_origin": "Byte-identical copy of the reviewed repository's tests/fixtures/search.html",
+  "cases": [
+    {
+      "scenario": "complete",
+      "cli_arguments": [
+        "test",
+        "Search for the fixture query",
+        "--url",
+        "http://127.0.0.1:62848/nlwebagent-search-fixture.html",
+        "--expect",
+        "count(#results .result-item) >= 4",
+        "--output",
+        "results",
+        "--headless"
+      ],
+      "process_exit_code": 0,
+      "execution_status": "success",
+      "status": "passed",
+      "passed": true,
+      "assertions": [
+        {
+          "passed": true,
+          "actual_value": 4,
+          "expected_value": ">= 4",
+          "error": null,
+          "description": "count(#results .result-item) >= 4",
+          "selector": "#results .result-item"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "attempt": 1,
+          "action": "{\"type\": \"CLICK\", \"selector\": \"#search-box\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "CLICK",
+            "selector": "#search-box"
+          },
+          "status": "success"
+        },
+        {
+          "step": 2,
+          "attempt": 1,
+          "action": "{\"type\": \"TYPE\", \"selector\": \"#search-box\", \"text\": \"${ENV:NLWA_SEARCH_QUERY}\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "TYPE",
+            "selector": "#search-box",
+            "text": "${ENV:NLWA_SEARCH_QUERY}"
+          },
+          "status": "success"
+        },
+        {
+          "step": 3,
+          "attempt": 1,
+          "action": "{\"type\": \"CLICK\", \"selector\": \"#search-btn\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "CLICK",
+            "selector": "#search-btn"
+          },
+          "status": "success"
+        },
+        {
+          "step": 4,
+          "attempt": 1,
+          "action": "{\"type\": \"DONE\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "DONE"
+          },
+          "status": "success"
+        }
+      ],
+      "executed_browser_events": [
+        {
+          "action": "navigate",
+          "url": "http://127.0.0.1:62848/nlwebagent-search-fixture.html"
+        },
+        {
+          "action": "click",
+          "selector": "#search-box"
+        },
+        {
+          "action": "type",
+          "selector": "#search-box",
+          "text": "${ENV:NLWA_SEARCH_QUERY}"
+        },
+        {
+          "action": "click",
+          "selector": "#search-btn"
+        }
+      ],
+      "final_screenshot": "assets/images/nlwebagent-complete-2026-11-18.png",
+      "final_screenshot_sha256": "2788e947a3ef9f574bedb2adb750fe99b7cda870eb6affd8ef2f3bd51b0ada79"
+    },
+    {
+      "scenario": "missing_outcome",
+      "cli_arguments": [
+        "test",
+        "Search for the fixture query",
+        "--url",
+        "http://127.0.0.1:62848/nlwebagent-search-fixture.html",
+        "--expect",
+        "count(#results .result-item) >= 4",
+        "--output",
+        "results",
+        "--headless"
+      ],
+      "process_exit_code": 1,
+      "execution_status": "success",
+      "status": "failed",
+      "passed": false,
+      "assertions": [
+        {
+          "passed": false,
+          "actual_value": 1,
+          "expected_value": ">= 4",
+          "error": null,
+          "description": "count(#results .result-item) >= 4",
+          "selector": "#results .result-item"
+        }
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "attempt": 1,
+          "action": "{\"type\": \"CLICK\", \"selector\": \"#search-box\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "CLICK",
+            "selector": "#search-box"
+          },
+          "status": "success"
+        },
+        {
+          "step": 2,
+          "attempt": 1,
+          "action": "{\"type\": \"TYPE\", \"selector\": \"#search-box\", \"text\": \"${ENV:NLWA_SEARCH_QUERY}\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "TYPE",
+            "selector": "#search-box",
+            "text": "${ENV:NLWA_SEARCH_QUERY}"
+          },
+          "status": "success"
+        },
+        {
+          "step": 3,
+          "attempt": 1,
+          "action": "{\"type\": \"DONE\"}",
+          "model": "scripted_fixture_provider",
+          "parsed_action": {
+            "type": "DONE"
+          },
+          "status": "success"
+        }
+      ],
+      "executed_browser_events": [
+        {
+          "action": "navigate",
+          "url": "http://127.0.0.1:62848/nlwebagent-search-fixture.html"
+        },
+        {
+          "action": "click",
+          "selector": "#search-box"
+        },
+        {
+          "action": "type",
+          "selector": "#search-box",
+          "text": "${ENV:NLWA_SEARCH_QUERY}"
+        }
+      ],
+      "final_screenshot": "assets/images/nlwebagent-missing_outcome-2026-11-18.png",
+      "final_screenshot_sha256": "91b44b3b63b4deb0f3330e269e9e2288f411ec5e55e9fe6de2cd3c8d75c1de03"
+    }
+  ],
+  "recording": {
+    "process_exit_code": 0,
+    "status": "success",
+    "executed_browser_events": [
+      {
+        "action": "navigate",
+        "url": "http://127.0.0.1:62848/nlwebagent-search-fixture.html"
+      },
+      {
+        "action": "click",
+        "selector": "#search-box"
+      },
+      {
+        "action": "type",
+        "selector": "#search-box",
+        "text": "${ENV:NLWA_SEARCH_QUERY}"
+      },
+      {
+        "action": "click",
+        "selector": "#search-btn"
+      }
+    ],
+    "generated_test": "assets/downloads/nlwebagent-example.spec.ts",
+    "generated_test_sha256": "ff81199c913630c3bdf04db19e8d250b9536db42a455b87cb2776d0c3a58c1f8",
+    "generated_test_unmodified": true,
+    "replay_executed": false,
+    "scope": "Actual automated browser events exported by the unmodified generator. The export does not automatically include the CLI test's outcome assertion; add that assertion separately before using replay as outcome verification.",
+    "replay_setup": "Serve assets/downloads on 127.0.0.1:62848 and set NLWA_SEARCH_QUERY=test query. Use @playwright/test with Chromium. The export itself has not been replayed in this receipt."
+  },
+  "source_worktree_unchanged": true,
+  "reproduction_script_sha256": "2819cbe7d08d43a829ebae7c98cdb7135d870e4eda8c63ea4afaaf053f0ab925"
+}

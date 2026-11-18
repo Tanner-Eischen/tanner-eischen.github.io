@@ -1,0 +1,11 @@
+{
+  "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
+  "source_resume_sha256": "c02f5fc78269a64ad40cefb1207145aabc0db7aac5d8d900d93f1497ff830655",
+  "aecom_wells_borings_minimum": 25,
+  "aecom_reports_minimum": 6,
+  "snorkel_tasks_minimum": 50,
+  "snorkel_defects_minimum": 100,
+  "hack_features_minimum": 10,
+  "hack_client_projects": 3,
+  "gauntlet_weeks": 10
+}

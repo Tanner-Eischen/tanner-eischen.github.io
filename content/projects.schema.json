@@ -4,7 +4,9 @@
   "additionalProperties": false,
   "required": ["schema_version", "projects"],
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": {
+      "const": 1
+    },
     "projects": {
       "type": "array",
       "minItems": 1,
@@ -28,52 +30,149 @@
           "evidence",
           "limits",
           "pages",
-          "image"
+          "image",
+          "card"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "title": { "type": "string", "minLength": 1 },
-          "category": { "type": "string", "minLength": 1 },
-          "short_summary": { "type": "string", "minLength": 1 },
-          "contribution": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "short_summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contribution": {
+            "type": "string",
+            "minLength": 1
+          },
           "current_readiness": {
             "enum": ["local_evidence", "source_only", "planned"]
           },
-          "source_revision": { "type": ["string", "null"] },
+          "source_revision": {
+            "type": ["string", "null"]
+          },
           "source_access": {
             "enum": ["public", "private", "sanitized_showcase"]
           },
-          "source_repository": { "type": ["string", "null"] },
-          "source_url": { "type": ["string", "null"] },
-          "demo_url": { "type": ["string", "null"] },
-          "report_url": { "type": ["string", "null"] },
+          "source_repository": {
+            "type": ["string", "null"]
+          },
+          "source_url": {
+            "type": ["string", "null"]
+          },
+          "demo_url": {
+            "type": ["string", "null"]
+          },
+          "report_url": {
+            "type": ["string", "null"]
+          },
           "verification_date": {
             "type": "string",
             "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
           },
           "evidence": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "limits": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "pages": {
             "type": "array",
             "minItems": 1,
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
           "image": {
             "type": ["object", "null"],
             "additionalProperties": false,
             "required": ["path", "alt", "width", "height"],
             "properties": {
-              "path": { "type": "string", "minLength": 1 },
-              "alt": { "type": "string", "minLength": 1 },
-              "width": { "type": "integer", "minimum": 1 },
-              "height": { "type": "integer", "minimum": 1 }
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "card": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "case_url",
+              "evidence_line",
+              "scope_line",
+              "tags",
+              "actions"
+            ],
+            "properties": {
+              "case_url": {
+                "type": "string",
+                "pattern": "^/case-studies/[a-z-]+\\.html$"
+              },
+              "evidence_line": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope_line": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tags": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["label", "url"],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
             }
           }
         }

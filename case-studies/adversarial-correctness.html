@@ -31,8 +31,11 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a>
+      <a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
+      <a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
@@ -47,9 +50,24 @@
           the grader with controls that should fail.
         </p>
         <p class="case-project">
-          Adversarial correctness benchmark · Local release
+          Adversarial correctness benchmark · Historical control evidence
         </p>
       </header>
+      <section>
+        <h2>Current evidence-access boundary</h2>
+        <p>
+          Last review: November 18, 2026. The public evidence checksum matches.
+          Its four deterministic controls each cover 152 cases; the unsigned
+          control records 117 passes and 35 failures. This confirms artifact
+          integrity, not full implementation reproducibility or real deployment
+          performance.
+        </p>
+        <p>
+          No current repository source for a complete implementation review was
+          established. The historical sanitized evidence remains useful as a
+          supporting QA example; a minimal public replay remains future work.
+        </p>
+      </section>
       <dl class="case-metrics">
         <div>
           <dt>cases per control</dt>
@@ -106,7 +124,7 @@
         </ul>
       </section>
       <section>
-        <h2>Measured results</h2>
+        <h2>Recorded control results</h2>
         <p>
           Deterministic controls establish grader behavior. These are not
           language-model performance measurements.

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-18",
+  "page_count": 2,
+  "sha256": "e8a3e1c5e8a457313f8d0226d1052c9f948f196cbbe5d08d9e1511665e9a6e4d",
+  "preserved_link_counts": [
+    3,
+    3
+  ],
+  "asserted_preserved_or_corrected_phrases": [
+    "50+",
+    "100+",
+    "10+",
+    "25+",
+    "6+",
+    "PhD, Geological Sciences",
+    "Jan 2020 - Jul 2020",
+    "Aug 2020 - Sep 2025",
+    "176 browser-free",
+    "64 model trials",
+    "1,036",
+    "2,416",
+    "685 empty",
+    "M.S., Geological Sciences",
+    "B.S., Geology",
+    "IBM Full Stack Software Developer Professional Certificate, 2025",
+    "Expert Contributor & Reviewer | AI Evaluation Engineering",
+    "Math, Physics & ACT/SAT Instructor",
+    "2024 - Present",
+    "Oct 2025 - Dec 2025",
+    "Feb 2024 - Oct 2025",
+    "Aug 2020 - Feb 2023",
+    "3+ research outputs",
+    "20+ students",
+    "5 points"
+  ],
+  "scope": "PDF text, bounding boxes, links and rendered page review; no targeted resume variants",
+  "bytes": 184611,
+  "font_subsetting": "Identical extracted text and pixel-identical renders on both pages compared with visually reviewed full-font PDF",
+  "recording_correction": "Recorded automated task actions into Playwright tests; generated action replay still requires explicit outcome assertions. Manual user-session recording is unsupported. CLI tests retain pass/fail artifacts and exit status."
+}

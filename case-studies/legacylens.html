@@ -28,8 +28,11 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a>
+      <a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
+      <a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
@@ -43,8 +46,29 @@
           Index immutable Fortran source, recover continued declarations, and
           return source-checked excerpts with honest retrieval limits.
         </p>
-        <p class="case-project">LegacyLens / Quasar · Local release</p>
+        <p class="case-project">
+          LegacyLens / Quasar · Historical local evidence; source reconciliation
+          pending
+        </p>
       </header>
+      <section>
+        <h2>Current source-access boundary</h2>
+        <p>
+          Last review: November 18, 2026. The private main revision
+          <code>bd474693</code> remains unchanged. Its README advertises
+          <code>ingest --repo</code> and <code>serve</code>, while the CLI
+          expects <code>--repo-url</code> and <code>server</code>. Ingest, query
+          and evaluation still print TODO and return success at that revision.
+        </p>
+        <p>
+          The historical local release described below is not established by
+          that private head. Its database-backed workflow was not reproduced in
+          the November 18 review. The next step is to reconcile the actual
+          tested implementation, advertised commands and exact source identity.
+          No private repository link is presented as a public source
+          destination.
+        </p>
+      </section>
       <dl class="case-metrics">
         <div>
           <dt>declarations recovered</dt>
@@ -99,7 +123,7 @@
         </ul>
       </section>
       <section>
-        <h2>Measured results</h2>
+        <h2>Recorded historical results</h2>
         <p>
           Both strategies were measured on the same 28-file, 4,597-vector index.
           The ten answerable development questions have representative,

@@ -1,0 +1,1252 @@
+--- PAGE 1 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+1 / 23
+DECISIONS
+Portfolio update and repository review
+Tanner Eischen | November 18, 2026
+Fresh review of published project revisions, with an implementation-ready portfolio specification.
+The repository updates strengthen the portfolio. The website still needs its content update.
+Keep one homepage, three employer-facing focus pages and one canonical case study per project. The six
+homepage cards remain; NLWebAgent becomes a seventh, supporting project on two focus pages.
+What should change first
+Lead with relevant professional experience. AECOM is direct experience for environmental geology and the Barr
+lane. Snorkel leads the AI/QA page. Hack the Gap and teaching support software delivery, implementation and
+technical support. Projects supply inspectable examples alongside that experience.
+Refresh the claims, not just the screenshots. GeoSteering now has multi-scenario synthetic studies.
+RoofSegmentation has a three-architecture comparison and background-error diagnosis. CAD has stronger
+document handling and exports. Ghostfolio has source-bound outcome studies. NLWebAgent now has explicit
+pass/fail assertions and broader regressions.
+Correct three material gaps. Ghostfolio still accepts a stock price as a portfolio total. Roof's experimental GeoTIFF
+path still counts NoData as possible roof area. HarborForge's new study links point to unavailable receipts. These
+findings narrow particular claims; they do not erase the useful work elsewhere in those projects.
+Read this section
+What it provides
+Pages 3-7
+Exact homepage and focus-page structure, page order and URL behavior.
+Pages 8-10
+Replacement card copy, visual choices and clear button labels.
+Pages 11-18
+Detailed reviews of six featured projects, NLWebAgent and supplementary work.
+Pages 19-23
+Full job-search coverage, résumé alignment, file changes, priorities and acceptance criteria.
+Implementation status
+This deliverable is a review and specification. No upstream code, website content, deployment or résumé was
+changed. Existing project URLs remain live. The three /for/ pages and the NLWebAgent case study described here
+are proposed additions.
+Evidence was checked against published revisions, fresh local tests, public study artifacts and available CI. No new paid model calls,
+model training or financial-account actions were performed. The review distinguishes fresh checks from older recorded
+experiments.
+
+SOURCE LINKS:
+
+--- PAGE 2 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+2 / 23
+REVIEW COVERAGE
+What was reviewed
+Five of the six homepage repositories changed. NLWebAgent also changed. MarsGIS and the deployed
+portfolio remain at the previous reviewed revisions.
+Project / published head
+Fresh check and current assessment
+GeoSteering · 1ffb649f
+94 focused tests pass, one fails; normal case-study command succeeds.
+Exact-head CI: 417 pass, one fails. New studies checked.
+RoofSegmentation · aa37cb55
+55 focused tests pass; 19 packet hashes and per-image arithmetic match. CI
+green. NoData defect reproduced.
+MarsGIS · 833b6f80
+Unchanged source. Live health and 94-file backend parity checked. Eight
+evidence hashes match. Existing CI green.
+HarborForge · 28df64ff
+85 focused tests pass. Two prior defects reproduce. Three new study links
+return 404. Current-head green CI not established.
+Parametric Modeller · fb295a6d
+1,361 tests pass; 26 frame artifacts regenerate; static release builds. CI
+browser test stops at new unsaved-work prompt.
+Ghostfolio Agent · 3afbf8cf
+365 focused tests pass. Catalogue: 75 cases, 131 criteria, none empty.
+Keyless benchmark rerun. CI green; field-binding defect remains.
+NLWebAgent · 165e4e40
+176 browser-free tests pass, eight deselected locally. Current CI includes
+passing browser fixtures and retries.
+Portfolio · 480bb3a6
+Unchanged Nov 6 build. Fresh check:release passes. Nine pages and 79
+public files checked; content is behind project updates.
+Supplementary coverage
+Quasar / LegacyLens, SocratesTutoring and PublishingStrategist were rechecked and have no new published
+default-branch changes. The retained Adversarial Correctness page and its public evidence were inspected, but its
+complete implementation was not available. Detailed boundaries are on page 18.
+How to read the evidence
+Fresh rerun means executed in this review. Published experiment means inspected and, where stated,
+recomputed from archived results. CI means the identified hosted run. Proposed means future work. Passing
+targeted tests does not mean every application path was exercised.
+The repository names above link to the exact reviewed trees. HarborForge uses default branch codex/evaluation-platform; MarsGIS
+uses codex/portfolio-validation. Their default branches should be the destination of ordinary source links.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/GeoSteering/tree/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb
+https://github.com/Tanner-Eischen/RoofSegmentation/tree/aa37cb55032566e7944f19d2dab2c5e555373bf8
+https://github.com/Tanner-Eischen/MarsGIS/tree/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0
+https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81
+https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa
+https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23
+https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/tree/480bb3a697e4ef047161a6c5b794a361690067f7
+--- PAGE 3 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+3 / 23
+SITE ORGANIZATION
+The homepage, top to bottom
+One broad introduction, three focus-page choices, visible experience and six selected project cards. A visitor
+can browse directly without choosing a focus.
+Position
+Contents and behavior
+1 · Header
+Tanner Eischen / Home; Focus; Experience; Projects; Résumé; Contact. Focus, Experience, Projects
+and Contact scroll to sections on this page. Résumé opens the actual PDF.
+2 · Introduction
+Headline: Geoscience, scientific software and AI evaluation
+Body: I build and test tools for scientific data and technical workflows. My experience spans
+environmental geology at AECOM, marine geophysics research, full-stack development and AI
+evaluation.
+Buttons: View résumé and Explore selected projects.
+3 · Choose a focus
+Three clickable tiles, each with a title, one explanatory sentence and a “View this focus” link. They
+open separate pages. They do not silently filter the homepage.
+4 · Selected
+experience
+Visible entries for AECOM, Snorkel AI, Hack the Gap, UT Austin, Gauntlet AI and teaching. This is a
+relevance-based overview, not a chronological employment timeline. Keep dates and formal titles
+in the résumé.
+5 · Selected projects
+Six cards in this order: HarborForge, MarsHab / MarsGIS, Parametric Modeller, GeoSteering,
+Building Segmentation, Ghostfolio Agent. Two columns on desktop, one on mobile. Add a small
+text link beneath: “Also explore NLWebAgent browser testing.”
+6 · Background and
+contact
+Education, concise grouped skills and credentials. Email and LinkedIn. Keep the résumé reachable
+here as well as at the top. No second, competing “technical focus” section.
+Exact focus-tile copy
+Geoscience & fieldwork
+Environmental geology, GIS, scientific data and technical field or lab work. AECOM experience, research workflows
+and geospatial projects.
+AI evaluation & QA
+Benchmark design, model evaluation, browser testing and reproducible failure analysis. Snorkel experience and
+inspectable evaluation tools.
+Software, implementation & support
+Application development, integrations, troubleshooting and technical training. Delivered software, clear user
+workflows and verifiable outputs.
+The homepage order is deliberately broad. Employer-specific emphasis comes from the URL you send and the experience at the top
+of that focus page. No employer identification, tracking or automatic content switching is required.
+
+SOURCE LINKS:
+
+--- PAGE 4 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+4 / 23
+FOCUS PAGE 1
+Geoscience & fieldwork
+Proposed URL /for/geoscience/ | AECOM first, then research and geospatial evidence. Three project cards.
+Environmental geology, geospatial data and scientific problem-solving
+My experience includes environmental geology at AECOM, marine geophysics research and reproducible
+geospatial software. I connect field observations, data quality and technical reporting with tools that make
+assumptions and results inspectable.
+Exact order below the introduction
+1. Relevant experience. Lead with AECOM, Geologist. “Supported drilling oversight for 25+ wells and borings and
+delivered groundwater, geospatial and hydrogeologic analyses for 6+ technical reports.” Follow with UT Austin,
+Institute for Geophysics: Python/Jupyter workflows for 3D seismic data, quality control, visualization and
+interpretation.
+2. Field, lab and technical operations. A compact subsection connects actual field/data experience to documented
+procedures, checking observations, troubleshooting and reporting. Mention teaching as evidence of explaining
+procedures. Required instrument experience, licenses and certifications remain application-specific facts; project
+repositories do not establish them.
+3. Selected projects. Show exactly the following three full cards, in this order. Reuse the card copy on pages 8-9 and
+the same canonical project links.
+Order
+Why this project appears here
+1 · MarsHab / MarsGIS
+Real geospatial data, coordinate and unit handling, terrain processing,
+numerical reference checks and georeferenced outputs.
+2 · GeoSteering
+Geological interpretation, well-data QC, constrained planning, decision records
+and explicit uncertainty assumptions.
+3 · Building Segmentation
+Imagery QA, model comparison, valid-data boundaries and diagnosis of
+spatial-model failure.
+4. Methods and communication. Brief text on source identity, units, missing data, reproducible calculations and
+technical reporting. Link to the software focus for application-support work and the AI/QA focus for deeper
+evaluation methods.
+5. Education, résumé and contact. Use the current credential wording consistently. A targeted geoscience résumé
+should put AECOM and research on its first page; until that file exists, link only the actual résumé.
+Who should receive this link
+Environmental/geology consulting, geophysics, GIS, environmental data and technical field/lab roles. For Barr-type
+work, AECOM is the primary qualification; the projects support it. LimnoTech, Bedrock and EarthSoft may also fit the
+software or QA page.
+Experience source: Current résumé. The focus URL is proposed and is not presented here as an existing live destination.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/assets/resume.pdf
+--- PAGE 5 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+5 / 23
+FOCUS PAGE 2
+AI evaluation & QA
+Proposed URL /for/ai-evaluation/ | Snorkel first, followed by four evaluation and testing projects.
+Evaluation systems that make failures inspectable
+I design benchmark tasks, reference solutions, rubrics and deterministic checks, and review reasoning and
+reproducibility defects. My projects extend that work into terminal-agent evaluation, browser testing and
+controlled model comparisons.
+Exact order below the introduction
+1. Relevant experience. Lead with Snorkel AI, Expert Contributor & Reviewer: 50+ authored benchmark tasks
+and 100+ identified defects across the résumé's stated Terminal Bench/Reasoning Bench work. Add UT research for
+experimental design and scientific validation; Gauntlet supports application-building experience.
+2. What I evaluate. Three short capabilities: translating requirements into executable checks; separating reference
+answers from systems under test; investigating failures and reporting the limits of a measurement. Avoid an
+unexplained list of frameworks.
+3. Selected projects. Four full cards in this exact order.
+Order
+Focus-specific sentence above or beside the shared card
+1 · HarborForge
+Independent grading, controlled task development and explicit accounting for
+incomplete model runs.
+2 · NLWebAgent
+A browser task passes only when explicit outcome assertions pass; unsuccessful
+execution produces a failing process status.
+3 · Ghostfolio Agent
+Outcome-evaluation design and adversarial numerical checks, including the
+production field-binding error that remains open.
+4 · Building Segmentation
+Model-selection discipline, reused-test limits and subgroup errors that explain a
+ranking reversal.
+4. One failure in detail. Use NLWebAgent's assertion outcome example as a short teaching panel: task actions
+complete, expected business outcome is absent, test fails. Link to the full case. Do not fabricate a screenshot or
+claim that every natural-language judgment is independently reliable.
+5. Experience-to-role connection, résumé and contact. Explicitly include model evaluation, benchmark
+engineering, software QA, test automation, scientific review and technical subject-matter work. Teaching supports
+rubric explanation and technical communication.
+Evidence hierarchy on this page
+Experience first, observable outcome second, evaluation design third. Keep sources and receipts in the case study.
+The “24 trials,” “64 trials” and “176 tests” measure different things; do not combine them into a portfolio success
+total.
+Experience source: Current résumé. Project evidence is detailed on pages 12 and 14-17. NLWebAgent's case-study endpoint must be
+created before a card links to it.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/assets/resume.pdf
+--- PAGE 6 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+6 / 23
+FOCUS PAGE 3
+Software, implementation & support
+Proposed URL /for/software/ | Delivery, troubleshooting and teaching first. Four project cards.
+Usable technical software with traceable results
+I build applications and integrations in Python and TypeScript, with attention to validation, error handling
+and clear user workflows. My background combines full-stack delivery, scientific data analysis and
+teaching, useful for implementation, technical support and explaining how systems behave.
+Exact order below the introduction
+1. Delivery and communication. Lead with Hack the Gap, Full-Stack Developer: 10+ features and REST API
+integrations across internal products and three client projects. Add an Explaining technical work block grounded
+in StudyPoint/AirTutors teaching. Follow with relevant Gauntlet and research experience.
+2. Implementation and support. Explain the transferable work: understand a user's task, validate inputs,
+reproduce failures, diagnose integration problems and document resolutions. Teaching supports communication;
+vendor-specific deployment experience must be established separately.
+3. Selected projects. Four full cards in this exact order.
+Order
+Focus-specific sentence above or beside the shared card
+1 · Parametric Modeller
+An observable edit-to-output workflow with saved state, document recovery,
+physical units and manufacturing files.
+2 · MarsHab / MarsGIS
+A deployed map/API workflow with asynchronous computation, data contracts
+and inspectable exports.
+3 · NLWebAgent
+Reproducible browser actions, explicit postconditions and generated Playwright
+tests support QA and troubleshooting.
+4 · Ghostfolio Agent
+Typed integrations, FastAPI/React, owner authentication and an independently
+inspectable evaluation harness.
+4. One support story. CAD's unsaved-document prompt illustrates diagnosing a failed browser test: identify the
+changed interaction contract, preserve data-safety behavior and update acceptance. Describe the diagnosis now;
+claim repair only after a successful rerun.
+5. Skills, résumé and contact. Group software, testing and data skills. Keep technical teaching visible. Add text links
+to geoscience/environmental systems and AI evaluation for positions spanning domains.
+Who should receive this link
+Software/scientific applications, implementation, application support, QA automation, integrations and technical
+training. For EarthSoft, Cleo or MeridianLink, make the support connection explicit while stating actual EQuIS, EDI
+and domain experience accurately.
+Experience source: Current résumé. The route serves the entire software/support family; it does not require a different project page
+for each job title.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/assets/resume.pdf
+--- PAGE 7 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+7 / 23
+LINKS AND ENDPOINTS
+What each link opens
+A focus page changes the introduction and project order. A project card opens one shared, permanent case
+study.
+Page
+URL path
+State
+General homepage
+/
+Existing
+Geoscience & fieldwork
+/for/geoscience/
+Create
+AI evaluation & QA
+/for/ai-evaluation/
+Create
+Software, implementation & support
+/for/software/
+Create
+GeoSteering
+/case-studies/geosteering.html
+Refresh existing
+Building Segmentation
+/case-studies/roof-segmentation.html
+Refresh existing
+MarsHab / MarsGIS
+/case-studies/marshab.html
+Refresh existing
+HarborForge
+/case-studies/harborforge.html
+Refresh existing
+Parametric Modeller
+/case-studies/parametric-modeller.html
+Refresh existing
+Ghostfolio Agent
+/case-studies/ghostfolio-agent.html
+Refresh existing
+NLWebAgent
+/case-studies/nlwebagent.html
+Create
+LegacyLens / Adversarial Correctness
+/case-studies/legacylens.html
+/case-studies/adversarial-correctness.html
+Retain; secondary
+Shared case-study layout
+1. Project title, useful outcome and one current visual. 2. Problem and your contribution. 3. One concrete workflow.
+4. Measured results with denominators and source revision. 5. Failure analysis and present limits. 6. Clearly named
+source, study and download links. Include the last verification date and distinguish current code from frozen
+experiment source.
+Navigation rules
+Every focus page has Home, the other two focus pages, Résumé and Contact. Every case page has Home / Selected
+projects and the three focus choices. Do not make “Back” depend on browser history. A project reached from two
+focus pages still has the same title, facts, metrics and URL.
+Use Read case study for a portfolio page, View source on GitHub for a repository, Download results for a named file and Open
+Mars explorer for the verified live app. The two-button card pattern is enough. More evidence belongs inside the case study.
+
+SOURCE LINKS:
+
+--- PAGE 8 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+8 / 23
+REPLACEMENT CARDS · 1 OF 3
+Homepage cards 1-3
+Publish-ready copy for the updated pages. Existing case URLs are shown; the copy is proposed and has not
+been installed.
+01 · HarborForge
+I built a Python platform for independent terminal-agent evaluation and controlled task development. It separates
+task authors, solvers and protected graders, preserves experiment lineage, and requires matched evidence before
+accepting harder revisions. Scientific ETL, geospatial and debugging examples make the validation workflow
+inspectable.
+Evidence line: Public calibration: 24 trials, 14 passes and 10 budget stops across three task templates.
+Scope line: Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not
+established.
+Buttons: Read the evaluation case study | View source on GitHub.
+02 · MarsHab / MarsGIS
+I built a geospatial application that turns Mars elevation data into terrain maps, constrained routes, interactive 3D
+views and downloadable outputs. The workflow connects coordinate handling, numerical analysis, an API and a
+browser interface, with source identity and an independent route-cost check.
+Evidence line: Three archived CTX routes matched independent Dijkstra costs within a 1e-6 relative tolerance.
+Scope line: Measured-terrain demonstration. Route cost agreement does not establish rover mobility or habitat
+safety.
+Buttons: Read the geospatial case study | Open Mars explorer.
+03 · Parametric Modeller
+I built a browser-based woodworking modeler with editable feature history, document recovery and manufacturing
+outputs. A four-board frame connects a dimension change to a revised cut list and drawings. Recent work adds
+guarded document replacement, transform-aware material metadata, and STL, STEP and 3MF exports for planar
+solids.
+Evidence line: A two-variant frame example regenerates 26 checked artifacts, including saved scenes, cut lists and
+drawings.
+Scope line: Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and
+rerun.
+Buttons: View the frame and outputs | View source on GitHub.
+Source basis: detailed review and pinned evidence on pages 13-15. The Mars route comparison is historical recorded evidence; the
+frame artifact regeneration is a fresh local check. Neither is presented as a new public browser acceptance run.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/case-studies/harborforge.html
+https://github.com/Tanner-Eischen/Red_Team_Project
+https://tanner-eischen.github.io/case-studies/marshab.html
+https://marshab.onrender.com/
+https://tanner-eischen.github.io/case-studies/parametric-modeller.html
+https://github.com/Tanner-Eischen/ParametricModeller
+--- PAGE 9 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+9 / 23
+REPLACEMENT CARDS · 2 OF 3
+Homepage cards 4-6
+Use the same descriptions and metrics when these cards appear on focus pages. Add only the short relevance
+sentence specified for that page.
+04 · GeoSteering
+I built a local scientific workbench for importing well data, correlating markers, planning constrained trajectories
+and reviewing decisions against progressively revealed observations. Versioned interpretations, causal comparisons
+and frozen studies expose where steering policies and uncertainty estimates depend on assumed sensor
+calibration.
+Evidence line: Across 120 synthetic evaluation strategy trials, guided in-zone placement averaged 85.83%, versus
+39.29% for the offset plan and 28.34% for HOLD.
+Scope line: Controlled synthetic evaluation. The worst guided trial reached 37.31%; real-field performance is
+unvalidated.
+Buttons: Read the scientific workflow case study | View source on GitHub.
+05 · Building Segmentation
+I train and compare building-segmentation models on aerial images, keeping checkpoint selection, reused-test
+evaluation and external-city results traceable. A three-model comparison and per-image error analysis show how
+strong performance on building-containing images can hide false positives on images without buildings.
+Evidence line: Three architectures compared. Validation and reused-test rankings differed; error analysis identified
+excess background false positives.
+Scope line: WHU study, one seed per model. Background retraining is proposed; external transfer is limited and
+GeoTIFF NoData handling still needs correction.
+Buttons: Read the model comparison | View source on GitHub.
+06 · Ghostfolio Agent
+I developed a portfolio-analysis assistant with typed tools, a FastAPI service and React interface. Recent work adds
+owner authentication, persistent verification settings and reproducible outcome evaluations covering account
+scope, losses, unavailable data and conversation context. Published reports retain failures, trial records and source
+fingerprints.
+Evidence line: 64 published model trials across 20 synthetic scenarios; both compared prompts passed every final
+scored case.
+Scope line: Single-owner prototype. No accuracy advantage was established; production numeric-field attribution
+remains a known limitation.
+Buttons: Read the application and evaluation case study | View source on GitHub.
+Replace the current Ghostfolio claim and image that say a stock price is rejected as a portfolio total. That statement is not supported
+by the current production checker. The new controlled benchmark and the production verifier must remain distinct.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/case-studies/geosteering.html
+https://github.com/Tanner-Eischen/GeoSteering
+https://tanner-eischen.github.io/case-studies/roof-segmentation.html
+https://github.com/Tanner-Eischen/RoofSegmentation
+https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html
+https://github.com/Tanner-Eischen/ghostfolio-agent
+--- PAGE 10 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+10 / 23
+REPLACEMENT CARDS · 3 OF 3
+NLWebAgent and project visuals
+NLWebAgent is a supporting card on AI/QA and software pages, with a small discovery link below the six-card
+homepage gallery.
+NLWebAgent · Browser testing with explicit outcomes
+I built a natural-language browser-testing tool that records executed actions and produces Playwright tests. Explicit
+page assertions determine whether a task passes, and the CLI preserves failure status, execution artifacts and
+cleanup. Recent work adds regression coverage for navigation, authentication postconditions, model responses and
+replay.
+Evidence line: 176 browser-free tests passed in this review; current CI also passes browser fixtures and retries.
+Scope line: Alpha tool. Deterministic tests do not establish model success rates across arbitrary websites.
+Buttons after implementation: Read the browser-testing case study   /case-studies/nlwebagent.html; View source
+on GitHub. Until the new case exists, use the clearly labelled source link only.
+Visuals to use on the cards and case-study opening
+Project
+Use an actual output that supports the new story
+HarborForge
+Author   solver   independent grader workflow beside the real 24-trial completion table.
+Keep provider/budget outcomes separate from verification failures.
+MarsHab / MarsGIS
+Current terrain/routes/3D view and a compact export excerpt. Do not depict the requested
+elevation-profile chart as an existing feature.
+Parametric Modeller
+18-inch and 20-inch source-board frame variants, with the changed drawing dimensions
+and cut-list excerpt. Use generated artifacts.
+GeoSteering
+Current decision workflow plus a multi-scenario comparison. Move the older single-seed
+97.2% result below the broader study.
+Building Segmentation
+Validation versus reused-test ranking chart, then the empty-background breakdown. Label
+extreme error tiles as post-hoc examples.
+Ghostfolio Agent
+A truthful result panel: equal final prompt scores, a rejected unsupported value, and the
+still-accepted wrong-field counterexample.
+NLWebAgent
+A real local fixture with an explicit expected outcome, pass/fail JSON and a generated
+Playwright excerpt.
+Card design contract
+Each card contains a meaningful image, title, short description, one evidence line, one scope line and at most two
+actions. Use at most three useful technology tags. The image needs dimensions and accurate alt text. Keep audit
+logs and raw receipts off the main gallery; link them from the case study.
+The new NLWebAgent case should reproduce a failed postcondition as well as success. The proposed visual is a content
+specification, not a claim that a new walkthrough was recorded in this review.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/NLWebAgent
+https://github.com/Tanner-Eischen/NLWebAgent
+--- PAGE 11 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+11 / 23
+DETAILED REVIEW · GEOSTEERING
+Stronger science, with bounded claims
+Reviewed main at 1ffb649fc7903fdacd158d08817c7e0a74c9fbfb
+Substantive workflow and evaluation changes since the previous review.
+What improved
+The workbench now groups preparation, interpretation/steering and review/export; keeps charts near editing
+controls; separates unsaved marker previews from saved interpretations; and supports constrained-command
+previews, decision-time review and causal forks. These changes strengthen the user workflow and traceability.
+The 132-trial robustness study contains 12 development trials and 120 evaluation strategy trials across eight
+selected configurations and five seeds. Fresh CSV aggregation reproduces mean in-zone placement of 85.83%
+guided, 39.29% offset-plan and 28.34% HOLD. The worst guided trial is 37.31%. This is a much better headline than
+the earlier single-seed result.
+Uncertainty results need their tradeoff
+The 34-trial uncertainty study achieves 70.89% mean posterior center coverage across its 30 evaluation trials for
+nominal 90% intervals. The new calibration study has 20 paired trials, including 18 fresh evaluation pairs. For those
+fresh pairs, mixture/envelope posterior center coverage rises from 47.63% to 78.22% / 79.43%, while mean interval
+width grows from 16.87 ft to 28.62 / 35.11 ft. Median-center error does not improve. Five fixed bias hypotheses are
+used, not learned bias identification. An out-of-support +28 API case still covers 0/101 stations. This is a
+coverage/precision tradeoff, not calibrated 90% confidence.
+Fresh checks and the red CI
+All 329 indexed study hashes match, and study aggregates were recomputed. Six focused modules yield 94 pass,
+one fail. The documented case-study command succeeds: 100 steps, CSV/PDF output, 97.1743% guided versus
+38.0716% HOLD and zero DLS violations in the seed-123 synthetic example. All study trials were not regenerated.
+Exact-head CI reports 417 pass and one v1 golden-byte failure; downstream build/example steps are skipped. The
+same four-object digest probe gives identical old/current engine bytes in this review environment. The
+demonstrated problem is the reference-fixture/portability contract, not an established change in v1 behavior.
+Specific improvements
+First: establish the intended numeric contract and reference environment. Retain same-environment legacy parity
+and define cross-platform numeric tolerances where appropriate. Do not silently replace hashes. Second: repair
+Volve onboarding: its README points to an unpublished project/source directory. Provide explicit acquisition/import
+instructions or a distributable example. Third: lead the case study with one decision and the broader robustness
+study, then the calibration failure and repair tradeoff.
+Portfolio use: strong scientific workflow, QA and geoscience evidence. Field performance, real-well onboarding and calibrated
+uncertainty remain unverified. Existing public study outputs can be presented with those limits while CI is repaired.
+Sources: Current workflow | Robustness study | Calibration study | Volve instructions | Exact-head CI.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/README.md
+https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/robustness_v1/README.md
+https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/calibration_v2/README.md
+https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/data/volve/README.md
+https://github.com/Tanner-Eischen/GeoSteering/actions/runs/44124341124
+--- PAGE 12 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+12 / 23
+DETAILED REVIEW · BUILDING SEGMENTATION
+Make error diagnosis the main story
+Reviewed main at aa37cb55032566e7944f19d2dab2c5e555373bf8
+New architecture and background-error studies; no new external-transfer improvement.
+U-Net/ResNet-34, U-Net++/ResNet-34 and SegFormer-B0 each ran 40 epochs with one seed, a common batch-16
+recipe and validation-best checkpoint selection. The test split had already been inspected. The table is descriptive
+reused-test evidence, not a fresh independent holdout.
+Model
+Validation IoU
+1,036 tiles
+Reused-test IoU
+2,416 tiles
+False-positive pixels
+685 empty tiles
+U-Net / ResNet-34
+0.913608
+0.890162
+82,495
+U-Net++ / ResNet-34
+0.917648
+0.884568
+977,484
+SegFormer-B0
+0.903176
+0.881707
+104,345
+The empty masks contain 179,568,640 pixels. U-Net++ does better on building-containing tiles but produces enough
+background false positives to reverse the overall ranking. The selected agricultural-looking examples are post-hoc
+extremes; their appearance does not establish a texture-bias cause. A background-selection experiment is specified
+but has not run.
+Fresh verification
+55 focused tests pass and current CI is green. All three 2,416-row confusion tables reproduce aggregate metrics
+and empty-mask counts. All 12 architecture-packet and seven texture-packet hashes match. These checks validate
+arithmetic, artifacts and code; training and checkpoint inference were not rerun.
+Confirmed defect in the experimental GeoTIFF path
+A fresh 64 × 64 projected raster fixture with a 16 × 16 NoData hole has 3,840 valid square meters. With a controlled
+constant-foreground TinyUNet, the current pipeline reports 4,096 square meters, turns all 256 invalid cells positive
+and exports them as valid. The 6.67% excess demonstrates validity-mask loss, not trained-model accuracy. This
+defect concerns the research GeoTIFF path, separately from PNG/JPEG/WebP upload serving.
+Repair: carry validity through reading, percentile normalization, thresholding, raster export and polygonization.
+Preserve invalid pixels separately from class zero. Assert valid-area denominator, GeoJSON hole/area and output
+metadata in the regression. Then publish a small CPU packet-replay command and correct GitHub About, which still
+advertises address-to-roof imagery.
+Keep the result families separate
+Earlier portfolio CPU WHU IoU 0.892125/2,416 and external Vegas 0.401588/32 and Paris 0.047352/32 concern an
+older model/protocol. They do not become results of the new architecture study. The public compact packets do not
+contain all trained weights or source imagery, and the earlier CPU driver is still absent from the current source.
+Sources: Architecture study and diagnosis | GeoTIFF read/export path | Prior CPU/transfer case evidence | Exact-head CI.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/docs/WHU_ARCHITECTURE_COMPARISON_2026-11-14.md
+https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/roof_pipeline/predict.py
+https://tanner-eischen.github.io/case-studies/roof-segmentation.html
+https://github.com/Tanner-Eischen/RoofSegmentation/actions/runs/43880455737
+--- PAGE 13 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+13 / 23
+DETAILED REVIEW · MARSHAB / MARSGIS
+A credible deployed geospatial workflow
+Reviewed codex/portfolio-validation at 833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0
+No new published default or feature-branch update was found.
+What remains strong
+MarsGIS combines checksum-pinned elevation sources, source-specific planetary radii and vertical references,
+missing-data handling, bounded terrain processing, asynchronous routes and georeferenced exports. Its map/3D
+interface makes the scientific pipeline observable. This is strong evidence for GIS, scientific software, data QA and
+implementation roles.
+Three archived CTX routes were checked against an independent SciPy Dijkstra solution within a relative cost
+tolerance of 1e-6 on the serialized graph. That historical numerical comparison is more informative than a generic
+“AI habitat selection” description. It establishes graph-cost agreement, not physical mobility or habitat safety.
+What was verified now versus earlier
+Now: root and readiness endpoints return HTTP 200. The independently computed fingerprint of all 94 backend
+Python files matches the live service and the Nov 1 receipt. Eight archive hashes match. The default-head CI is green.
+These checks establish current health and backend parity; they do not independently identify every deployed
+frontend byte.
+Recorded Nov 1 acceptance: the later public receipt shows CTX/MOLA routing, 3D interaction, full computation and
+12 artifact downloads, without an observed restart. The full comparison HTTP smoke workflow, including artifact
+verification, took 212.716 seconds; this is not the duration of the combined browser session. The receipt
+supersedes the older “public rerun pending” note. Today's review did not repeat the full computation. One
+successful journey is not a capacity guarantee.
+The requested elevation chart is still missing
+The backend already returns cumulative distance_m and elevation_m samples. The TypeScript type and fixture
+include elevation_profile, but MarsExplorer does not render the field. This is an unfinished UI feature over existing
+backend support, not a need to invent a new elevation service.
+Implement: place a distance-versus-elevation chart under route metrics; label distance, elevation, source, spacing
+and vertical reference. Keep values independent of 3D exaggeration and invalidate stale results with the route. A
+synchronized map/3D sample selection would make the workflow easier to inspect. Add the feature to the card only
+after the UI and deployed acceptance record exist.
+Improve first contact and evidence navigation
+Offer a ready Jezero example immediately and make full recomputation optional. Put the successful public receipt in
+a single validation index, date historical failure/pending notes and add a frontend build digest beside the backend
+fingerprint. The case should show the map result, one geospatial correctness decision, the independent route check
+and an explicit export.
+Sources: Workflow and source contracts | Existing elevation samples | Current UI | Nov 1 public acceptance | Live explorer.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/README.md
+https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/marshab/analysis/planetary_routing.py#L367
+https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/webui/src/pages/MarsExplorer.tsx
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/reports/browser-acceptance-2026-11-01/mars-public-after-csr.json
+https://marshab.onrender.com/
+--- PAGE 14 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+14 / 23
+DETAILED REVIEW · HARBORFORGE
+Promote the evaluation design
+Reviewed codex/evaluation-platform at 28df64ff10eea7d94b1d138cc7e9a697b8861d81
+New iterative task development; empirical claims need a clearer public evidence boundary.
+What improved
+The new controller separates proposals, independent validation, fixed solver panels, reflection and parent/child
+lineage. The bounded planning workflow uses exact reference and independent solvers for up to 16 binary
+decisions. An accepted revision must preserve the parent requirements, add a meaningful correctness constraint
+and satisfy a preregistered matched difficulty gate. Incomplete evidence remains inconclusive. This is substantial
+research-engineering work.
+Evidence
+What can be stated
+Historical public calibration
+Four models × three task templates × two repeats: 24 trials, 14 passes, 10 budget
+stops. The 138 provider requests are not 138 independent trials.
+New iterative study narrative
+Author reports 54 cells: 30 passes, 23 provider errors, one timeout. All scored
+solutions pass; 24 cells remain unscored. No verified difficulty improvement.
+New planning workflow
+Implemented gate/controller behavior. No live-model difficulty certificate has yet been
+earned for the new schema-4 workflow.
+New public evidence gap
+Three linked files under artifacts/openrouter-iterative-study-20261116-v2 are absent from the reviewed archive and
+return 404: the live summary, sealed-archive verification and post-study verification receipt. The containing
+narrative returns 200. Its 54-cell counts and claims of 428 archived files and 1,268 native tests remain
+author-reported. This is a publishing gap, not evidence that the run did not occur.
+Fix: publish a reviewed, sanitized bundle under tracked docs/evidence, with source/task identities, planned and
+observed counts, inclusion rules, outcomes and replay instructions. Preserve private task and credential boundaries.
+Keep the new study off the main measured-result line until the bundle is available.
+Two previous defects still reproduce
+Duplicate attempts: orders [0,1,0] and [1,0,0] are accepted while [0,0,1] rejects. Keep a separate seen set for task
+version, repeat and attempt before choosing a final attempt. Failed report retries: a missing fixture leaves the final
+output directory behind; a second attempt fails with FileExistsError. Build in a temporary sibling and rename
+atomically only after success.
+Fresh difficulty/statistics/report/replay checks: 85 passed. A broader expensive selection was stopped and is not
+counted. A successful CI run for this exact head was not established; older failing main runs must not be attributed
+to it. Add a current-branch CI link and one public model-produced worked example, keeping the existing
+author/reference repair correctly labelled.
+Sources: Difficulty contract | Study narrative and links | Attempt accounting | Report builder.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/DIFFICULTY_SEARCH.md
+https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/ITERATIVE_EUREKA.md
+https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/src/harborforge/analysis/statistics.py#L99
+https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/scripts/build_free_model_case_study.py#L244
+--- PAGE 15 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+15 / 23
+DETAILED REVIEW · PARAMETRIC MODELLER
+A stronger software correctness case
+Reviewed main at fb295a6da2b23a182c55d5ea3964e4af01f08cfa
+Document safety, historical metadata and manufacturing export improvements.
+Substantive implementation changes
+New/Open/Recent/example loading now share Save/Discard/Cancel behavior. Cancellation preserves state, discard
+retains recovery, and recovery failure blocks replacement. Asynchronous saves track document epoch/revision so
+stale completions cannot mark a different or newly edited document saved. Imported documents are validated
+before replacement.
+Manufacturing metadata follows historical transforms, patterns and component revisions; consumed bodies are
+excluded from duplicated material. Assembly updates are transactional. Unsupported commands are disabled
+explicitly. New STL, STEP and 3MF paths validate visible solids, block active previews, convert to millimeters and
+reject invalid shells. STEP is faceted AP203 for planar boundaries, not general curved-surface CAD.
+Fresh checks
+1,361 tests in 156 files pass. The current frame generator produces 26 verified artifacts, including
+saved/reopened scenes, cut lists, inch/mm drawings, PDF text and DXF-unit checks. The 18-inch and 20-inch
+source-board examples produce outer frames of 24 × 18 and 26 × 20 inches. Four boards remain. This is an explicitly
+constructed geometry update, not a universal constraint solver. The static web release builds locally.
+Why exact-head browser CI fails
+CI passes installation, lint, type checking, coverage and build. The browser test loads, edits, undoes/redoes, rejects
+invalid input and downloads the scene, then invokes New and expects the frame to disappear. Its exact-run
+screenshot shows “Save your changes?” with Cancel, Discard changes and Save. The test omitted the newly
+required disposition step. The edit did not fail; the remaining browser assertions were not reached.
+Repair: assert the prompt, verify Cancel preserves the frame, explicitly choose Save/Discard and continue through
+import, recovery and CSV. Do not simply delete the assertion. Keep local packaging success separate from the failing
+hosted browser run.
+Close the delivery gaps
+Current Playwright targets the Vite development server at root. The production index uses /assets/... and
+/favicon.svg; a GitHub project-site subpath needs base-path configuration and acceptance against the actual built
+artifact. Add browser downloads and independent parsing for PDF/SVG/DXF and the new model formats. Export unit
+tests are useful but do not certify browser delivery or every CAD reader.
+Provide a verified public preview when ready. Until then, use case-study, source and static-package labels. The cut
+list summarizes parts and board feet; no merged purchasing plan, kerf-aware nesting or stock optimization was
+found. Keep those separate future features.
+Sources: Changed behavior | Export contracts | Browser acceptance | Production path configuration | Exact-head CI and artifacts.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/plans/audit_fixes_2026_11_16.md
+https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/export/README.md
+https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/e2e/frame-example-workflow.spec.ts#L85
+https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/vite.config.ts
+https://github.com/Tanner-Eischen/ParametricModeller/actions/runs/44122710448
+--- PAGE 16 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+16 / 23
+DETAILED REVIEW · GHOSTFOLIO AGENT
+Several fixes, one critical claim still open
+Reviewed main at 3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23
+Application hardening and source-bound evaluation improve the project substantially.
+The update adds owner authentication, persistent verification settings and an outcome harness alongside seven
+typed tools, FastAPI and React. Fresh verification/evaluation tests yield 365 passes; exact-head CI is green. Initial
+local failures were inherited SOCKS-proxy configuration, resolved without changing source.
+Previous finding
+Fresh synthetic replay or inspection
+Wrong financial field
+With total_value=30000 and stock_price=180, “portfolio total $180” is still accepted at
+heuristic confidence 95 and the pipeline passes.
+Failure propagation
+Unsupported “$999” now fails both checker and pipeline. Correct “$30,000 total” passes.
+Empty evaluation criteria
+75 catalogue cases now contain 131 criteria and zero empty lists. The normal validation
+command succeeds.
+Reproduction and provenance
+A keyless benchmark runs. Final real-model reports bind 76 source files, data/settings
+and per-trial records.
+Do not confuse the benchmark with the production verifier
+The production checker still flattens numbers into a set; numeric membership does not establish metric, account or
+currency. The stricter benchmark grader does not repair this path. Bind claims to typed evidence identities. Tests
+should reject $180 as total, accept it as share price, accept the $30,000 total, reject wrong-account/currency matches
+and verify that failure reaches API/UI metadata. The heuristic score is not calibrated confidence.
+What the evaluation results actually show
+Fresh keyless replay: 12 development scenarios × two repeats × two deterministic policies, 48 trials total.
+Deliberately faulty control 10/24; corrected policy 24/24. This demonstrates injected-fault detection, not LLM
+improvement. The chat app still needs model access.
+Published real-model evidence: 48 development trials plus 16 reserved-scenario trials across 20 synthetic
+scenarios. Both prompts score 24/24 on development and 8/8 on reserved scenarios: 64 successes, no measured
+accuracy advantage. Both use the same model and repaired harness; this does not isolate all code changes. The
+185 accepted completions are not 185 trials. Reserved fixtures were previously inspected, not blind. These
+controlled-adapter results do not establish FastAPI/React acceptance.
+Reports identify a dirty working tree based on the previous commit. Of 76 file hashes, 28 match current bytes; 48
+match after reconstructing Windows CRLF. No substantive differences were found in those files. Publish an exact
+experiment source archive and EOL policy rather than describing the run as a clean current-commit experiment.
+The Railway deployment was removed. Keep the single-owner, single-worker scope visible, add a synthetic end-to-end app
+walkthrough and lock the backend dependency set. Replace the current website's unsupported wrong-field rejection claim
+immediately.
+Sources: Production checker | Failure propagation | Real-model evidence | Keyless harness | Deployment scope.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py#L77
+https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py#L271
+https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md
+https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md
+https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/README.md
+--- PAGE 17 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+17 / 23
+DETAILED REVIEW · NLWEBAGENT
+Ready for supporting QA placement
+Reviewed main at 165e4e40876f2054364ff9175ac4df35363cf39c
+The update directly addresses the earlier command and outcome-verification problems.
+The important behavior changes
+Assertion exits: the CLI now raises its final Typer exit after exception handling, avoiding the previous success-status
+problem. Success exits zero; failed checks exit nonzero. Targeted regressions cover both paths and cleanup.
+Task completion is not enough: the test command accepts repeated explicit --expect assertions. A verified pass
+requires task completion, at least one expectation and all expectations passing against the final page. Without
+expectations it returns unverified, false and exit 1. This is a useful, explainable contract for employers reviewing QA
+work.
+Recording has a clear scope: the record command requires --task and rejects a missing task before browser/model
+execution. It exports executed actions and assertions from a successful automated task. Manual-interaction
+recording remains explicitly unsupported. Do not describe that unsupported path as implemented.
+Authentication and replay: login checks require an explicit visible postcondition and domain. Exported sensitive
+typed values become required environment references. Provider/model regressions, navigation failures and replay
+controls are now part of the suite. These are implementation safeguards, not a measured guarantee of arbitrary-site
+success.
+Fresh verification and current CI
+An editable install in an isolated environment and the browser-free suite completed with 176 passed and eight
+deselected. No model-provider requests were made. Exact-head CI passes on Python 3.10, 3.11 and 3.12 and runs
+browser fixtures and retries. Browser tests were confirmed in CI, not rerun locally in this review. Current lint/build
+gates also pass.
+What should improve next
+Publish one dedicated case study. Use a local form or fixture with a concrete business outcome. Show a passing
+assertion, an intentionally absent outcome that fails, the resulting exit codes and the generated Playwright test.
+Show that recorded events correspond to executed actions. This demonstrates the useful behavior without asking
+an employer to supply API credentials.
+Keep measurement categories separate. Mocked providers and deterministic browser fixtures establish
+implementation behavior. If later measuring real model success, define tasks, providers/versions, trial counts,
+failure categories and costs separately. Do not turn 176 passing tests into a 100% natural-language automation
+success claim.
+Improve the first screen. Put the example and verified-outcome contract above installation details; state alpha
+status and manual-recording limits near the commands. Keep installation, authentication setup, generated tests
+and failure artifacts in distinct, clearly named sections.
+Placement: second card on AI/QA and third on software/support. Add a small homepage discovery link, while retaining the agreed
+six featured cards. Its proposed case endpoint is /case-studies/nlwebagent.html.
+Sources: Assertion exit handling | Explicit test expectations | Record command scope | Current usage and limits | Exact-head CI.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/assert_cmd.py#L64
+https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/test.py#L89
+https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/record.py#L84
+https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/README.md
+https://github.com/Tanner-Eischen/NLWebAgent/actions/runs/44022916393
+--- PAGE 18 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+18 / 23
+SUPPLEMENTARY REPOSITORIES
+Retain depth without diluting the front page
+These projects were also rechecked because they appear in retained case studies, the résumé or the broader
+portfolio history.
+LegacyLens / Quasar
+The private main branch remains bd474693, unchanged. Current README and CLI still disagree: README uses
+ingest --repo and serve; source expects --repo-url and server. Ingest/query/eval still print TODO and return success.
+The public case describes a later functional release, but that release is not established by the current private head.
+Source inspection this turn did not reproduce the database-backed workflow.
+Action: reconcile the actual tested implementation with the repository, make advertised commands invoke it and fail nonzero when
+unsupported, and bind the public receipt to exact source. Retain the case as secondary scientific-code retrieval work, with the
+release/source distinction. Do not publish a private source URL as an employer CTA. Existing public case.
+Adversarial Correctness
+The retained page and evidence are unchanged. The artifact describes four controls over 152 cases, including an
+unsigned control with 117 passes and 35 failures. The public JSON checksum matches. That confirms artifact
+integrity, not full implementation reproducibility. No current repository source for a complete review was
+established.
+Action: preserve it as a supporting QA/verification example, state the code-access boundary and attach a minimal public replay if
+feasible. Keep “control results,” “test cases” and real deployment performance separate. Existing public case.
+SocratesTutoring
+Main remains 5d194200. The default npm test script points to absent src/cli-tester.ts; the alternative Jest command
+includes --passWithNoTests. Source shows learner/tutor session persistence and mocked-provider unit tests, but
+there is no new measured tutoring-outcome evidence. Earlier green CI does not make a broken advertised
+entrypoint usable.
+Action: repair the documented test command and make an empty suite fail. Add one inspectable dialogue with a defined teaching
+objective, rubric and failure analysis. Teaching experience should carry education applications now; this project can become
+supporting evidence after that work. Reviewed package scripts.
+PublishingStrategist
+Master remains 29a9a34d. The small Python test set checks metadata; synthetic related/trend generation remains
+part of the implementation, with limitations disclosed in README. No new provider-linked outcome study was
+found. It is a useful integrations prototype, with insufficient evidence to displace the main projects.
+Action: provide a no-key fixture replay, visibly distinguish synthetic from retrieved data, and test provider failure/timeout behavior
+and output provenance. Give it a focused integrations case only when that path is reproducible. Reviewed scope and setup.
+Presentation decision
+Keep these out of the six-card homepage gallery. Existing case endpoints remain valid for deliberate deep links. Do
+not add a new card merely because a repository exists. Promotion should depend on a clear user task,
+source-bound evidence and a useful connection to the application.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/case-studies/legacylens.html
+https://tanner-eischen.github.io/case-studies/adversarial-correctness.html
+https://github.com/Tanner-Eischen/SocratesTutoring/blob/5d19420093e6b4393298d6fe04295da704383354/package.json
+https://github.com/Tanner-Eischen/PublishingStrategist/blob/29a9a34d329fc561fc99b229ab41b0413f158a64/README.md
+--- PAGE 19 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+19 / 23
+COVERAGE OF THE ENTIRE SEARCH
+Which page to send for which role
+These are role families and employer examples from the earlier search. This review does not recheck vacancy
+status, deadlines or compensation.
+Role family / earlier examples
+Best initial page
+Evidence to put first
+Environmental geology
+Barr; similar consulting roles
+Geoscience
+AECOM drilling oversight, groundwater/geospatial
+analyses and reports. This is direct relevant experience, not
+a starting-from-zero narrative.
+Geophysics / field data
+Terracon; Bedrock
+Geoscience
+AECOM and UT seismic work. Explain specific
+acquisition/processing experience; do not imply unverified
+commercial equipment proficiency.
+GIS / geospatial data
+Carver County; onX
+Geoscience
+Mapping/data QA plus MarsGIS. Identify actual Esri/QGIS
+and administration experience separately from custom
+map development.
+Scientific software / hydrology
+LimnoTech; research roles
+Software, with
+geoscience cross-link
+Python workflows, numerical checks and source/data
+contracts. AECOM and research provide domain context.
+Environmental software QA
+EarthSoft
+AI/QA or software;
+geoscience cross-link
+AECOM domain context plus executable checks,
+reproducible failures and user-facing troubleshooting.
+State EQuIS familiarity accurately.
+AI evaluation / technical SME
+Benchmark, research and review roles
+AI/QA
+Snorkel first, HarborForge next, then NLWebAgent and
+controlled evaluation evidence.
+Application development / data / QA
+Software
+Hack the Gap, CAD, MarsGIS and NLWebAgent. Focus on
+maintained workflows, state, interfaces, validation and
+tests.
+Implementation / integrations
+MeridianLink; Cleo
+Software
+Requirements, integrations, data validation, diagnosis,
+documentation and teaching. Avoid inferring EDI or
+domain expertise from generic projects.
+Lab / materials / measurement
+Element; MnDOT
+Geoscience
+Research methods and actual field/lab work. Clarify direct
+materials testing, calibration and equipment experience in
+the application.
+Applications / field service
+Nordson; Stryker
+Software or
+geoscience, as duties
+require
+Troubleshooting, physical measurement and
+communication. CAD is supporting evidence, not proof of
+device-service experience.
+Inspection / utility operations
+Weights & Measures; water trainee
+Geoscience,
+supplementary
+AECOM fieldwork, procedural discipline, reporting and
+practical skills. Eligibility and required licenses belong
+prominently in the résumé/application.
+Rail / conductor / train crew
+Union Pacific; CPKC
+Résumé first;
+homepage optional
+Relevant work habits, field readiness and actual eligibility.
+The project portfolio is secondary and should not dominate
+the application.
+Teaching / tutoring / technical training
+Software for technical
+training; résumé first
+for teaching
+StudyPoint/AirTutors experience and communication
+outcomes. SocratesTutoring remains optional supporting
+work.
+The same three pages can serve overlapping roles. Choose the page whose first experience block matches the job, then use the
+application note to name the most relevant case study. There is no need to invent extra role-specific credentials or duplicate
+projects.
+
+SOURCE LINKS:
+
+--- PAGE 20 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+20 / 23
+RÉSUMÉ AND FIRST-CONTACT COPY
+Align the PDF with the updated site
+The live résumé is byte-identical to the repository PDF and still contains earlier project claims. New focus pages
+should not lead to contradictory evidence.
+Keep the experience, change its order by audience
+The current résumé already provides useful concrete experience: AECOM oversight for 25+ wells/borings and 6+
+reports; Snorkel 50+ authored tasks and 100+ identified defects; Hack the Gap 10+ features/integrations and three
+client projects; UT seismic workflows; teaching. Preserve the supported quantities, dates and role titles. Reorder
+emphasis for each application.
+Résumé / page
+Recommended first-page emphasis
+General portfolio résumé
+Broad technical summary, selected experience across geology, evaluation and
+delivery. Avoid opening with only AI engineering if it is the default for the entire
+search.
+Geoscience version
+AECOM, UT research, geology education/credentials, field/data methods, then a small
+relevant project section.
+AI/QA version
+Snorkel, scientific evaluation methods, HarborForge/NLWebAgent, then delivery and
+teaching as support.
+Software/support version
+Hack the Gap, implementation/troubleshooting skills, teaching and selected
+application workflows. Put frameworks in a concise skills section.
+Three project sections need specific corrections
+RoofSegmentation: the current PDF uses the older 87.22% validation/890-image and approximately 10 ms
+inference wording. Replace it with the specific study being presented now, including model, split, denominator and
+hardware when timing is claimed. Prefer the three-architecture comparison and error diagnosis. Do not mix the CPU
+baseline, older external transfer and new reused-test results.
+Ghostfolio: distinguish historical deployment from current availability. The removed Railway app cannot support a
+current “live demo” implication. Replace an unbound 88% coverage line with the current source-bound evaluation
+scope or a newly measured coverage report. State that the 64 final controlled model trials show equal scores, not a
+demonstrated accuracy gain.
+NLWebAgent: describe automated task recording and explicit outcome assertions. Manual user-session recording
+is unsupported. The current browser-free regression count and passing browser CI are defensible implementation
+evidence, separately from real model task success.
+Credentials and buttons
+The current résumé explicitly states the PhD; the homepage says doctoral research. Use consistent, accurate
+credential wording without unilaterally downgrading the stated qualification. All focus pages may initially link the
+actual /assets/resume.pdf. Add separate résumé buttons only after the targeted PDFs are created and checked. This
+review creates no replacement résumé files.
+Source: Current live résumé and Reviewed homepage. Project-specific evidence is on pages 11-17.
+
+SOURCE LINKS:
+https://tanner-eischen.github.io/assets/resume.pdf
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/index.html
+--- PAGE 21 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+21 / 23
+IMPLEMENTATION SPECIFICATION
+Files and content to change
+The existing static HTML/CSS/JavaScript site can support this organization. No framework migration is needed.
+File or area
+Required change
+index.html
+Replace introduction/availability copy; add three focus tiles; elevate AECOM and
+teaching; reorder the six cards; add NLWebAgent discovery link; consolidate
+redundant technical-focus content.
+for/geoscience/index.html
+for/ai-evaluation/index.html
+for/software/index.html
+Create the three pages exactly as specified on pages 4-6. Add meaningful titles,
+descriptions, canonical URLs, shared navigation and résumé/contact links.
+case-studies/*.html
+Refresh the six existing main cases. Create nlwebagent.html. Preserve LegacyLens
+and Adversarial Correctness endpoints. Add labelled evidence/limits sections
+rather than long undifferentiated link lists.
+scripts/site-files.mjs
+Add for to discoverPages directory traversal. Current discovery only walks
+case-studies, projects, scientific-software and ai-evaluation. Without this change
+the new focus pages will not be included in the build.
+package.json
+Include for/**/*.html in format and format:check. Existing pageUrl handling
+already maps index.html to a trailing-slash route.
+content/projects.json
+Update revision/evidence/readiness metadata; add NLWebAgent; list every page
+where a card appears. Keep source revision separate from a frozen experiment's
+own source identity.
+content/claims.json and evidence
+assets
+Replace stale or contradicted claims; register actual results, scope, hashes and
+dates. Do not mark author-reported Harbor results as independently verified.
+Keep historical receipts dated.
+css/style.css and js/custom.js
+Style focus tiles and reusable cards; preserve accessible navigation, focus
+indication and responsive behavior. No visitor-detection or hidden automatic
+filtering is needed.
+Images, résumé and build outputs
+Replace stale visuals and alt text, especially Ghostfolio. Add actual result images.
+Generate résumé variants separately if chosen. Let the build regenerate sitemap,
+robots and manifest outputs.
+One content source, several placements
+Today the cards are authored in HTML; projects.json does not automatically render them. Either update every
+occurrence consistently or add a small build-time shared card template driven by structured metadata. Store shared
+title, description, evidence, scope, image and case URL once; store the focus-specific relevance sentence and order
+separately. Keep the site static.
+Source: Current page discovery | Current scripts | Current project metadata.
+
+SOURCE LINKS:
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/scripts/site-files.mjs
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/package.json
+https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/content/projects.json
+--- PAGE 22 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+22 / 23
+PRIORITIZED WORK
+What to do in what order
+Separate factual content corrections, repository repairs and optional presentation improvements. A single
+imperfect project should not delay every application.
+Priority
+Concrete work
+Done when
+1 · Correct public
+claims
+Remove Ghostfolio's unsupported wrong-field rejection
+claim/image. Separate controlled benchmark success
+from production behavior. Remove stale live-app
+implications. Keep Harbor's 54-cell study
+author-reported.
+Website, résumé, source README and
+card metrics agree about the supported
+result and its scope.
+2 · Publish the
+new
+organization
+Create the three focus pages; elevate AECOM; reuse
+shared case URLs; add the NLWebAgent case and
+homepage discovery link. Refresh all six cards.
+A hiring manager can enter the relevant
+URL, see applicable experience
+immediately and open the intended
+project without interpreting raw links.
+3 · Fix
+correctness
+defects
+Ghostfolio metric/account/currency binding; Roof
+GeoTIFF validity masks; Harbor duplicate-attempt
+accounting and atomic report generation.
+Counterexamples now fail correctly, valid
+examples still pass and the changed
+behavior reaches the normal
+application/report path.
+4 · Restore
+current
+acceptance
+gates
+CAD unsaved-work browser step and remaining flow.
+GeoSteering golden-fixture/reference-environment
+contract. Establish current-head Harbor CI.
+Each exact revision has a meaningful
+completed gate. No assertion is
+weakened merely to make a badge
+green.
+5 · Publish
+missing
+evidence
+Tracked sanitized Harbor receipt bundle; clear
+source/EOL identity for Ghostfolio; one-command Roof
+packet replay; corrected Volve acquisition/import
+instructions.
+A new reviewer can reach the advertised
+files and reproduce the stated level of
+evidence from the documented
+entrypoint.
+6 · Improve
+interactive
+presentation
+Mars elevation-profile UI using existing samples;
+immediate Jezero example; CAD built-subpath preview
+and export acceptance; recorded NL assertion workflow.
+The feature is implemented and observed
+in the intended delivery environment
+before its card advertises it.
+7 · Expand only
+if useful
+Targeted résumé PDFs, selected secondary cases,
+background-training study or CAD purchasing
+summary.
+Each addition answers a specific role or
+product need and has an explicit
+evidence boundary.
+The highest-value application material now
+For geoscience, lead with AECOM and use MarsGIS/GeoSteering as current technical evidence. For AI evaluation,
+lead with Snorkel, HarborForge's implemented design and its existing public calibration. For software/support, lead
+with Hack the Gap, CAD's inspectable outputs and NLWebAgent's repaired outcome checks. Use Ghostfolio as a
+transparent integration/evaluation case while its numeric binding is repaired.
+This priority order is a recommendation. No fixes, publication or deployments were performed as part of this document.
+
+SOURCE LINKS:
+
+--- PAGE 23 ---
+TANNER EISCHEN  /  PORTFOLIO UPDATE
+NOVEMBER 18, 2026
+Repository review and proposed portfolio specification
+23 / 23
+ACCEPTANCE AND REVIEW BOUNDARIES
+How to verify the portfolio update
+A concrete checklist for the eventual implementation, followed by the limits of this review.
+Site acceptance
+Routes: the proposed change takes the existing nine-page site to 13 pages: three focus pages and one
+NLWebAgent case. Open each route directly, including all trailing-slash /for/ paths. Verify navigation, canonicals,
+résumé links, image paths and a clean unknown-page response.
+Content: homepage has six cards in the prescribed order; geoscience has three; AI/QA and software/support each
+have four. There are 17 full card placements across those four pages. Shared card facts and case URLs agree.
+NLWebAgent also has a small homepage discovery link. AECOM is visible in selected experience and leads
+geoscience.
+Build: run the existing check:release against the updated site, inspect the built artifact and verify that for/ is
+discovered. Check the generated sitemap and manifest. The current site's passing release check is a baseline, not a
+test of pages that do not yet exist.
+Presentation: inspect desktop, tablet and mobile layouts, keyboard navigation, focus, headings, contrast, alt text
+and button wrapping. Check links from directly loaded focus and case pages.
+Evidence: pin study/source references, verify downloaded checksums and keep descriptive link labels. A repository
+link is source; a PDF/JSON is a download; Mars is the currently verified public interactive demo. A future
+CAD/NL/Ghost live button requires a real verified destination.
+Verification performed for this document
+Area
+Fresh work and its boundary
+Source and metadata
+Current published heads/default branches, selected file differences, CI jobs and advertised
+entrypoints. Private Quasar was inspected read-only; Adversarial implementation was
+unavailable.
+Executable checks
+Targeted project suites, CAD frame/export generation, GeoSteering's normal example,
+Ghostfolio keyless benchmark, regression counterexamples and current portfolio release
+check.
+Archived experiments
+Study-file hashes, Roof per-image confusion arithmetic, Geo study aggregates, Ghost
+source manifests and trial denominators. Full training and real-model experiments were
+not repeated.
+Deployment
+Mars public health and backend-source parity; current portfolio source/build identity.
+Earlier full public browser receipts remain explicitly dated historical evidence.
+How to keep this specification current
+When a repository changes, review the affected behavior and receipt before changing its result line. Keep
+“implemented,” “locally tested,” “published experiment,” “current CI” and “publicly deployed” as separate facts.
+Review completed November 18, 2026. No live financial data, provider spending, model training, messages, source pushes or
+deployments were performed. The complete recommendations and proposed public copy are contained in this document.
+
+SOURCE LINKS:

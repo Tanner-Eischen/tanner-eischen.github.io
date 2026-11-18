@@ -14,11 +14,13 @@ import re
 import sys
 from threading import Thread
 from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.error import HTTPError
 from urllib.request import urlopen
 import xml.etree.ElementTree as ET
 
 
 SITE_ORIGIN = "https://tanner-eischen.github.io"
+PUBLIC_PAGE_ROOTS = {"case-studies", "for", "projects", "scientific-software", "ai-evaluation"}
 
 
 def digest(data: bytes) -> str:
@@ -82,7 +84,16 @@ def verify_manifest(root: Path) -> tuple[dict, dict[str, bytes]]:
     )
     if fingerprint != manifest.get("content_fingerprint"):
         raise ValueError("Build content fingerprint mismatch")
-    pages = sorted(name for name in hashes if name.endswith(".html"))
+    # Keep route discovery aligned with site-files.mjs. HTML evidence downloads
+    # remain hash-checked public files but are not canonical portfolio pages.
+    pages = []
+    for name in sorted(hashes):
+        if not name.endswith(".html"):
+            continue
+        if name == "index.html" or name.split("/", 1)[0] in PUBLIC_PAGE_ROOTS:
+            pages.append(name)
+        elif not name.startswith("assets/"):
+            raise ValueError(f"HTML resource outside declared page or asset roots: {name}")
     if "index.html" not in pages:
         raise ValueError("Home page missing from built artifact")
     locations = [
@@ -154,9 +165,28 @@ def home_resources(payload: dict[str, bytes]) -> set[str]:
     return files
 
 
+def verify_missing_route(url: str) -> dict:
+    """Reject a successful fallback page or a server error for an unknown route."""
+    try:
+        with urlopen(url, timeout=10) as response:
+            raise ValueError(
+                f"Unknown route must return 404, received {response.status}"
+            )
+    except HTTPError as error:
+        with error:
+            if error.code != 404:
+                raise ValueError(
+                    f"Unknown route must return 404, received {error.code}"
+                ) from error
+            return {"route": urlsplit(url).path, "status": error.code}
+
+
 def verify_http(root: Path, budget_bytes: int = 1_500_000) -> dict:
     root = root.absolute()
     manifest, payload = verify_manifest(root)
+    missing_route = "/__portfolio_unknown_route_check__/missing.html"
+    if (root / missing_route.lstrip("/")).exists():
+        raise ValueError("Unknown-route probe unexpectedly exists in the build")
     resources = home_resources(payload)
     size = sum(len(payload[name]) for name in resources)
     if size > budget_bytes:
@@ -199,6 +229,9 @@ def verify_http(root: Path, budget_bytes: int = 1_500_000) -> dict:
                         "sha256": digest(data),
                     }
                 )
+        unknown_page = verify_missing_route(
+            f"http://127.0.0.1:{server.server_port}{missing_route}"
+        )
     finally:
         server.shutdown()
         server.server_close()
@@ -212,8 +245,9 @@ def verify_http(root: Path, budget_bytes: int = 1_500_000) -> dict:
         "source_commit": manifest.get("source_commit"),
         "dirty_worktree": manifest.get("dirty_worktree"),
         "public_files": len(payload),
-        "http_requests": len(checks),
+        "http_requests": len(checks) + 1,
         "checks": checks,
+        "unknown_page": unknown_page,
         "home_resources": sorted(resources),
         "home_static_resource_bytes": size,
         "budget_bytes": budget_bytes,

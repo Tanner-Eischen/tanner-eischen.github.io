@@ -7,12 +7,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 from verify_built_site import (
     SITE_ORIGIN,
     page_url,
     verify_http,
     verify_manifest,
+    verify_missing_route,
     write_report,
 )
 
@@ -77,6 +80,43 @@ class BuiltSiteChecks(unittest.TestCase):
             ]
         )
         self.assertEqual(result["home_static_resource_bytes"], expected)
+        self.assertEqual(result["unknown_page"]["status"], 404)
+        self.assertEqual(result["http_requests"], len(result["checks"]) + 1)
+
+    def test_unknown_route_rejects_successful_homepage_fallback(self):
+        response = MagicMock()
+        response.__enter__.return_value.status = 200
+        with patch("verify_built_site.urlopen", return_value=response):
+            with self.assertRaisesRegex(ValueError, "received 200"):
+                verify_missing_route("http://127.0.0.1/missing")
+
+    def test_unknown_route_rejects_server_error_instead_of_counting_it_as_missing(self):
+        error = HTTPError("http://127.0.0.1/missing", 500, "Server error", {}, None)
+        with patch("verify_built_site.urlopen", side_effect=error):
+            with self.assertRaisesRegex(ValueError, "received 500"):
+                verify_missing_route("http://127.0.0.1/missing")
+
+    def test_downloadable_html_is_served_and_hashed_without_becoming_a_sitemap_page(self):
+        name = "assets/downloads/recorded-fixture.html"
+        self.files[name] = "<!doctype html><title>Recorded fixture</title>"
+        target = self.root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(self.files[name], encoding="utf-8")
+        self.refresh_manifest()
+        result = verify_http(self.root)
+        self.assertEqual(result["status"], "passed")
+        download = next(check for check in result["checks"] if check["path"] == name)
+        self.assertEqual(download["status"], 200)
+        self.assertEqual(download["sha256"], hashlib.sha256(target.read_bytes()).hexdigest())
+        self.assertNotIn(name, self.files["sitemap.xml"])
+
+    def test_html_outside_declared_routes_and_assets_is_rejected(self):
+        name = "unlisted.html"
+        self.files[name] = "<!doctype html><title>Unexpected page</title>"
+        (self.root / name).write_text(self.files[name], encoding="utf-8")
+        self.refresh_manifest()
+        with self.assertRaisesRegex(ValueError, "outside declared page or asset roots"):
+            verify_manifest(self.root)
 
     def test_changed_file_is_rejected(self):
         (self.root / "assets/logo.svg").write_bytes(b"changed")

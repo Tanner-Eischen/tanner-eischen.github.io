@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-18",
+  "status": "passed",
+  "command": "npm run check:release",
+  "content_fingerprint": "10728f70177e0e206ee467b465dd39a2c4565c34b0a4dced5153de44f2e8d83e",
+  "pages": 13,
+  "public_files": 94,
+  "http_requests": 99,
+  "node_tests": 42,
+  "python_tests": 14,
+  "scope": "Local release quality gate and artifact identity; deployment follows commit.",
+  "release_log_sha256": "40e09a498a3524adf3258f18534f057af2bdf201851b36468d3cb875bf1275e5"
+}

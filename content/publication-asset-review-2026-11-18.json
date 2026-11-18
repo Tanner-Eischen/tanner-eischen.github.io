@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-18",
+  "scope": "Updated general resume, summary figures derived from supplied review, and synthetic local NLWebAgent fixture/outputs. No private task content, credentials, real financial-account data or external stock imagery introduced.",
+  "historical_assets": "Retained historical assets keep their original review dates. New summary figures are labelled recorded results, not screenshots or new experiments. Supersedes the old Ghostfolio wrong-field visual; that file is excluded from the build.",
+  "assets": [
+    {
+      "path": "assets/downloads/nlwebagent-example.spec.ts",
+      "sha256": "ff81199c913630c3bdf04db19e8d250b9536db42a455b87cb2776d0c3a58c1f8",
+      "bytes": 698
+    },
+    {
+      "path": "assets/downloads/nlwebagent-search-fixture.html",
+      "sha256": "eb61e2c2ccd4da79f963ab01731daebe942588f3e0532b598934910de7351e13",
+      "bytes": 2497
+    },
+    {
+      "path": "assets/evidence/nlwebagent-fixture-2026-11-18.json",
+      "sha256": "4533157c410af2249e95fa381d9d8352fc68747177bfb215743191cdea907d85",
+      "bytes": 8463
+    },
+    {
+      "path": "assets/evidence/nlwebagent-fixture-2026-11-18.sha256",
+      "sha256": "60fd33d640115865e5b0bae438d8d80a8440d1830e687fa1aba775d2a232b336",
+      "bytes": 102
+    },
+    {
+      "path": "assets/evidence/portfolio-review-2026-11-18.json",
+      "sha256": "1db04acb70cf90d1d2e8aa873aab17a446f5c7d3b4c25d85b3a44a6cbeb73908",
+      "bytes": 16963
+    },
+    {
+      "path": "assets/evidence/portfolio-review-2026-11-18.sha256",
+      "sha256": "5f612ba5645be9a75cc7e1f42c41458cf5dc7d500156c9c475035caa317ce7ac",
+      "bytes": 99
+    },
+    {
+      "path": "assets/images/nlwebagent-complete-2026-11-18.png",
+      "sha256": "2788e947a3ef9f574bedb2adb750fe99b7cda870eb6affd8ef2f3bd51b0ada79",
+      "bytes": 7826
+    },
+    {
+      "path": "assets/images/nlwebagent-missing_outcome-2026-11-18.png",
+      "sha256": "91b44b3b63b4deb0f3330e269e9e2288f411ec5e55e9fe6de2cd3c8d75c1de03",
+      "bytes": 6754
+    },
+    {
+      "path": "assets/images/portfolio-geosteering-study.svg",
+      "sha256": "efe23a89b2e6603f46b7f2b3dbe5a33d3181b35b5f75a75cc1e72601097725d8",
+      "bytes": 2019
+    },
+    {
+      "path": "assets/images/portfolio-ghostfolio-study.svg",
+      "sha256": "c1476d62c0217d9c13c839615c0587f62661ffd230976996cea49f34ff53fcc2",
+      "bytes": 2447
+    },
+    {
+      "path": "assets/images/portfolio-harborforge-study.svg",
+      "sha256": "8445ef950b80f1e91bd92876c4bef7ffd924bebe7a0958f75518209e35cd10d9",
+      "bytes": 2744
+    },
+    {
+      "path": "assets/images/portfolio-nlwebagent-outcomes.svg",
+      "sha256": "96e37e8beb7742344d4e260c0aa33cf8ee49a5dcd88a87d9c6733118bf7985fe",
+      "bytes": 2167
+    },
+    {
+      "path": "assets/images/portfolio-roof-study.svg",
+      "sha256": "0a7ed9649e3b1572b4941a470e99ad9de9ee4b51edfed8e0c172aa74e334332c",
+      "bytes": 3316
+    },
+    {
+      "path": "assets/resume.pdf",
+      "sha256": "e8a3e1c5e8a457313f8d0226d1052c9f948f196cbbe5d08d9e1511665e9a6e4d",
+      "bytes": 184611
+    }
+  ]
+}

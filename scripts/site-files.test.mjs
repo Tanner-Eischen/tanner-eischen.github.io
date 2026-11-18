@@ -154,6 +154,25 @@ test("page discovery excludes docs, content and test workspaces", () =>
     put("content/template.html", "private");
     assert.equal(discoverPages(root).length, 2);
   }));
+
+test("focus pages are discovered and resolved through trailing-slash routes", () =>
+  fixture((root, put) => {
+    put("for/geoscience/index.html", '<a href="/">Home</a>');
+    put(
+      "index.html",
+      '<main id="main"><a href="/for/geoscience/">Geoscience</a></main>',
+    );
+    assert.ok(discoverPages(root).includes("for/geoscience/index.html"));
+    assert.ok(collectSite(root).files.has("for/geoscience/index.html"));
+    assert.equal(
+      pageUrl("for/geoscience/index.html"),
+      "https://tanner-eischen.github.io/for/geoscience/",
+    );
+    assert.equal(
+      resolveReference(root, "index.html", "/for/geoscience/").name,
+      "for/geoscience/index.html",
+    );
+  }));
 test("entrypoint values preserve escaped quotes and ampersands", () =>
   fixture((root) => {
     const compiled = versionEntrypoints(

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NLWebAgent | Tanner Eischen</title>
+    <meta
+      name="description"
+      content="Natural-language browser testing with explicit postconditions, failure exit status, automated action recording and generated Playwright tests."
+    />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="canonical"
+      href="https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+    />
+    <meta property="og:title" content="NLWebAgent | Tanner Eischen" />
+    <meta
+      property="og:description"
+      content="Natural-language browser testing with explicit postconditions, failure exit status, automated action recording and generated Playwright tests."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+    />
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="case-nav" aria-label="Project navigation">
+      <a href="/">Home</a><a href="/#work">Selected projects</a
+      ><a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
+      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
+    </nav>
+    <main id="main" class="case-shell">
+      <nav class="case-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <span aria-current="page">NLWebAgent</span>
+      </nav>
+      <header class="case-head">
+        <p class="eyebrow">AI evaluation / browser QA</p>
+        <h1>NLWebAgent: a completed action is not a passed test.</h1>
+        <p class="case-intro">
+          I built a browser-testing tool that makes the expected outcome
+          explicit. Executed actions, assertions and process status remain
+          inspectable, including when a task fails.
+        </p>
+      </header>
+      <p class="case-project">
+        NLWebAgent · Browser testing with explicit outcomes
+      </p>
+      <p class="case-note">
+        Last project review: November 18, 2026, at
+        <code>165e4e40876f2054364ff9175ac4df35363cf39c</code>. The review
+        records 176 browser-free tests passed and eight deselected. A separate
+        November 18 portfolio replay below now exercises two real Chromium
+        fixture outcomes and automated recording with a scripted provider; it
+        makes no arbitrary-site model-success claim.
+      </p>
+      <figure class="case-figure">
+        <img
+          src="../assets/images/portfolio-nlwebagent-outcomes.svg"
+          width="1200"
+          height="620"
+          alt="Explicit outcome contract: completed actions and a passing expectation produce success; a missing expected outcome fails; no expectations remain unverified"
+        />
+        <figcaption>
+          Explicit postconditions decide the result. Completing the requested
+          actions alone is insufficient.
+        </figcaption>
+      </figure>
+      <dl class="case-metrics">
+        <div>
+          <dt>browser-free tests in the review</dt>
+          <dd>176 passed</dd>
+        </div>
+        <div>
+          <dt>CI Python versions</dt>
+          <dd>3.10 / 3.11 / 3.12</dd>
+        </div>
+        <div>
+          <dt>tool maturity</dt>
+          <dd>Alpha</dd>
+        </div>
+      </dl>
+      <section>
+        <h2>The problem</h2>
+        <p>
+          A browser agent can click through a task without reaching the expected
+          business outcome. If the command reports success merely because
+          actions finished, failed login, missing saved data or an absent
+          confirmation can disappear behind a green process status.
+        </p>
+        <h2>My contribution</h2>
+        <p>
+          I built a natural-language browser-testing tool that records executed
+          actions and produces Playwright tests. Explicit page assertions
+          determine whether a task passes, while the CLI preserves failure
+          status, execution artifacts and cleanup. Regression coverage includes
+          navigation, authentication postconditions, model responses and replay.
+        </p>
+      </section>
+      <section>
+        <h2>One workflow: actions finish, but the outcome is absent</h2>
+        <ol class="case-flow">
+          <li>
+            Specify a task and at least one explicit expected page outcome.
+          </li>
+          <li>Execute the automated browser actions.</li>
+          <li>Check every expectation against the final page.</li>
+          <li>Persist the pass/fail result and artifacts, then clean up.</li>
+          <li>
+            Return zero only for a verified pass; return nonzero for failure or
+            an unverified result.
+          </li>
+        </ol>
+        <p>
+          For a form task, a completed submit action is distinct from a visible
+          confirmation. If the confirmation expected by the assertion is absent,
+          the task fails even when its actions completed. This is the outcome
+          contract, not a claim that arbitrary natural-language judgments are
+          independently reliable.
+        </p>
+        <section
+          class="case-table"
+          aria-label="Explicit task outcome contract"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Reviewed test-command contract
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Task actions</th>
+                <th scope="col">Explicit expectations</th>
+                <th scope="col">Result</th>
+                <th scope="col">Exit status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Complete</th>
+                <td>At least one; all pass</td>
+                <td>Verified pass</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Complete</th>
+                <td>Expected outcome absent</td>
+                <td>Failed</td>
+                <td>Nonzero</td>
+              </tr>
+              <tr>
+                <th scope="row">Complete</th>
+                <td>None supplied</td>
+                <td>Unverified; success false</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          The test command accepts repeated <code>--expect</code> arguments. The
+          assertion command raises its final Typer exit after exception
+          handling, avoiding the previous path that could turn a failed
+          assertion into a success exit.
+        </p>
+      </section>
+      <section id="fixture-replay">
+        <h2>Actual local fixture: one pass, one failed outcome</h2>
+        <p>
+          On November 18, 2026, the portfolio replay ran the unmodified CLI,
+          orchestrator, browser controller, assertion evaluator and code
+          generator at the reviewed source revision. A scripted provider
+          supplied a fixed action sequence in place of a model. Chromium, the
+          local search page and the final-page assertion were real; there were
+          zero provider calls.
+        </p>
+        <p>
+          Both cases use
+          <code>--expect "count(#results .result-item) &gt;= 4"</code>. The
+          complete case types a query and clicks Search. The counterexample
+          types the query but omits the Search click, then reports DONE. Its
+          action execution still reports success, but the business outcome is
+          absent.
+        </p>
+        <section
+          class="case-table"
+          aria-label="Actual local CLI outcomes"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Two deterministic Chromium fixture cases; no model requests
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Execution status</th>
+                <th scope="col">Observed result count</th>
+                <th scope="col">Assertion / process exit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Complete search</th>
+                <td>success</td>
+                <td>4</td>
+                <td>passed / 0</td>
+              </tr>
+              <tr>
+                <th scope="row">Missing Search click</th>
+                <td>success</td>
+                <td>1</td>
+                <td>failed / 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <pre><code>{
+  "scenario": "missing_outcome",
+  "execution_status": "success",
+  "status": "failed",
+  "passed": false,
+  "process_exit_code": 1,
+  "actual_value": 1,
+  "expected_value": ">= 4"
+}</code></pre>
+        <p>
+          This compact excerpt comes from the actual receipt. The lone result in
+          the failed case is the fixture's initial placeholder; it is not a
+          successful search result.
+        </p>
+        <figure>
+          <img
+            src="../assets/images/nlwebagent-complete-2026-11-18.png"
+            width="1280"
+            height="720"
+            alt="Actual successful local search fixture after Search: search confirmation and three result rows, four matching elements total"
+            loading="lazy"
+          />
+          <figcaption>
+            Complete search: the expected count is present and the CLI exits
+            zero.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="../assets/images/nlwebagent-missing_outcome-2026-11-18.png"
+            width="1280"
+            height="720"
+            alt="Actual failed local search fixture with query typed but Search not clicked; only the initial results placeholder remains"
+            loading="lazy"
+          />
+          <figcaption>
+            Missing outcome: task execution completes, but the expected result
+            count is absent and the CLI exits one.
+          </figcaption>
+        </figure>
+      </section>
+      <section>
+        <h2>Recording and generated tests</h2>
+        <p>
+          The <code>record</code> command requires <code>--task</code> and
+          rejects a missing task before browser or model execution. It exports
+          executed actions from a successful automated task. In the fixture
+          below, the generated file explicitly asks the user to add outcome
+          assertions; it does not copy the test command's expectations
+          automatically. Manual user-session recording is explicitly
+          unsupported.
+        </p>
+        <p>
+          The useful acceptance boundary is that recorded events correspond to
+          executed actions. A generated action replay still needs an explicit
+          outcome assertion before it can verify the intended result. Sensitive
+          typed values become required environment references in exports. The
+          source and regression links below expose those contracts; a live model
+          walkthrough is a separate measurement.
+        </p>
+      </section>
+      <section>
+        <h2>Inspect the actual generated Playwright excerpt</h2>
+        <p>
+          A separate successful automated recording exported the same navigate,
+          click, type and Search actions that the browser executed. This excerpt
+          is unchanged from that generated file:
+        </p>
+        <pre><code>await page.click("#search-box");
+await page.fill("#search-box", ""); await page.type("#search-box", requiredEnv("NLWA_SEARCH_QUERY"), { delay: 50 });
+await page.click("#search-btn");
+// Add explicit outcome assertions for the intended behavior.</code></pre>
+        <p>
+          The generated file requires <code>NLWA_SEARCH_QUERY</code> for the
+          typed value. It retains a loopback fixture URL and was not replayed in
+          this receipt. Its comment is a material limitation: add the expected
+          outcome separately before using replay as an outcome test. The
+          passing/failing results above came from the CLI test's explicit
+          expectation, not from this generated file.
+        </p>
+      </section>
+      <section>
+        <h2>Authentication, navigation and replay</h2>
+        <p>
+          Login checks require an explicit visible postcondition and domain.
+          Provider/model response regressions, navigation failures and replay
+          controls help make failures reproducible. Cleanup and process status
+          remain part of the test result rather than disappearing into exception
+          handling.
+        </p>
+      </section>
+      <section>
+        <h2>Measured verification and its limits</h2>
+        <p>
+          The November 18 review reports an isolated editable install and 176
+          browser-free tests passed, with eight deselected and no model-provider
+          requests. The pinned CI run passed on Python 3.10, 3.11 and 3.12,
+          including browser fixtures and retries; lint/build gates also passed.
+          These are dated implementation checks, not a model task-success rate.
+        </p>
+        <ul>
+          <li>
+            Alpha tool: deterministic tests and mocked providers do not
+            establish reliable automation across arbitrary websites.
+          </li>
+          <li>
+            The new local replay covers only two deterministic fixture outcomes
+            and one automated recording. It remains separate from the historical
+            CI matrix and any real-model browser journey.
+          </li>
+          <li>
+            No provider/model trial set with defined tasks, versions, counts,
+            failure categories and costs has been established by these 176
+            tests.
+          </li>
+          <li>
+            Installation, provider authentication and generated-test execution
+            are separate setup steps; there is no credential-free hosted
+            interactive demo advertised.
+          </li>
+        </ul>
+      </section>
+      <section class="case-download">
+        <h2>Source and reproducible checks</h2>
+        <p>
+          <a
+            href="../assets/evidence/nlwebagent-fixture-2026-11-18.json"
+            download
+            >Download actual CLI outcomes, action records and source hashes
+            (JSON)</a
+          >
+          ·
+          <a
+            href="../assets/evidence/nlwebagent-fixture-2026-11-18.sha256"
+            download
+            >Download receipt checksum (SHA256)</a
+          >
+        </p>
+        <p>
+          <a href="../assets/downloads/nlwebagent-example.spec.ts" download
+            >Download generated Playwright test (TypeScript)</a
+          >
+          ·
+          <a href="../assets/downloads/nlwebagent-search-fixture.html" download
+            >Download the exact local search fixture (HTML)</a
+          >
+        </p>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c"
+            >View reviewed source on GitHub</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/README.md"
+            >Read installation, authentication and usage limits</a
+          >
+        </p>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/test.py#L89"
+            >Inspect explicit task expectations</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/assert_cmd.py#L64"
+            >Inspect assertion exit handling</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/record.py#L84"
+            >Inspect automated-recording scope</a
+          >
+        </p>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/actions/runs/44022916393"
+            >Inspect the reviewed CI run, browser fixtures and retries</a
+          >
+        </p>
+      </section>
+      <section class="case-download">
+        <h2>Dated review summary</h2>
+        <p>
+          <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
+            >Download November 18 review metrics and source references (JSON)</a
+          >
+          ·
+          <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
+            >Review summary SHA256</a
+          >
+        </p>
+        <p class="case-note">
+          This summary records findings from the supplied repository review. New
+          portfolio checks and the NLWebAgent fixture replay are separate
+          evidence.
+        </p>
+      </section>
+    </main>
+    <footer class="case-footer">
+      <a href="/#work">Return to selected projects</a>
+      <p>Tanner Eischen · Scientific software and AI evaluation</p>
+    </footer>
+  </body>
+</html>

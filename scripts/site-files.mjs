@@ -82,6 +82,7 @@ export function discoverPages(root) {
   };
   for (const directory of [
     "case-studies",
+    "for",
     "projects",
     "scientific-software",
     "ai-evaluation",

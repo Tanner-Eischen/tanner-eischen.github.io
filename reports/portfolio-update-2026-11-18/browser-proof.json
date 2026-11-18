@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-11-18",
+  "status": "passed",
+  "content_fingerprint": "10728f70177e0e206ee467b465dd39a2c4565c34b0a4dced5153de44f2e8d83e",
+  "scope": "Portfolio browser checks in local Chromium; underlying project application acceptance is separate. NLWebAgent has its own deterministic real-browser fixture receipt.",
+  "browser_checks": {
+    "checks": [
+      {
+        "route": "/",
+        "width": 1440,
+        "status": 200,
+        "title": "Geoscience, scientific software and AI evaluation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 6,
+        "canonical": "https://tanner-eischen.github.io/"
+      },
+      {
+        "route": "/for/geoscience/",
+        "width": 1440,
+        "status": 200,
+        "title": "Environmental geology, geospatial data and scientific problem-solving | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 3,
+        "canonical": "https://tanner-eischen.github.io/for/geoscience/"
+      },
+      {
+        "route": "/for/ai-evaluation/",
+        "width": 1440,
+        "status": 200,
+        "title": "Evaluation systems that make failures inspectable | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/ai-evaluation/"
+      },
+      {
+        "route": "/for/software/",
+        "width": 1440,
+        "status": 200,
+        "title": "Usable technical software with traceable results | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/software/"
+      },
+      {
+        "route": "/case-studies/harborforge.html",
+        "width": 1440,
+        "status": 200,
+        "title": "HarborForge | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/harborforge.html"
+      },
+      {
+        "route": "/case-studies/marshab.html",
+        "width": 1440,
+        "status": 200,
+        "title": "MarsHab / MarsGIS | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/marshab.html"
+      },
+      {
+        "route": "/case-studies/parametric-modeller.html",
+        "width": 1440,
+        "status": 200,
+        "title": "Parametric Modeller | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/parametric-modeller.html"
+      },
+      {
+        "route": "/case-studies/geosteering.html",
+        "width": 1440,
+        "status": 200,
+        "title": "GeoSteering | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/geosteering.html"
+      },
+      {
+        "route": "/case-studies/roof-segmentation.html",
+        "width": 1440,
+        "status": 200,
+        "title": "Building Segmentation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
+      },
+      {
+        "route": "/case-studies/ghostfolio-agent.html",
+        "width": 1440,
+        "status": 200,
+        "title": "Ghostfolio Agent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
+      },
+      {
+        "route": "/case-studies/nlwebagent.html",
+        "width": 1440,
+        "status": 200,
+        "title": "NLWebAgent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+      },
+      {
+        "route": "/case-studies/legacylens.html",
+        "width": 1440,
+        "status": 200,
+        "title": "LegacyLens / Quasar | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/legacylens.html"
+      },
+      {
+        "route": "/case-studies/adversarial-correctness.html",
+        "width": 1440,
+        "status": 200,
+        "title": "Adversarial correctness benchmark | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
+      },
+      {
+        "route": "/",
+        "width": 768,
+        "status": 200,
+        "title": "Geoscience, scientific software and AI evaluation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 6,
+        "canonical": "https://tanner-eischen.github.io/"
+      },
+      {
+        "route": "/for/geoscience/",
+        "width": 768,
+        "status": 200,
+        "title": "Environmental geology, geospatial data and scientific problem-solving | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 3,
+        "canonical": "https://tanner-eischen.github.io/for/geoscience/"
+      },
+      {
+        "route": "/for/ai-evaluation/",
+        "width": 768,
+        "status": 200,
+        "title": "Evaluation systems that make failures inspectable | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/ai-evaluation/"
+      },
+      {
+        "route": "/for/software/",
+        "width": 768,
+        "status": 200,
+        "title": "Usable technical software with traceable results | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/software/"
+      },
+      {
+        "route": "/case-studies/harborforge.html",
+        "width": 768,
+        "status": 200,
+        "title": "HarborForge | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/harborforge.html"
+      },
+      {
+        "route": "/case-studies/marshab.html",
+        "width": 768,
+        "status": 200,
+        "title": "MarsHab / MarsGIS | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/marshab.html"
+      },
+      {
+        "route": "/case-studies/parametric-modeller.html",
+        "width": 768,
+        "status": 200,
+        "title": "Parametric Modeller | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/parametric-modeller.html"
+      },
+      {
+        "route": "/case-studies/geosteering.html",
+        "width": 768,
+        "status": 200,
+        "title": "GeoSteering | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/geosteering.html"
+      },
+      {
+        "route": "/case-studies/roof-segmentation.html",
+        "width": 768,
+        "status": 200,
+        "title": "Building Segmentation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
+      },
+      {
+        "route": "/case-studies/ghostfolio-agent.html",
+        "width": 768,
+        "status": 200,
+        "title": "Ghostfolio Agent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
+      },
+      {
+        "route": "/case-studies/nlwebagent.html",
+        "width": 768,
+        "status": 200,
+        "title": "NLWebAgent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+      },
+      {
+        "route": "/case-studies/legacylens.html",
+        "width": 768,
+        "status": 200,
+        "title": "LegacyLens / Quasar | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/legacylens.html"
+      },
+      {
+        "route": "/case-studies/adversarial-correctness.html",
+        "width": 768,
+        "status": 200,
+        "title": "Adversarial correctness benchmark | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
+      },
+      {
+        "route": "/",
+        "width": 375,
+        "status": 200,
+        "title": "Geoscience, scientific software and AI evaluation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 6,
+        "canonical": "https://tanner-eischen.github.io/"
+      },
+      {
+        "route": "/for/geoscience/",
+        "width": 375,
+        "status": 200,
+        "title": "Environmental geology, geospatial data and scientific problem-solving | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 3,
+        "canonical": "https://tanner-eischen.github.io/for/geoscience/"
+      },
+      {
+        "route": "/for/ai-evaluation/",
+        "width": 375,
+        "status": 200,
+        "title": "Evaluation systems that make failures inspectable | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/ai-evaluation/"
+      },
+      {
+        "route": "/for/software/",
+        "width": 375,
+        "status": 200,
+        "title": "Usable technical software with traceable results | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/software/"
+      },
+      {
+        "route": "/case-studies/harborforge.html",
+        "width": 375,
+        "status": 200,
+        "title": "HarborForge | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/harborforge.html"
+      },
+      {
+        "route": "/case-studies/marshab.html",
+        "width": 375,
+        "status": 200,
+        "title": "MarsHab / MarsGIS | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/marshab.html"
+      },
+      {
+        "route": "/case-studies/parametric-modeller.html",
+        "width": 375,
+        "status": 200,
+        "title": "Parametric Modeller | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [
+          {
+            "tag": "CODE",
+            "cls": "",
+            "right": 385.0625228881836
+          }
+        ],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/parametric-modeller.html"
+      },
+      {
+        "route": "/case-studies/geosteering.html",
+        "width": 375,
+        "status": 200,
+        "title": "GeoSteering | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/geosteering.html"
+      },
+      {
+        "route": "/case-studies/roof-segmentation.html",
+        "width": 375,
+        "status": 200,
+        "title": "Building Segmentation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
+      },
+      {
+        "route": "/case-studies/ghostfolio-agent.html",
+        "width": 375,
+        "status": 200,
+        "title": "Ghostfolio Agent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
+      },
+      {
+        "route": "/case-studies/nlwebagent.html",
+        "width": 375,
+        "status": 200,
+        "title": "NLWebAgent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+      },
+      {
+        "route": "/case-studies/legacylens.html",
+        "width": 375,
+        "status": 200,
+        "title": "LegacyLens / Quasar | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/legacylens.html"
+      },
+      {
+        "route": "/case-studies/adversarial-correctness.html",
+        "width": 375,
+        "status": 200,
+        "title": "Adversarial correctness benchmark | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
+      },
+      {
+        "route": "/",
+        "width": 320,
+        "status": 200,
+        "title": "Geoscience, scientific software and AI evaluation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 6,
+        "canonical": "https://tanner-eischen.github.io/"
+      },
+      {
+        "route": "/for/geoscience/",
+        "width": 320,
+        "status": 200,
+        "title": "Environmental geology, geospatial data and scientific problem-solving | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 3,
+        "canonical": "https://tanner-eischen.github.io/for/geoscience/"
+      },
+      {
+        "route": "/for/ai-evaluation/",
+        "width": 320,
+        "status": 200,
+        "title": "Evaluation systems that make failures inspectable | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/ai-evaluation/"
+      },
+      {
+        "route": "/for/software/",
+        "width": 320,
+        "status": 200,
+        "title": "Usable technical software with traceable results | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 4,
+        "canonical": "https://tanner-eischen.github.io/for/software/"
+      },
+      {
+        "route": "/case-studies/harborforge.html",
+        "width": 320,
+        "status": 200,
+        "title": "HarborForge | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/harborforge.html"
+      },
+      {
+        "route": "/case-studies/marshab.html",
+        "width": 320,
+        "status": 200,
+        "title": "MarsHab / MarsGIS | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/marshab.html"
+      },
+      {
+        "route": "/case-studies/parametric-modeller.html",
+        "width": 320,
+        "status": 200,
+        "title": "Parametric Modeller | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [
+          {
+            "tag": "CODE",
+            "cls": "",
+            "right": 385.0625228881836
+          }
+        ],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/parametric-modeller.html"
+      },
+      {
+        "route": "/case-studies/geosteering.html",
+        "width": 320,
+        "status": 200,
+        "title": "GeoSteering | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/geosteering.html"
+      },
+      {
+        "route": "/case-studies/roof-segmentation.html",
+        "width": 320,
+        "status": 200,
+        "title": "Building Segmentation | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
+      },
+      {
+        "route": "/case-studies/ghostfolio-agent.html",
+        "width": 320,
+        "status": 200,
+        "title": "Ghostfolio Agent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
+      },
+      {
+        "route": "/case-studies/nlwebagent.html",
+        "width": 320,
+        "status": 200,
+        "title": "NLWebAgent | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/nlwebagent.html"
+      },
+      {
+        "route": "/case-studies/legacylens.html",
+        "width": 320,
+        "status": 200,
+        "title": "LegacyLens / Quasar | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [
+          {
+            "tag": "CODE",
+            "cls": "",
+            "right": 324.39583587646484
+          }
+        ],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/legacylens.html"
+      },
+      {
+        "route": "/case-studies/adversarial-correctness.html",
+        "width": 320,
+        "status": 200,
+        "title": "Adversarial correctness benchmark | Tanner Eischen",
+        "overflow": false,
+        "overflowNodes": [],
+        "brokenImages": [],
+        "h1": 1,
+        "cards": 0,
+        "canonical": "https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
+      }
+    ],
+    "errors": [],
+    "keyboard": {
+      "skip": "Skip to content",
+      "open": "true",
+      "close": "false",
+      "focusRestored": true,
+      "linkCloses": true,
+      "focusDestination": "/for/geoscience/",
+      "caseDestination": "/case-studies/marshab.html"
+    }
+  },
+  "contrast": {
+    "results": [
+      {
+        "route": "/",
+        "testedTextElements": 138,
+        "minRatio": 5.192829224041492,
+        "failures": []
+      },
+      {
+        "route": "/for/geoscience/",
+        "testedTextElements": 82,
+        "minRatio": 5.192829224041492,
+        "failures": []
+      },
+      {
+        "route": "/for/ai-evaluation/",
+        "testedTextElements": 104,
+        "minRatio": 5.192829224041492,
+        "failures": []
+      },
+      {
+        "route": "/for/software/",
+        "testedTextElements": 109,
+        "minRatio": 5.192829224041492,
+        "failures": []
+      },
+      {
+        "route": "/case-studies/ghostfolio-agent.html",
+        "testedTextElements": 99,
+        "minRatio": 7.160552431848564,
+        "failures": []
+      }
+    ],
+    "skip": {
+      "text": "Skip to content",
+      "top": 1.9028842449188232,
+      "outline": "rgb(155, 107, 0) solid 2.66667px"
+    },
+    "scope": "Computed CSS foreground/background contrast; decorative grid, raster image contents and full accessibility conformance are outside this check."
+  },
+  "interaction_details": {
+    "noJavaScript": {
+      "navVisible": true,
+      "projectCount": 4,
+      "heading": "Usable technical software with traceable results"
+    },
+    "actualDownload": {
+      "name": "parametric-modeller-default18-cut-list.csv",
+      "failure": null
+    },
+    "resume": {
+      "status": 200,
+      "bytes": 184611
+    },
+    "focus": {
+      "element": "Skip to content",
+      "outline": "rgb(155, 107, 0) solid 2.66667px",
+      "visible": false
+    }
+  },
+  "focus_note": "The detail snapshot caught the skip-link entrance transition. The subsequent contrast/focus check waits until it is visibly on screen and verifies its outline.",
+  "visual_review": "Homepage, focus tiles, project cards, software mobile layout and evidence summary figures inspected. No clipped content observed after source-revision wrapping fix.",
+  "screenshots": [
+    {
+      "path": "reports/portfolio-update-2026-11-18/home-1440.png",
+      "sha256": "c48adec125119511a1c632bc3710830f88de6379b3c5325df1f0c8a9fb0c2e9b"
+    },
+    {
+      "path": "reports/portfolio-update-2026-11-18/home-375.png",
+      "sha256": "6609fe0305ecc649dbf286abaf292983313640db97c3f42cc204617221987421"
+    },
+    {
+      "path": "reports/portfolio-update-2026-11-18/-for-software--1440.png",
+      "sha256": "d0402af60ec01c893e4e82ea378c5960049579ca0c09596d4910d89e6e7746f5"
+    },
+    {
+      "path": "reports/portfolio-update-2026-11-18/-for-software--375.png",
+      "sha256": "333d6e6f4747ddb6b158a002e5e6fbf467d96ef3d2fdbd075d5d574e05869d25"
+    },
+    {
+      "path": "reports/portfolio-update-2026-11-18/-case-studies-ghostfolio-agent-1440.png",
+      "sha256": "a05f14a991adf11b3dc95de685db61dc613ba36b9baa8bd6d5d22809b4aaa19d"
+    }
+  ],
+  "limits": [
+    "Chromium only; no full WCAG conformance claim.",
+    "Contrast checks exclude raster image text and decorative grid.",
+    "External LinkedIn request returned HTTP999; availability inconclusive."
+  ]
+}

@@ -27,3 +27,10 @@ favicon.ico -text
 assets/images/case-harborforge-calibration.svg -text diff
 assets/images/case-parametric-modeller-frame.svg -text diff
 assets/images/case-ghostfolio-verification-2026-11-05.svg -text diff
+*.pdf binary
+
+# Preserve reviewed asset and receipt identities across Windows/Linux.
+assets/images/portfolio-*.svg -text diff whitespace=cr-at-eol
+content/review-source-2026-11-18.txt -text
+reports/portfolio-update-2026-11-18/** -text whitespace=cr-at-eol
+scripts/reproduce-nlwebagent-fixture.py -text

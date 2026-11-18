@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "placements": {
+    "index.html": [
+      {
+        "id": "harborforge"
+      },
+      {
+        "id": "marshab"
+      },
+      {
+        "id": "parametric-modeller"
+      },
+      {
+        "id": "geosteering"
+      },
+      {
+        "id": "roof-segmentation"
+      },
+      {
+        "id": "ghostfolio-agent"
+      }
+    ],
+    "for/geoscience/index.html": [
+      {
+        "id": "marshab",
+        "relevance": "Real geospatial data, coordinate and unit handling, terrain processing, numerical reference checks and georeferenced outputs."
+      },
+      {
+        "id": "geosteering",
+        "relevance": "Geological interpretation, well-data QC, constrained planning, decision records and explicit uncertainty assumptions."
+      },
+      {
+        "id": "roof-segmentation",
+        "relevance": "Imagery QA, model comparison, valid-data boundaries and diagnosis of spatial-model failure."
+      }
+    ],
+    "for/ai-evaluation/index.html": [
+      {
+        "id": "harborforge",
+        "relevance": "Independent grading, controlled task development and explicit accounting for incomplete model runs."
+      },
+      {
+        "id": "nlwebagent",
+        "relevance": "A browser task passes only when explicit outcome assertions pass; unsuccessful execution produces a failing process status."
+      },
+      {
+        "id": "ghostfolio-agent",
+        "relevance": "Outcome-evaluation design and adversarial numerical checks, including the production field-binding error that remains open."
+      },
+      {
+        "id": "roof-segmentation",
+        "relevance": "Model-selection discipline, reused-test limits and subgroup errors that explain a ranking reversal."
+      }
+    ],
+    "for/software/index.html": [
+      {
+        "id": "parametric-modeller",
+        "relevance": "An observable edit-to-output workflow with saved state, document recovery, physical units and manufacturing files."
+      },
+      {
+        "id": "marshab",
+        "relevance": "A deployed map/API workflow with asynchronous computation, data contracts and inspectable exports."
+      },
+      {
+        "id": "nlwebagent",
+        "relevance": "Reproducible browser actions, explicit postconditions and generated Playwright tests support QA and troubleshooting."
+      },
+      {
+        "id": "ghostfolio-agent",
+        "relevance": "Typed integrations, FastAPI/React, owner authentication and an independently inspectable evaluation harness."
+      }
+    ]
+  }
+}

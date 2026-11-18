@@ -28,8 +28,11 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a>
+      <a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
+      <a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
@@ -38,16 +41,36 @@
       </nav>
       <header class="case-head">
         <p class="eyebrow">AI evaluation / terminal agents</p>
-        <h1>Make an agent's result inspectable.</h1>
+        <h1>HarborForge: make an agent's result inspectable.</h1>
         <p class="case-intro">
           Freeze a task, run the model in an isolated terminal, and grade its
           exported program independently. Keep an unfinished attempt visible
           instead of turning it into a passing score.
         </p>
         <p class="case-project">
-          HarborForge · Actual calibration runs, November 2 and 5, 2026
+          HarborForge · Independent terminal-agent evaluation and controlled
+          task development
         </p>
       </header>
+      <p class="case-note">
+        Last project review: November 18, 2026, at
+        <code>28df64ff10eea7d94b1d138cc7e9a697b8861d81</code>. The checks below
+        are recorded by that review; this portfolio update does not rerun model
+        trials. The public calibration remains the frozen November 2 and 5
+        experiment.
+      </p>
+      <figure class="case-figure">
+        <img
+          src="../assets/images/portfolio-harborforge-study.svg"
+          width="1200"
+          height="620"
+          alt="Author, solver and independent grader workflow with 24 recorded calibration trials: 14 passes and 10 budget stops"
+        />
+        <figcaption>
+          Implemented evaluation design alongside the historical public
+          calibration. Budget stops remain separate from verifier failures.
+        </figcaption>
+      </figure>
       <dl class="case-metrics">
         <div>
           <dt>registered model trials</dt>
@@ -72,10 +95,10 @@
         </p>
         <h2>My contribution</h2>
         <p>
-          I built a Harbor-based evaluation platform with versioned tasks,
-          immutable campaigns, conservative request budgets, protected grading
-          and evidence-linked reports. I then exercised the actual terminal
-          workflow with four named free models through OpenRouter.
+          I built a Python, Harbor-based evaluation platform with versioned
+          tasks, immutable campaigns, conservative request budgets, protected
+          grading and evidence-linked reports. I then exercised the actual
+          terminal workflow with four named free models through OpenRouter.
         </p>
       </section>
       <section>
@@ -111,6 +134,33 @@
             for this registered calibration.
           </li>
         </ul>
+      </section>
+      <section>
+        <h2>Controlled task development</h2>
+        <p>
+          The newer controller separates proposals, independent validation, a
+          fixed solver panel, reflection and parent/child lineage. Its bounded
+          planning workflow uses exact reference and independent solvers for up
+          to 16 binary decisions.
+        </p>
+        <ol class="case-flow">
+          <li>Preserve the parent task requirements.</li>
+          <li>Add a meaningful correctness constraint.</li>
+          <li>Validate the reference and independent solver.</li>
+          <li>
+            Compare matched solver evidence against the preregistered difficulty
+            gate.
+          </li>
+          <li>
+            Accept only a qualifying revision; keep incomplete evidence
+            inconclusive.
+          </li>
+        </ol>
+        <p>
+          This is implemented research infrastructure. No live-model difficulty
+          certificate has been earned for the new schema-4 planning workflow,
+          and live difficulty improvement is not established.
+        </p>
       </section>
       <section>
         <h2>Actual model results</h2>
@@ -225,6 +275,55 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
         </p>
       </section>
       <section>
+        <h2>New study: author-reported, with a public evidence gap</h2>
+        <p>
+          The iterative-study narrative reports 54 cells: 30 passes, 23 provider
+          errors and one timeout. All scored solutions pass; 24 cells remain
+          unscored. These are author-reported counts, not an independently
+          verified improvement over the earlier calibration.
+        </p>
+        <p>
+          The November 18 review found the linked live summary, sealed-archive
+          verification and post-study receipt unavailable. Claims of 428
+          archived files and 1,268 native tests therefore remain
+          author-reported. A missing public bundle does not show that the study
+          did not occur; it limits what another reviewer can inspect.
+        </p>
+        <p>
+          The next evidence step is a sanitized, tracked bundle with source/task
+          identities, planned and observed counts, inclusion rules, outcomes and
+          replay instructions. Private task material and credentials must remain
+          excluded.
+        </p>
+      </section>
+      <section>
+        <h2>Failure analysis and present verification limits</h2>
+        <p>
+          The November 18 review records 85 passing focused difficulty,
+          statistics, report and replay tests. A broader expensive selection was
+          stopped and is excluded. A successful CI run for this exact revision
+          was not established.
+        </p>
+        <ul>
+          <li>
+            Duplicate attempts remain order-dependent: <code>[0,1,0]</code> and
+            <code>[1,0,0]</code> are accepted while
+            <code>[0,0,1]</code> rejects. A distinct seen set is needed before
+            final-attempt selection.
+          </li>
+          <li>
+            A missing report fixture leaves the final output directory behind;
+            retry then fails with <code>FileExistsError</code>. The proposed
+            repair builds in a temporary sibling and publishes atomically after
+            success.
+          </li>
+          <li>
+            These defects remain open. The current portfolio does not present a
+            new current-head CI pass or a live difficulty certificate.
+          </li>
+        </ul>
+      </section>
+      <section>
         <h2>Limits and next questions</h2>
         <ul>
           <li>
@@ -241,13 +340,31 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
             after observing these failures.
           </li>
           <li>
-            Matched parent/child hardening and a separately developed frozen
-            holdout remain future measurements.
+            Matched parent/child difficulty improvement and a separately
+            developed frozen holdout remain future measurements; controller
+            implementation alone does not establish them.
           </li>
         </ul>
       </section>
       <section class="case-download">
-        <h2>Inspect or reproduce the work</h2>
+        <h2>Source, study and downloads</h2>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81"
+            >View reviewed source on GitHub</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/DIFFICULTY_SEARCH.md"
+            >Read the pinned difficulty contract</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/ITERATIVE_EUREKA.md"
+            >Read the author-reported iterative-study narrative</a
+          >
+        </p>
+        <h3>Historical calibration and authored reference replay</h3>
         <p>
           <a
             href="../assets/evidence/harborforge-case-study-summary.json"
@@ -309,6 +426,23 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
           The public default branch is <code>codex/evaluation-platform</code>.
           The report rebuild command reads published receipts and runs trusted
           public reference code; it makes no inference requests.
+        </p>
+      </section>
+      <section class="case-download">
+        <h2>Dated review summary</h2>
+        <p>
+          <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
+            >Download November 18 review metrics and source references (JSON)</a
+          >
+          ·
+          <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
+            >Review summary SHA256</a
+          >
+        </p>
+        <p class="case-note">
+          This summary records findings from the supplied repository review. New
+          portfolio checks and the NLWebAgent fixture replay are separate
+          evidence.
         </p>
       </section>
     </main>

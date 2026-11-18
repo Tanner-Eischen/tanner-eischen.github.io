@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Evaluation systems that make failures inspectable | Tanner Eischen
+    </title>
+    <meta
+      name="description"
+      content="I design benchmark tasks, reference solutions, rubrics and deterministic checks, and review reasoning and reproducibility defects. My projects extend that work into terminal-agent evaluation, browser testing and controlled model comparisons."
+    />
+    <meta name="theme-color" content="#f5cf3d" />
+    <link
+      rel="canonical"
+      href="https://tanner-eischen.github.io/for/ai-evaluation/"
+    />
+    <meta
+      property="og:title"
+      content="Evaluation systems that make failures inspectable | Tanner Eischen"
+    />
+    <meta
+      property="og:description"
+      content="I design benchmark tasks, reference solutions, rubrics and deterministic checks, and review reasoning and reproducibility defects. My projects extend that work into terminal-agent evaluation, browser testing and controlled model comparisons."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://tanner-eischen.github.io/for/ai-evaluation/"
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/custom.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <a class="wordmark" href="/" aria-label="Tanner Eischen, home"
+        ><span class="wordmark-mark" aria-hidden="true">TE</span
+        ><span>Tanner Eischen</span></a
+      ><button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+        data-nav-toggle
+      >
+        <span class="sr-only">Open navigation</span
+        ><span
+          class="nav-toggle-line nav-toggle-line-top"
+          aria-hidden="true"
+        ></span
+        ><span
+          class="nav-toggle-line nav-toggle-line-bottom"
+          aria-hidden="true"
+        ></span>
+      </button>
+      <nav
+        id="site-navigation"
+        class="site-nav"
+        aria-label="Primary navigation"
+        data-nav
+      >
+        <a href="/">Home</a
+        ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
+        ><a href="/for/software/">Software, implementation &amp; support</a
+        ><a href="/assets/resume.pdf">Résumé</a
+        ><a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <nav
+        class="case-breadcrumb section-shell focus-breadcrumb"
+        aria-label="Breadcrumb"
+      >
+        <a href="/">Home</a> /
+        <span aria-current="page">AI evaluation &amp; QA</span>
+      </nav>
+      <section class="focus-hero section-shell" aria-labelledby="focus-title">
+        <p class="eyebrow">AI evaluation &amp; QA</p>
+        <h1 id="focus-title">
+          Evaluation systems that make failures inspectable
+        </h1>
+        <p class="hero-intro">
+          I design benchmark tasks, reference solutions, rubrics and
+          deterministic checks, and review reasoning and reproducibility
+          defects. My projects extend that work into terminal-agent evaluation,
+          browser testing and controlled model comparisons.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/assets/resume.pdf"
+            >View résumé</a
+          ><a class="button button-secondary" href="#work"
+            >Explore selected projects</a
+          >
+        </div>
+      </section>
+      <section
+        id="experience"
+        class="experience section-shell"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Experience first</p>
+            <h2 id="experience-title">Relevant experience</h2>
+          </div>
+          <p>
+            Selected for relevance. Formal titles and dates are in my résumé.
+          </p>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <p class="experience-company">Snorkel AI</p>
+            <div>
+              <h3>Expert Contributor &amp; Reviewer</h3>
+              <p>
+                Authored 50+ benchmark tasks for Terminal Bench and Reasoning
+                Bench and identified 100+ reasoning, validation and
+                reproducibility defects. I build reference solutions, rubrics
+                and deterministic checks across coding, physics, mathematics and
+                geoscience.
+              </p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-company">
+              UT Austin · Institute for Geophysics
+            </p>
+            <div>
+              <h3>Research Assistant</h3>
+              <p>
+                Built Python/Jupyter workflows for 3D seismic data from Axial
+                Seamount, covering data cleaning, quality control, visualization
+                and interpretation.
+              </p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-company">Gauntlet AI</p>
+            <div>
+              <h3>AI Engineering Fellow</h3>
+              <p>
+                Completed a 10-week program of end-to-end product sprints,
+                building applications with Python, TypeScript, React, FastAPI,
+                model APIs and Docker.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        id="capabilities"
+        class="editorial-section section-shell"
+        aria-labelledby="capabilities-title"
+      >
+        <p class="kicker">Methods &amp; practice</p>
+        <h2 id="capabilities-title">What I evaluate</h2>
+        <ol class="capability-list">
+          <li>
+            <h3>Requirements into executable checks</h3>
+            <p>
+              Define the observable outcome and test the conditions that matter.
+            </p>
+          </li>
+          <li>
+            <h3>Independent reference answers</h3>
+            <p>
+              Separate reference solutions and protected graders from the system
+              under test.
+            </p>
+          </li>
+          <li>
+            <h3>Failure analysis with boundaries</h3>
+            <p>
+              Reproduce failures and distinguish measured behavior from broader
+              claims.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section
+        id="work"
+        class="work section-shell"
+        aria-labelledby="work-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Inspectable work</p>
+            <h2 id="work-title">Selected projects</h2>
+          </div>
+          <p>
+            Each case connects a useful workflow to its results, sources and
+            current limits.
+          </p>
+        </div>
+        <div class="project-grid">
+          <!-- project-cards:start -->
+          <article class="project-card" data-project="harborforge">
+            <div class="project-topline">
+              <span class="project-number">01</span
+              ><span class="project-state">AI evaluation</span>
+            </div>
+            <p class="project-relevance">
+              Independent grading, controlled task development and explicit
+              accounting for incomplete model runs.
+            </p>
+            <img
+              class="project-preview"
+              src="/assets/images/portfolio-harborforge-study.svg"
+              width="1200"
+              height="620"
+              loading="lazy"
+              alt="Author, solver and independent grader workflow; 24 historical calibration trials, 14 passes and 10 budget stops."
+            />
+            <h3>HarborForge</h3>
+            <p>
+              I built a Python platform for independent terminal-agent
+              evaluation and controlled task development. It separates task
+              authors, solvers and protected graders, preserves experiment
+              lineage, and requires matched evidence before accepting harder
+              revisions. Scientific ETL, geospatial and debugging examples make
+              the validation workflow inspectable.
+            </p>
+            <p class="project-result">
+              Public calibration: 24 trials, 14 passes and 10 budget stops
+              across three task templates.
+            </p>
+            <p class="case-note">
+              Research infrastructure. The new planning workflow is implemented;
+              live difficulty improvement is not established.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>Python</li>
+              <li>Independent grading</li>
+              <li>Task design</li>
+            </ul>
+            <div class="project-actions">
+              <a class="project-link" href="/case-studies/harborforge.html"
+                >Read the evaluation case study</a
+              ><a
+                class="project-link"
+                href="https://github.com/Tanner-Eischen/Red_Team_Project"
+                >View source on GitHub</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-project="nlwebagent">
+            <div class="project-topline">
+              <span class="project-number">02</span
+              ><span class="project-state">Browser testing</span>
+            </div>
+            <p class="project-relevance">
+              A browser task passes only when explicit outcome assertions pass;
+              unsuccessful execution produces a failing process status.
+            </p>
+            <img
+              class="project-preview"
+              src="/assets/images/nlwebagent-complete-2026-11-18.png"
+              width="1280"
+              height="720"
+              loading="lazy"
+              alt="Actual local search fixture after executed search, showing a confirmation row and three results; scripted provider, real Chromium."
+            />
+            <h3>NLWebAgent</h3>
+            <p>
+              I built a natural-language browser-testing tool that records
+              executed actions and produces Playwright tests. Explicit page
+              assertions determine whether a task passes, and the CLI preserves
+              failure status, execution artifacts and cleanup. Recent work adds
+              regression coverage for navigation, authentication postconditions,
+              model responses and replay.
+            </p>
+            <p class="project-result">
+              176 browser-free tests passed in the November 18 review; CI at the
+              reviewed revision also passes browser fixtures and retries.
+            </p>
+            <p class="case-note">
+              Alpha tool. Deterministic tests do not establish model success
+              rates across arbitrary websites. Generated action replays still
+              need explicit outcome assertions.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>Python</li>
+              <li>Playwright</li>
+              <li>Assertions</li>
+            </ul>
+            <div class="project-actions">
+              <a class="project-link" href="/case-studies/nlwebagent.html"
+                >Read the browser-testing case study</a
+              ><a
+                class="project-link"
+                href="https://github.com/Tanner-Eischen/NLWebAgent"
+                >View source on GitHub</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-project="ghostfolio-agent">
+            <div class="project-topline">
+              <span class="project-number">03</span
+              ><span class="project-state">Application evaluation</span>
+            </div>
+            <p class="project-relevance">
+              Outcome-evaluation design and adversarial numerical checks,
+              including the production field-binding error that remains open.
+            </p>
+            <img
+              class="project-preview"
+              src="/assets/images/portfolio-ghostfolio-study.svg"
+              width="1200"
+              height="620"
+              loading="lazy"
+              alt="Both prompts pass 32 of 32 final trials; unsupported 999 dollars rejected but wrong-field 180 dollars still accepted."
+            />
+            <h3>Ghostfolio Agent</h3>
+            <p>
+              I developed a portfolio-analysis assistant with typed tools, a
+              FastAPI service and React interface. Recent work adds owner
+              authentication, persistent verification settings and reproducible
+              outcome evaluations covering account scope, losses, unavailable
+              data and conversation context. Published reports retain failures,
+              trial records and source fingerprints.
+            </p>
+            <p class="project-result">
+              64 published model trials across 20 synthetic scenarios; both
+              compared prompts passed every final scored case.
+            </p>
+            <p class="case-note">
+              Single-owner prototype. No accuracy advantage was established;
+              production numeric-field attribution remains a known limitation.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>FastAPI</li>
+              <li>React</li>
+              <li>Typed tools</li>
+            </ul>
+            <div class="project-actions">
+              <a class="project-link" href="/case-studies/ghostfolio-agent.html"
+                >Read the application and evaluation case study</a
+              ><a
+                class="project-link"
+                href="https://github.com/Tanner-Eischen/ghostfolio-agent"
+                >View source on GitHub</a
+              >
+            </div>
+          </article>
+          <article class="project-card" data-project="roof-segmentation">
+            <div class="project-topline">
+              <span class="project-number">04</span
+              ><span class="project-state">Geospatial machine learning</span>
+            </div>
+            <p class="project-relevance">
+              Model-selection discipline, reused-test limits and subgroup errors
+              that explain a ranking reversal.
+            </p>
+            <img
+              class="project-preview"
+              src="/assets/images/portfolio-roof-study.svg"
+              width="1200"
+              height="620"
+              loading="lazy"
+              alt="Three-model validation and reused-test IoU rankings, and false-positive counts on 685 empty tiles."
+            />
+            <h3>Building Segmentation</h3>
+            <p>
+              I train and compare building-segmentation models on aerial images,
+              keeping checkpoint selection, reused-test evaluation and
+              external-city results traceable. A three-model comparison and
+              per-image error analysis show how strong performance on
+              building-containing images can hide false positives on images
+              without buildings.
+            </p>
+            <p class="project-result">
+              Three architectures compared. Validation and reused-test rankings
+              differed; error analysis identified excess background false
+              positives.
+            </p>
+            <p class="case-note">
+              WHU study, one seed per model. Background retraining is proposed;
+              external transfer is limited and GeoTIFF NoData handling still
+              needs correction.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>PyTorch</li>
+              <li>Computer vision</li>
+              <li>Data QA</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="/case-studies/roof-segmentation.html"
+                >Read the model comparison</a
+              ><a
+                class="project-link"
+                href="https://github.com/Tanner-Eischen/RoofSegmentation"
+                >View source on GitHub</a
+              >
+            </div>
+          </article>
+          <!-- project-cards:end -->
+        </div>
+      </section>
+      <section
+        id="failure"
+        class="editorial-section section-shell"
+        aria-labelledby="failure-title"
+      >
+        <p class="kicker">Methods &amp; practice</p>
+        <h2 id="failure-title">One failure in detail</h2>
+        <div class="story-panel">
+          <p class="card-label">NLWebAgent · explicit postconditions</p>
+          <h3>
+            The actions finish. The expected outcome is absent. The test fails.
+          </h3>
+          <p>
+            Submitting a form is not enough: if the expected confirmation is
+            missing, the assertion must fail and the CLI must return a nonzero
+            exit status. No expectations means unverified, not a pass. This
+            panel explains the implemented contract; it is not a recorded
+            live-model run.
+          </p>
+          <a class="text-link" href="/case-studies/nlwebagent.html"
+            >Read the assertion workflow</a
+          >
+        </div>
+      </section>
+      <section
+        id="roles"
+        class="editorial-section section-shell"
+        aria-labelledby="roles-title"
+      >
+        <p class="kicker">Methods &amp; practice</p>
+        <h2 id="roles-title">From experience to the role</h2>
+        <p>
+          This work supports model evaluation, benchmark engineering, software
+          QA, test automation, scientific review and technical subject-matter
+          work. Teaching strengthens rubric explanation and technical
+          communication.
+        </p>
+        <p>
+          The 24 calibration trials, 64 model trials and 176 regression tests
+          answer different questions; their denominators remain separate.
+        </p>
+        <p>
+          Explore <a href="/for/software/">software and support</a> or
+          <a href="/for/geoscience/">geoscience and fieldwork</a> for roles
+          spanning domains.
+        </p>
+      </section>
+      <section
+        id="contact"
+        class="contact section-shell"
+        aria-labelledby="contact-title"
+      >
+        <p class="kicker">Contact</p>
+        <div class="contact-layout">
+          <div>
+            <h2 id="contact-title">Let’s talk about the work.</h2>
+            <p class="contact-copy">
+              Open to geoscience, scientific software, AI evaluation,
+              implementation and technical support opportunities.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-light" href="mailto:tannereischen@gmail.com"
+              >Email me</a
+            ><a
+              class="button button-ghost"
+              href="https://www.linkedin.com/in/tanner-eischen"
+              >LinkedIn</a
+            ><a class="button button-ghost" href="/assets/resume.pdf"
+              >View résumé</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer section-shell">
+      <p>© Tanner Eischen</p>
+      <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

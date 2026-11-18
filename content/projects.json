@@ -2,194 +2,362 @@
   "schema_version": 1,
   "projects": [
     {
-      "id": "geosteering",
-      "title": "GeoSteering",
-      "category": "scientific software",
-      "short_summary": "Controlled synthetic HOLD and guided steering comparison.",
-      "contribution": "LAS/survey QC, minimum-curvature geometry, causal simulation and immutable reports.",
+      "id": "harborforge",
+      "title": "HarborForge",
+      "category": "AI evaluation",
+      "short_summary": "I built a Python platform for independent terminal-agent evaluation and controlled task development. It separates task authors, solvers and protected graders, preserves experiment lineage, and requires matched evidence before accepting harder revisions. Scientific ETL, geospatial and debugging examples make the validation workflow inspectable.",
+      "contribution": "I built a Python platform for independent terminal-agent evaluation and controlled task development. It separates task authors, solvers and protected graders, preserves experiment lineage, and requires matched evidence before accepting harder revisions. Scientific ETL, geospatial and debugging examples make the validation workflow inspectable.",
       "current_readiness": "local_evidence",
-      "source_revision": "b6790a2e42f41c12ac9d5a2435872b56b63b3c20",
+      "source_revision": "28df64ff10eea7d94b1d138cc7e9a697b8861d81",
       "source_access": "public",
-      "source_repository": "Tanner-Eischen/GeoSteering",
-      "source_url": "https://github.com/Tanner-Eischen/GeoSteering",
+      "source_repository": "Tanner-Eischen/Red_Team_Project",
+      "source_url": "https://github.com/Tanner-Eischen/Red_Team_Project",
       "demo_url": null,
-      "report_url": "assets/evidence/geosteering.json",
-      "verification_date": "2026-11-01",
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
       "evidence": [
-        "assets/evidence/geosteering.json",
-        "assets/evidence/geosteering-handoff.json",
-        "assets/evidence/geosteering-verification-2026-11-01.json",
-        "assets/evidence/wave2-browser-acceptance-2026-11-01.json"
+        "assets/evidence/portfolio-review-2026-11-18.json",
+        "assets/evidence/harborforge-calibration-2026-11-02.json",
+        "assets/evidence/harborforge-flint-2026-11-05.json",
+        "assets/evidence/harborforge-case-study-summary.json"
       ],
       "limits": [
-        "Actual browser workflow passed; known signed synthetic sensor and one scenario/seed; Linux and field policy unverified.",
-        "Exact dirty release snapshots are identified by artifact/source hashes; base commit is not the full tested source."
+        "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established."
       ],
-      "pages": ["index.html", "case-studies/geosteering.html"],
+      "pages": [
+        "index.html",
+        "for/ai-evaluation/index.html",
+        "case-studies/harborforge.html"
+      ],
       "image": {
-        "path": "assets/images/case-geosteering-current.png",
-        "alt": "GeoSteering recorded scientific result",
-        "width": 1500,
-        "height": 525
-      }
-    },
-    {
-      "id": "roof-segmentation",
-      "title": "Roof Segmentation",
-      "category": "geospatial machine learning",
-      "short_summary": "Reproducible WHU binary building-segmentation pipeline.",
-      "contribution": "Official-split training, model evaluation, checkpoint provenance and local inference.",
-      "current_readiness": "local_evidence",
-      "source_revision": "f13acdd9c3ccbfcefb658e3a3dcad7d457dfb561",
-      "source_access": "public",
-      "source_repository": "Tanner-Eischen/RoofSegmentation",
-      "source_url": "https://github.com/Tanner-Eischen/RoofSegmentation",
-      "demo_url": null,
-      "report_url": "assets/evidence/roof-segmentation.json",
-      "verification_date": "2026-11-01",
-      "evidence": [
-        "assets/evidence/roof-segmentation.json",
-        "assets/evidence/roof-segmentation-handoff.json",
-        "assets/evidence/roof-segmentation-verification-2026-11-01.json",
-        "assets/evidence/wave2-browser-acceptance-2026-11-01.json"
-      ],
-      "limits": [
-        "Actual-checkpoint browser upload/export passed; WHU binary building extent and poor transfer; later test reuse is developmental.",
-        "Exact dirty release snapshots are identified by artifact/source hashes; base commit is not the full tested source."
-      ],
-      "pages": ["index.html", "case-studies/roof-segmentation.html"],
-      "image": {
-        "path": "assets/images/case-roof-whu-learning.png",
-        "alt": "Roof Segmentation recorded scientific result",
-        "width": 1800,
-        "height": 666
+        "path": "assets/images/portfolio-harborforge-study.svg",
+        "width": 1200,
+        "height": 620,
+        "alt": "Author, solver and independent grader workflow; 24 historical calibration trials, 14 passes and 10 budget stops."
+      },
+      "card": {
+        "case_url": "/case-studies/harborforge.html",
+        "evidence_line": "Public calibration: 24 trials, 14 passes and 10 budget stops across three task templates.",
+        "scope_line": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+        "tags": ["Python", "Independent grading", "Task design"],
+        "actions": [
+          {
+            "label": "Read the evaluation case study",
+            "url": "/case-studies/harborforge.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/Red_Team_Project"
+          }
+        ]
       }
     },
     {
       "id": "marshab",
       "title": "MarsHab / MarsGIS",
-      "category": "planetary geospatial software",
-      "short_summary": "Real Mars elevation processing, terrain tradeoffs and routing.",
-      "contribution": "Planetary transforms, terrain analysis, constrained routes and georeferenced exports.",
+      "category": "Geospatial software",
+      "short_summary": "I built a geospatial application that turns Mars elevation data into terrain maps, constrained routes, interactive 3D views and downloadable outputs. The workflow connects coordinate handling, numerical analysis, an API and a browser interface, with source identity and an independent route-cost check.",
+      "contribution": "I built a geospatial application that turns Mars elevation data into terrain maps, constrained routes, interactive 3D views and downloadable outputs. The workflow connects coordinate handling, numerical analysis, an API and a browser interface, with source identity and an independent route-cost check.",
       "current_readiness": "local_evidence",
       "source_revision": "833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/MarsGIS",
       "source_url": "https://github.com/Tanner-Eischen/MarsGIS",
       "demo_url": "https://marshab.onrender.com",
-      "report_url": "assets/evidence/marshab.json",
-      "verification_date": "2026-11-01",
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
       "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
         "assets/evidence/marshab.json",
         "assets/evidence/marshab-handoff.json",
         "assets/evidence/marshab-verification-2026-11-01.json",
         "assets/evidence/wave2-browser-acceptance-2026-11-01.json"
       ],
       "limits": [
-        "Public source and full free-host workflow verified after memory fix; warm512MiB local run peaked343MiB. Single observed journey is no capacity guarantee; terrain tradeoffs are not habitat safety.",
-        "Exact dirty release snapshots are identified by artifact/source hashes; base commit is not the full tested source."
+        "Measured-terrain demonstration. Route cost agreement does not establish rover mobility or habitat safety."
       ],
-      "pages": ["index.html", "case-studies/marshab.html"],
+      "pages": [
+        "index.html",
+        "for/geoscience/index.html",
+        "for/software/index.html",
+        "case-studies/marshab.html"
+      ],
       "image": {
         "path": "assets/images/case-marshab-comparison.png",
         "alt": "MarsHab / MarsGIS recorded scientific result",
         "width": 2100,
         "height": 700
-      }
-    },
-    {
-      "id": "harborforge",
-      "title": "HarborForge",
-      "category": "AI evaluation",
-      "short_summary": "Actual free-model calibration with frozen tasks and independent verification.",
-      "contribution": "A terminal-agent evaluation platform with immutable tasks, isolated execution and independent verification.",
-      "current_readiness": "local_evidence",
-      "source_revision": "6f549055469a8c4f591857e44256bfa8bda6a29f",
-      "source_access": "public",
-      "source_repository": "Tanner-Eischen/Red_Team_Project",
-      "source_url": "https://github.com/Tanner-Eischen/Red_Team_Project",
-      "demo_url": null,
-      "report_url": "assets/evidence/harborforge-case-study-summary.json",
-      "verification_date": "2026-11-05",
-      "evidence": [
-        "assets/evidence/harborforge-calibration-2026-11-02.json",
-        "assets/evidence/harborforge-flint-2026-11-05.json",
-        "assets/evidence/harborforge-case-study-summary.json"
-      ],
-      "limits": [
-        "Three calibration task templates, two attempts per model; not an independent holdout or universal model ranking.",
-        "Flint ran on a later date using the same task and harness; output/token stops are unsuccessful completions, not verifier rejections.",
-        "Raw calibration task content and model traces remain private; the downloadable repair example is an authored public reference replay."
-      ],
-      "pages": ["index.html", "case-studies/harborforge.html"],
-      "image": {
-        "path": "assets/images/case-harborforge-calibration.svg",
-        "alt": "Recorded completion counts for four free models on three calibration tasks",
-        "width": 1200,
-        "height": 620
+      },
+      "card": {
+        "case_url": "/case-studies/marshab.html",
+        "evidence_line": "Three archived CTX routes matched independent Dijkstra costs within a 1e-6 relative tolerance.",
+        "scope_line": "Measured-terrain demonstration. Route cost agreement does not establish rover mobility or habitat safety.",
+        "tags": ["Python", "GIS", "Numerical analysis"],
+        "actions": [
+          {
+            "label": "Read the geospatial case study",
+            "url": "/case-studies/marshab.html"
+          },
+          {
+            "label": "Open Mars explorer",
+            "url": "https://marshab.onrender.com"
+          }
+        ]
       }
     },
     {
       "id": "parametric-modeller",
       "title": "Parametric Modeller",
-      "category": "applied software",
-      "short_summary": "Planar CAD feature history with a browser-tested frame edit and actual manufacturing downloads.",
-      "contribution": "A planar woodworking CAD editor with editable feature history. A local frame example produces saved scenes, cut lists, and SVG/PDF/DXF shop drawings.",
+      "category": "Applied software",
+      "short_summary": "I built a browser-based woodworking modeler with editable feature history, document recovery and manufacturing outputs. A four-board frame connects a dimension change to a revised cut list and drawings. Recent work adds guarded document replacement, transform-aware material metadata, and STL, STEP and 3MF exports for planar solids.",
+      "contribution": "I built a browser-based woodworking modeler with editable feature history, document recovery and manufacturing outputs. A four-board frame connects a dimension change to a revised cut list and drawings. Recent work adds guarded document replacement, transform-aware material metadata, and STL, STEP and 3MF exports for planar solids.",
       "current_readiness": "local_evidence",
-      "source_revision": "1fee3a5c4f94289d80062c33cacce10636fb73d4",
+      "source_revision": "fb295a6da2b23a182c55d5ea3964e4af01f08cfa",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ParametricModeller",
       "source_url": "https://github.com/Tanner-Eischen/ParametricModeller",
       "demo_url": null,
-      "report_url": "assets/evidence/parametric-modeller-browser-2026-11-06.json",
-      "verification_date": "2026-11-06",
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
       "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
         "assets/evidence/parametric-modeller-browser-2026-11-06.json",
         "assets/evidence/parametric-modeller-frame.json"
       ],
       "limits": [
-        "One authored square-butt frame with explicit coordinated length/layout editing; no general constraint solver.",
-        "Reload begins Untitled; Recent files restores imported scenes while browser local storage is available. Downloaded JSON remains the durable copy.",
-        "Independent per-instance metadata overrides and arbitrary instance transforms are outside acceptance.",
-        "Desktop 1280x720 and narrow 900x700 tested; mobile and unrelated CAD tools remain unverified.",
-        "No hosted interactive app or structural/manufacturing certification is implied."
+        "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun."
       ],
-      "pages": ["index.html", "case-studies/parametric-modeller.html"],
+      "pages": [
+        "index.html",
+        "for/software/index.html",
+        "case-studies/parametric-modeller.html"
+      ],
       "image": {
         "path": "assets/images/case-parametric-modeller-frame.svg",
         "alt": "Actual exported shop drawing of the four-board frame example",
         "width": 1623,
         "height": 570
+      },
+      "card": {
+        "case_url": "/case-studies/parametric-modeller.html",
+        "evidence_line": "A two-variant frame example regenerates 26 checked artifacts, including saved scenes, cut lists and drawings.",
+        "scope_line": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+        "tags": ["TypeScript", "Three.js", "CAD"],
+        "actions": [
+          {
+            "label": "View the frame and outputs",
+            "url": "/case-studies/parametric-modeller.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/ParametricModeller"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geosteering",
+      "title": "GeoSteering",
+      "category": "Scientific software",
+      "short_summary": "I built a local scientific workbench for importing well data, correlating markers, planning constrained trajectories and reviewing decisions against progressively revealed observations. Versioned interpretations, causal comparisons and frozen studies expose where steering policies and uncertainty estimates depend on assumed sensor calibration.",
+      "contribution": "I built a local scientific workbench for importing well data, correlating markers, planning constrained trajectories and reviewing decisions against progressively revealed observations. Versioned interpretations, causal comparisons and frozen studies expose where steering policies and uncertainty estimates depend on assumed sensor calibration.",
+      "current_readiness": "local_evidence",
+      "source_revision": "1ffb649fc7903fdacd158d08817c7e0a74c9fbfb",
+      "source_access": "public",
+      "source_repository": "Tanner-Eischen/GeoSteering",
+      "source_url": "https://github.com/Tanner-Eischen/GeoSteering",
+      "demo_url": null,
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
+      "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
+        "assets/evidence/geosteering.json",
+        "assets/evidence/geosteering-handoff.json",
+        "assets/evidence/geosteering-verification-2026-11-01.json",
+        "assets/evidence/wave2-browser-acceptance-2026-11-01.json"
+      ],
+      "limits": [
+        "Controlled synthetic evaluation. The worst guided trial reached 37.31%; real-field performance is unvalidated."
+      ],
+      "pages": [
+        "index.html",
+        "for/geoscience/index.html",
+        "case-studies/geosteering.html"
+      ],
+      "image": {
+        "path": "assets/images/portfolio-geosteering-study.svg",
+        "width": 1200,
+        "height": 620,
+        "alt": "Synthetic mean in-zone placement: guided 85.83 percent, offset 39.29 percent, HOLD 28.34 percent; worst guided 37.31 percent."
+      },
+      "card": {
+        "case_url": "/case-studies/geosteering.html",
+        "evidence_line": "Across 120 synthetic evaluation strategy trials, guided in-zone placement averaged 85.83%, versus 39.29% for the offset plan and 28.34% for HOLD.",
+        "scope_line": "Controlled synthetic evaluation. The worst guided trial reached 37.31%; real-field performance is unvalidated.",
+        "tags": ["Python", "Geology", "Uncertainty"],
+        "actions": [
+          {
+            "label": "Read the scientific workflow case study",
+            "url": "/case-studies/geosteering.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/GeoSteering"
+          }
+        ]
+      }
+    },
+    {
+      "id": "roof-segmentation",
+      "title": "Building Segmentation",
+      "category": "Geospatial machine learning",
+      "short_summary": "I train and compare building-segmentation models on aerial images, keeping checkpoint selection, reused-test evaluation and external-city results traceable. A three-model comparison and per-image error analysis show how strong performance on building-containing images can hide false positives on images without buildings.",
+      "contribution": "I train and compare building-segmentation models on aerial images, keeping checkpoint selection, reused-test evaluation and external-city results traceable. A three-model comparison and per-image error analysis show how strong performance on building-containing images can hide false positives on images without buildings.",
+      "current_readiness": "local_evidence",
+      "source_revision": "aa37cb55032566e7944f19d2dab2c5e555373bf8",
+      "source_access": "public",
+      "source_repository": "Tanner-Eischen/RoofSegmentation",
+      "source_url": "https://github.com/Tanner-Eischen/RoofSegmentation",
+      "demo_url": null,
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
+      "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
+        "assets/evidence/roof-segmentation.json",
+        "assets/evidence/roof-segmentation-handoff.json",
+        "assets/evidence/roof-segmentation-verification-2026-11-01.json",
+        "assets/evidence/wave2-browser-acceptance-2026-11-01.json"
+      ],
+      "limits": [
+        "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction."
+      ],
+      "pages": [
+        "index.html",
+        "for/geoscience/index.html",
+        "for/ai-evaluation/index.html",
+        "case-studies/roof-segmentation.html"
+      ],
+      "image": {
+        "path": "assets/images/portfolio-roof-study.svg",
+        "width": 1200,
+        "height": 620,
+        "alt": "Three-model validation and reused-test IoU rankings, and false-positive counts on 685 empty tiles."
+      },
+      "card": {
+        "case_url": "/case-studies/roof-segmentation.html",
+        "evidence_line": "Three architectures compared. Validation and reused-test rankings differed; error analysis identified excess background false positives.",
+        "scope_line": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
+        "tags": ["PyTorch", "Computer vision", "Data QA"],
+        "actions": [
+          {
+            "label": "Read the model comparison",
+            "url": "/case-studies/roof-segmentation.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/RoofSegmentation"
+          }
+        ]
       }
     },
     {
       "id": "ghostfolio-agent",
       "title": "Ghostfolio Agent",
-      "category": "applied software",
-      "short_summary": "Typed-tool numerical grounding with a synthetic verification example.",
-      "contribution": "A portfolio assistant that binds numerical claims to typed tool results, checking the right financial field, entity and currency.",
+      "category": "Application evaluation",
+      "short_summary": "I developed a portfolio-analysis assistant with typed tools, a FastAPI service and React interface. Recent work adds owner authentication, persistent verification settings and reproducible outcome evaluations covering account scope, losses, unavailable data and conversation context. Published reports retain failures, trial records and source fingerprints.",
+      "contribution": "I developed a portfolio-analysis assistant with typed tools, a FastAPI service and React interface. Recent work adds owner authentication, persistent verification settings and reproducible outcome evaluations covering account scope, losses, unavailable data and conversation context. Published reports retain failures, trial records and source fingerprints.",
       "current_readiness": "local_evidence",
-      "source_revision": null,
+      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ghostfolio-agent",
       "source_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
       "demo_url": null,
-      "report_url": "assets/evidence/ghostfolio-agent.json",
-      "verification_date": "2026-11-05",
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "verification_date": "2026-11-18",
       "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
         "assets/evidence/ghostfolio-agent.json",
         "content/source-snapshots/ghostfolio-agent-readme.txt"
       ],
       "limits": [
-        "Recorded synthetic controls use zero model calls; live answer quality, browser interaction and multi-user/public hosting are unmeasured.",
-        "The source checkout contains unpublished changes; public receipt counts are not a full current-application certification."
+        "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation."
       ],
-      "pages": ["index.html", "case-studies/ghostfolio-agent.html"],
+      "pages": [
+        "index.html",
+        "for/ai-evaluation/index.html",
+        "for/software/index.html",
+        "case-studies/ghostfolio-agent.html"
+      ],
       "image": {
-        "path": "assets/images/case-ghostfolio-verification-2026-11-05.svg",
-        "alt": "Synthetic verification rejects a stock price used as the portfolio total",
+        "path": "assets/images/portfolio-ghostfolio-study.svg",
         "width": 1200,
-        "height": 500
+        "height": 620,
+        "alt": "Both prompts pass 32 of 32 final trials; unsupported 999 dollars rejected but wrong-field 180 dollars still accepted."
+      },
+      "card": {
+        "case_url": "/case-studies/ghostfolio-agent.html",
+        "evidence_line": "64 published model trials across 20 synthetic scenarios; both compared prompts passed every final scored case.",
+        "scope_line": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
+        "tags": ["FastAPI", "React", "Typed tools"],
+        "actions": [
+          {
+            "label": "Read the application and evaluation case study",
+            "url": "/case-studies/ghostfolio-agent.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/ghostfolio-agent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nlwebagent",
+      "contribution": "I built a natural-language browser-testing tool that records executed actions and produces Playwright tests. Explicit page assertions determine whether a task passes, and the CLI preserves failure status, execution artifacts and cleanup. Recent work adds regression coverage for navigation, authentication postconditions, model responses and replay.",
+      "current_readiness": "local_evidence",
+      "source_access": "public",
+      "source_repository": "Tanner-Eischen/NLWebAgent",
+      "source_url": "https://github.com/Tanner-Eischen/NLWebAgent",
+      "demo_url": null,
+      "evidence": [
+        "assets/evidence/portfolio-review-2026-11-18.json",
+        "assets/evidence/nlwebagent-fixture-2026-11-18.json"
+      ],
+      "limits": [
+        "Alpha tool. Deterministic tests do not establish model success rates across arbitrary websites. Generated action replays still need explicit outcome assertions."
+      ],
+      "title": "NLWebAgent",
+      "category": "Browser testing",
+      "short_summary": "I built a natural-language browser-testing tool that records executed actions and produces Playwright tests. Explicit page assertions determine whether a task passes, and the CLI preserves failure status, execution artifacts and cleanup. Recent work adds regression coverage for navigation, authentication postconditions, model responses and replay.",
+      "source_revision": "165e4e40876f2054364ff9175ac4df35363cf39c",
+      "verification_date": "2026-11-18",
+      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
+      "pages": [
+        "for/ai-evaluation/index.html",
+        "for/software/index.html",
+        "case-studies/nlwebagent.html"
+      ],
+      "image": {
+        "path": "assets/images/nlwebagent-complete-2026-11-18.png",
+        "alt": "Actual local search fixture after executed search, showing a confirmation row and three results; scripted provider, real Chromium.",
+        "width": 1280,
+        "height": 720
+      },
+      "card": {
+        "case_url": "/case-studies/nlwebagent.html",
+        "evidence_line": "176 browser-free tests passed in the November 18 review; CI at the reviewed revision also passes browser fixtures and retries.",
+        "scope_line": "Alpha tool. Deterministic tests do not establish model success rates across arbitrary websites. Generated action replays still need explicit outcome assertions.",
+        "tags": ["Python", "Playwright", "Assertions"],
+        "actions": [
+          {
+            "label": "Read the browser-testing case study",
+            "url": "/case-studies/nlwebagent.html"
+          },
+          {
+            "label": "View source on GitHub",
+            "url": "https://github.com/Tanner-Eischen/NLWebAgent"
+          }
+        ]
       }
     }
   ]

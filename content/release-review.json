@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Owner-requested Parametric Modeller polish and publication followthrough, November 6; existing publication authorization retained. Application verification remains separately dated.",
+  "scope": "November 18 portfolio organization, case-study evidence and resume alignment. Portfolio checks are distinct from underlying project status.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "New owner-generated synthetic frame browser downloads and actual local editor screenshot are reviewed in the November 6 supplement; prior reviewed asset bytes remain unchanged.",
-      "evidence": "content/publication-asset-review-2026-11-06.json",
-      "evidence_sha256": "6e66ce59d7a4d1e4de3ca4df858cafc4fbe7edfb8a7c2ae823309517782f7c45"
+      "reason": "User-supplied professional content, derived evidence figures and synthetic fixture outputs reviewed; no new unrelated assets.",
+      "evidence": "content/publication-asset-review-2026-11-18.json",
+      "evidence_sha256": "7bdfcda67a4a6b12b33994493df43496c25dcb87977b7888f5ad5454377fb538"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Targeted updated CAD card/case reading, navigation, image and actual CSV download passed in Chromium at desktop and 320px widths against the current built fingerprint. The November 5 review remains historical evidence for unchanged pages; application acceptance is separately recorded.",
-      "evidence": "reports/parametric-polish-2026-11-06/browser-proof.json",
-      "evidence_sha256": "78d6061208cbc537f1d3bc2b2750c062c53d4aa54f0398935e99776b214ee5bf"
+      "reason": "52 direct route/viewport checks, keyboard controls, no-JavaScript reading, download, source wrapping and computed text contrast passed.",
+      "evidence": "reports/portfolio-update-2026-11-18/browser-proof.json",
+      "evidence_sha256": "bbb4cf117ea72528823458a367352062b0c5a7af0216a3bb4f19a445573cf191"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "Owner requested card curation and retained prior authorization for fixes, commits and publication.",
-      "evidence": "content/owner-release-instruction-2026-11-05.json",
-      "evidence_sha256": "18c5284dc8aeb2df086ecc5e1685a94a2d0d7cd226bfab8c3c6c9cb7d6358743"
+      "reason": "User requested updating the existing github.io portfolio and explicitly authorized browser checks.",
+      "evidence": "content/owner-release-instruction-2026-11-18.json",
+      "evidence_sha256": "e0c6fd238b927c0d49cb2d0643cb2a4f2d5e3c942febb044f93026ea90b0ac3d"
     }
   ]
 }

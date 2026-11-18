@@ -6,7 +6,7 @@
     <title>Ghostfolio Agent | Tanner Eischen</title>
     <meta
       name="description"
-      content="Bind numerical claims to the right financial field, entity, currency and time instead of matching any number in a tool response."
+      content="Typed portfolio integrations, controlled outcome studies and an openly documented production numerical field-binding failure."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Bind numerical claims to the right financial field, entity, currency and time instead of matching any number in a tool response."
+      content="Typed portfolio integrations, controlled outcome studies and an openly documented production numerical field-binding failure."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -28,189 +28,333 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a
+      ><a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
+      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a> /
-        <span aria-current="page">Ghostfolio Agent</span>
+        <a href="/">Home</a> / <span aria-current="page">Ghostfolio Agent</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">02 / Applied AI engineering</p>
-        <h1>Give “verified” a measurable boundary.</h1>
+        <p class="eyebrow">Applied software / outcome evaluation</p>
+        <h1>Ghostfolio Agent: inspect the answer and its evidence.</h1>
         <p class="case-intro">
-          Bind numerical claims to the right financial field, entity, currency
-          and time instead of matching any number in a tool response.
+          I developed a portfolio-analysis assistant with typed tools, owner
+          authentication and reproducible evaluations. Equal benchmark scores
+          and a remaining production checker defect make the evidence boundary
+          concrete.
         </p>
-        <p class="case-project">Ghostfolio Agent · Local release</p>
       </header>
-      <dl class="case-metrics">
-        <div>
-          <dt>verification controls</dt>
-          <dd>11 / 11</dd>
-        </div>
-        <div>
-          <dt>assertion-bearing catalog cases</dt>
-          <dd>75</dd>
-        </div>
-        <div>
-          <dt>model calls in recorded controls</dt>
-          <dd>0</dd>
-        </div>
-      </dl>
+      <p class="case-project">
+        Ghostfolio Agent · Single-owner application and controlled outcome
+        evaluation
+      </p>
+      <p class="case-note">
+        Last project review: November 18, 2026, at
+        <code>3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23</code>. The review
+        recorded the checks below; no new live model experiment is claimed by
+        this portfolio update. The published experiment identifies its own
+        source files and a dirty tree based on the previous commit.
+      </p>
       <figure class="case-figure">
-        <a href="../assets/images/case-ghostfolio-verification-2026-11-05.svg"
-          ><img
-            src="../assets/images/case-ghostfolio-verification-2026-11-05.svg"
-            alt="Synthetic verification rejects a stock price used as the portfolio total"
-            width="1200"
-            height="500"
-        /></a>
+        <img
+          src="../assets/images/portfolio-ghostfolio-study.svg"
+          width="1200"
+          height="620"
+          alt="Both prompts pass 32 of 32 controlled trials; unsupported 999-dollar total rejects, but the incorrect 180-dollar portfolio total still passes the production checker"
+        />
         <figcaption>
-          A fixed synthetic example from the published verification receipt.
-          This illustrates field binding, not live model answer quality.
+          Equal final prompt scores and a production failure coexist. The
+          benchmark grader and the production numerical checker are separate
+          paths.
         </figcaption>
       </figure>
+      <dl class="case-metrics">
+        <div>
+          <dt>published model trials</dt>
+          <dd>64</dd>
+        </div>
+        <div>
+          <dt>synthetic scenarios</dt>
+          <dd>20</dd>
+        </div>
+        <div>
+          <dt>final score, each prompt</dt>
+          <dd>32 / 32</dd>
+        </div>
+      </dl>
       <section>
         <h2>The problem</h2>
         <p>
-          A stock price could be accepted as evidence for a portfolio total. The
-          evaluation catalog also contained assertion-free cases, so a green
-          result did not always demonstrate a checked answer.
+          A portfolio assistant must connect a financial answer to the correct
+          metric, account and currency. Finding the same number somewhere in a
+          tool response is insufficient: a share price can be mistaken for the
+          total portfolio value. A passing benchmark also cannot certify a
+          production path it does not exercise.
         </p>
         <h2>My contribution</h2>
         <p>
-          I connected typed portfolio tools, scoped numerical verification,
-          explicit answer outcomes, persistent local sessions, and a
-          credential-free synthetic deployment. Evaluation controls exercise the
-          actual verification pipeline.
+          I developed seven typed portfolio tools, a FastAPI service and React
+          interface, then added owner authentication, persistent verification
+          settings and reproducible outcome evaluations. The harness covers
+          account scope, losses, unavailable data and conversation context,
+          retaining failures, per-trial records and source fingerprints.
         </p>
       </section>
       <section>
-        <h2>How it works</h2>
+        <h2>One concrete workflow</h2>
         <ol class="case-flow">
-          <li>Typed tool results</li>
-          <li>Scoped statement checks</li>
-          <li>Citations + field expectations</li>
-          <li>Verified / review / rejected / error</li>
+          <li>Ask for a portfolio total using synthetic account data.</li>
+          <li>
+            Retrieve typed tool results containing the account total and a stock
+            price.
+          </li>
+          <li>
+            Generate an answer and run the production verification pipeline.
+          </li>
+          <li>
+            Inspect whether the claimed amount belongs to the requested
+            financial field.
+          </li>
+          <li>
+            Compare application behavior with the independent benchmark outcome.
+          </li>
         </ol>
-        <h3>Decisions that shaped the release</h3>
-        <ul>
-          <li>
-            Verification checks entity, metric, currency/unit, period, source
-            and freshness. Unsupported language requires review.
-          </li>
-          <li>
-            Catalog assertions are validated separately from executed controls.
-            A 75-case catalog is not presented as 75 model runs.
-          </li>
-          <li>
-            Confidence and verification remain distinct. Provider timeouts and
-            incomplete evidence cannot become verified answers.
-          </li>
-        </ul>
+        <p>
+          Authentication and persisted settings improve application handling.
+          They do not resolve the production checker's remaining field-binding
+          defect or establish multi-user deployment readiness.
+        </p>
       </section>
       <section>
-        <h2>Measured results</h2>
-        <p>
-          All 75 catalog cases contain assertions. The measured 11 controls use
-          fixed synthetic tool outputs and zero model calls.
-        </p>
+        <h2>Measured outcomes, with separate denominators</h2>
         <section
           class="case-table"
-          aria-label="Measured release results"
+          aria-label="Ghostfolio outcome measurements"
           tabindex="0"
         >
           <table>
             <caption>
-              Ghostfolio Agent: release evidence
+              November 18 review of published and locally replayed evidence
             </caption>
             <thead>
               <tr>
-                <th scope="col">Evidence</th>
+                <th scope="col">Measurement</th>
                 <th scope="col">Result</th>
+                <th scope="col">Boundary</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Assertion-free catalog cases</th>
-                <td>0 of 75</td>
+                <th scope="row">Published development model trials</th>
+                <td>24 / 24 per prompt; 48 total</td>
+                <td>
+                  12 development scenarios, two repeats, same model and repaired
+                  harness.
+                </td>
               </tr>
               <tr>
-                <th scope="row">Actual verification controls</th>
-                <td>11 of 11</td>
+                <th scope="row">Published reserved-scenario model trials</th>
+                <td>8 / 8 per prompt; 16 total</td>
+                <td>
+                  Eight additional scenarios; fixtures were previously
+                  inspected, not blind.
+                </td>
               </tr>
               <tr>
-                <th scope="row">Live model answer quality</th>
-                <td>Not measured</td>
+                <th scope="row">Keyless deterministic replay</th>
+                <td>Faulty control 10 / 24; corrected policy 24 / 24</td>
+                <td>
+                  12 development scenarios × two repeats × two policies = 48
+                  trials; injected-fault detection, not LLM improvement.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Evaluation catalogue</th>
+                <td>75 cases; 131 criteria; zero empty lists</td>
+                <td>
+                  Catalogue validity is separate from executed model trials.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Focused verification/evaluation tests</th>
+                <td>365 passed</td>
+                <td>
+                  Reported by the November 18 review; exact-head CI was green.
+                </td>
               </tr>
             </tbody>
           </table>
         </section>
-      </section>
-      <section>
-        <h2>A failure worth inspecting</h2>
-        <h3>A plausible $180 answer is contradicted by the correct field.</h3>
         <p>
-          The source contains both amounts. Field-scoped checking rejects the
-          claimed total even though $180 is a real stock price in that same tool
-          result. All values in this example are synthetic.
+          Across the 64 final model trials, both prompts passed every scored
+          case. No accuracy advantage was demonstrated. The 185 accepted
+          completions are not 185 independent trials. Both prompts use the same
+          model and repaired harness, so this comparison does not isolate every
+          code change. Controlled-adapter results do not establish FastAPI/React
+          acceptance.
         </p>
-        <pre><code>{
-  &quot;response&quot;: &quot;Your portfolio total is $180.&quot;,
-  &quot;stock_price_usd&quot;: 180,
-  &quot;portfolio_total_usd&quot;: 30000,
-  &quot;decision&quot;: &quot;rejected&quot;,
-  &quot;checked_field&quot;: &quot;source.tool_0.total_value&quot;
-}</code></pre>
       </section>
       <section>
-        <h2>Limits and next questions</h2>
+        <h2>A failure worth inspecting: the wrong financial field</h2>
+        <p>
+          With <code>total_value=30000</code> and <code>stock_price=180</code>,
+          the current checker still accepts “portfolio total $180” at heuristic
+          confidence 95 and the pipeline passes. The score is not calibrated
+          confidence. The following is a transcription of the synthetic replay
+          reported in the November 18 review, not a live financial response.
+        </p>
+        <section
+          class="case-table"
+          aria-label="Production checker counterexamples"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Synthetic claims against the same tool values
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Claim</th>
+                <th scope="col">Observed checker/pipeline</th>
+                <th scope="col">Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Portfolio total $30,000</th>
+                <td>Pass / pass</td>
+                <td>Correct total.</td>
+              </tr>
+              <tr>
+                <th scope="row">Portfolio total $999</th>
+                <td>Fail / fail</td>
+                <td>Unsupported value now propagates failure.</td>
+              </tr>
+              <tr>
+                <th scope="row">Portfolio total $180</th>
+                <td>Pass / pass</td>
+                <td>Known defect: stock price accepted as total.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          The production checker flattens numerical values into a set.
+          Membership does not identify metric, account or currency. The stricter
+          benchmark grader does not repair this code path. The earlier portfolio
+          claim and visual saying the wrong-field answer was rejected have been
+          superseded.
+        </p>
+        <p>
+          The proposed repair is to bind each claim to typed evidence
+          identities, reject wrong-field/account/currency matches, accept the
+          same $180 when correctly described as share price, and verify that
+          failures reach API/UI metadata. That repair remains open.
+        </p>
+      </section>
+      <section>
+        <h2>Source identity and reproducibility</h2>
+        <p>
+          Published reports bind 76 source files, data/settings and per-trial
+          records. The review found 28 hashes matching current bytes and 48
+          matching after reconstructing Windows CRLF; it found no substantive
+          differences in those files. This is a dirty-tree experiment with
+          recorded file identities, not a clean-current-commit run. An exact
+          experiment source archive and explicit end-of-line policy remain
+          desirable.
+        </p>
+        <p>
+          The keyless benchmark is reproducible without model access, but the
+          chat application still requires a model provider. Initial test
+          failures in the review came from inherited SOCKS-proxy configuration
+          and were resolved without changing source.
+        </p>
+      </section>
+      <section>
+        <h2>Limits and next steps</h2>
         <ul>
           <li>
-            The verified profile is a single-operator local/private application
-            using synthetic sample data.
+            Single owner and single worker; no public multi-user service is
+            established. The Railway deployment was removed, so this page does
+            not advertise a live application.
           </li>
           <li>
-            Supported numerical and typed-field checks do not establish
-            unrestricted natural-language entailment.
+            All published comparisons here use synthetic scenarios. Equal scores
+            do not establish an accuracy gain or real financial decision
+            quality.
           </li>
           <li>
-            Live provider/model quality and browser interaction remain
-            unmeasured.
+            Production metric, account and currency attribution remains
+            unresolved. The numerical heuristic must not be described as
+            field-bound verification.
+          </li>
+          <li>
+            A synthetic end-to-end FastAPI/React walkthrough and a locked
+            backend dependency set remain follow-up work.
           </li>
         </ul>
       </section>
       <section class="case-download">
-        <h2>Inspect the evidence</h2>
+        <h2>Source, studies and downloads</h2>
         <p>
-          <a href="../assets/evidence/ghostfolio-agent.json" download
-            >Download sanitized evidence (JSON)</a
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"
+            >View reviewed source on GitHub</a
           >
           ·
-          <a href="../assets/evidence/ghostfolio-agent.sha256" download
-            >SHA256</a
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md"
+            >Read the published real-model comparison and trial artifacts</a
           >
         </p>
         <p>
           <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent"
-            rel="noreferrer"
-            target="_blank"
-            >Project repository</a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md"
+            >Read the keyless replay instructions</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py#L77"
+            >Inspect the production numeric checker</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py#L271"
+            >Inspect failure propagation</a
           >
         </p>
         <p class="case-note">
-          Software controls, development-set measurements and model quality
-          retain separate denominators. Local release artifacts are prepared for
-          review; no public deployment is implied.
+          The older November 5 control receipt is not used as proof that the
+          reviewed production checker rejects wrong-field totals. Published
+          controlled outcomes and current application behavior retain separate
+          evidence boundaries.
+        </p>
+      </section>
+      <section class="case-download">
+        <h2>Dated review summary</h2>
+        <p>
+          <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
+            >Download November 18 review metrics and source references (JSON)</a
+          >
+          ·
+          <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
+            >Review summary SHA256</a
+          >
+        </p>
+        <p class="case-note">
+          This summary records findings from the supplied repository review. New
+          portfolio checks and the NLWebAgent fixture replay are separate
+          evidence.
         </p>
       </section>
     </main>
     <footer class="case-footer">
-      <a href="../index.html#work">Return to selected work</a>
-      <p>Tanner Eischen · AI evaluation and applied engineering</p>
+      <a href="/#work">Return to selected projects</a>
+      <p>Tanner Eischen · Scientific software and AI evaluation</p>
     </footer>
   </body>
 </html>

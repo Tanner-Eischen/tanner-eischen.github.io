@@ -25,6 +25,7 @@ function fixture(run) {
       "assets/downloads",
       "assets/resume.pdf",
       "case-studies",
+      "for",
       "index.html",
     ])
       cpSync(resolve(root, path), resolve(target, path), { recursive: true });

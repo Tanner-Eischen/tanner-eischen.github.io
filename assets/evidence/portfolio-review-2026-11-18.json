@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-18",
+  "evidence_status": "reported_by_supplied_review",
+  "scope": "Faithful transcription of the supplied review. Numeric values and CI/local checks below were reported by that review, not independently re-executed while producing this JSON. Current portfolio build and browser checks have separate receipts.",
+  "source_document": {
+    "filename": "Portfolio_Update_and_Repository_Review_2026-11-18.pdf",
+    "sha256": "a90c5c5b4ad729e46cf4e9512264208c74bbe982812100e269fee1189969d0f2",
+    "pages": 23,
+    "text_path": "content/review-source-2026-11-18.txt",
+    "text_sha256": "5580816cf67a038a470e9af5d7459da75dc2c2b4441ea4d3294717dee5bd015e",
+    "extraction": "PyMuPDF text plus page-annotation URLs; source PDF contains replacement glyphs for some accents/arrows. The extracted text preserves those glyphs."
+  },
+  "source_identity_policy": "source_revision identifies code reviewed on November 18. Frozen experiment source identity is separate and must not be silently replaced with that revision.",
+  "projects": {
+    "geosteering": {
+      "review_page": 11,
+      "source_revision": "1ffb649fc7903fdacd158d08817c7e0a74c9fbfb",
+      "reviewed_branch": "main",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "robustness_total_trials": 132,
+        "development_trials": 12,
+        "evaluation_strategy_trials": 120,
+        "selected_configurations": 8,
+        "seeds": 5,
+        "guided_mean_in_zone_pct": 85.83,
+        "offset_mean_in_zone_pct": 39.29,
+        "hold_mean_in_zone_pct": 28.34,
+        "guided_worst_in_zone_pct": 37.31,
+        "uncertainty_total_trials": 34,
+        "uncertainty_evaluation_trials": 30,
+        "posterior_center_coverage_pct": 70.89,
+        "nominal_interval_pct": 90,
+        "calibration_paired_trials": 20,
+        "calibration_fresh_pairs": 18,
+        "baseline_coverage_pct": 47.63,
+        "mixture_coverage_pct": 78.22,
+        "envelope_coverage_pct": 79.43,
+        "baseline_width_ft": 16.87,
+        "mixture_width_ft": 28.62,
+        "envelope_width_ft": 35.11,
+        "fixed_bias_hypotheses": 5,
+        "outside_support_bias_api": 28,
+        "outside_support_covered_stations": 0,
+        "outside_support_total_stations": 101,
+        "verified_study_hashes": 329,
+        "focused_tests_passed": 94,
+        "focused_tests_failed": 1,
+        "ci_tests_passed": 417,
+        "ci_tests_failed": 1,
+        "historical_single_seed": 123,
+        "historical_single_seed_steps": 100,
+        "historical_guided_pct": 97.1743,
+        "historical_hold_pct": 38.0716,
+        "historical_dls_violations": 0
+      },
+      "limits": [
+        "Synthetic evaluations, no established field performance.",
+        "120 evaluation strategy trials span three policies; not 120 guided trials.",
+        "Five fixed bias hypotheses do not identify unknown bias; coverage improves at wider intervals without improved median-center error.",
+        "Golden-byte failure concerns reference portability; downstream CI build/example was skipped.",
+        "Study aggregate checks were reported; all trials were not regenerated."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/README.md",
+        "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/robustness_v1/README.md",
+        "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/calibration_v2/README.md",
+        "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/data/volve/README.md",
+        "https://github.com/Tanner-Eischen/GeoSteering/actions/runs/44124341124"
+      ]
+    },
+    "roof-segmentation": {
+      "review_page": 12,
+      "source_revision": "aa37cb55032566e7944f19d2dab2c5e555373bf8",
+      "reviewed_branch": "main",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "architectures": 3,
+        "epochs_per_model": 40,
+        "seeds_per_model": 1,
+        "batch_size": 16,
+        "validation_tiles": 1036,
+        "reused_test_tiles": 2416,
+        "empty_tiles": 685,
+        "empty_pixels": 179568640,
+        "models": [
+          {
+            "name": "U-Net / ResNet-34",
+            "validation_iou": 0.913608,
+            "reused_test_iou": 0.890162,
+            "empty_false_positive_pixels": 82495
+          },
+          {
+            "name": "U-Net++ / ResNet-34",
+            "validation_iou": 0.917648,
+            "reused_test_iou": 0.884568,
+            "empty_false_positive_pixels": 977484
+          },
+          {
+            "name": "SegFormer-B0",
+            "validation_iou": 0.903176,
+            "reused_test_iou": 0.881707,
+            "empty_false_positive_pixels": 104345
+          }
+        ],
+        "focused_tests_passed": 55,
+        "architecture_packet_hashes": 12,
+        "texture_packet_hashes": 7,
+        "nodata_fixture_side_pixels": 64,
+        "nodata_hole_side_pixels": 16,
+        "valid_area_m2": 3840,
+        "reported_area_m2": 4096,
+        "invalid_positive_pixels": 256,
+        "area_excess_pct": 6.67,
+        "historical_cpu_whu_iou": 0.892125,
+        "historical_cpu_whu_tiles": 2416,
+        "historical_vegas_iou": 0.401588,
+        "historical_vegas_tiles": 32,
+        "historical_paris_iou": 0.047352,
+        "historical_paris_tiles": 32
+      },
+      "limits": [
+        "Validation-best checkpoint selection; test split already inspected, so reused-test results are descriptive.",
+        "Background-selection training is proposed, not performed.",
+        "Extreme tiles are post-hoc examples, not proof of texture bias.",
+        "NoData bug belongs to experimental GeoTIFF path, not ordinary image-upload serving.",
+        "Old CPU and transfer protocol is separate from new architecture study; training/inference not rerun in supplied review."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/docs/WHU_ARCHITECTURE_COMPARISON_2026-11-14.md",
+        "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/roof_pipeline/predict.py",
+        "https://tanner-eischen.github.io/case-studies/roof-segmentation.html",
+        "https://github.com/Tanner-Eischen/RoofSegmentation/actions/runs/43880455737"
+      ]
+    },
+    "marshab": {
+      "review_page": 13,
+      "source_revision": "833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0",
+      "reviewed_branch": "codex/portfolio-validation",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "independent_routes": 3,
+        "route_cost_relative_tolerance": 1e-06,
+        "backend_python_files": 94,
+        "archive_hashes": 8,
+        "historical_artifact_downloads": 12,
+        "historical_http_smoke_seconds": 212.716
+      },
+      "limits": [
+        "Route-cost equality on serialized graph does not establish rover mobility or habitat safety.",
+        "November 1 browser acceptance is historical; November 18 review checked health and backend parity without repeating full computation.",
+        "Backend parity does not identify all deployed frontend bytes.",
+        "Elevation-profile UI is not implemented; one journey is not a capacity guarantee."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/README.md",
+        "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/marshab/analysis/planetary_routing.py#L367",
+        "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/webui/src/pages/MarsExplorer.tsx",
+        "https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/reports/browser-acceptance-2026-11-01/mars-public-after-csr.json",
+        "https://marshab.onrender.com/"
+      ]
+    },
+    "harborforge": {
+      "review_page": 14,
+      "source_revision": "28df64ff10eea7d94b1d138cc7e9a697b8861d81",
+      "reviewed_branch": "codex/evaluation-platform",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "calibration_models": 4,
+        "calibration_task_templates": 3,
+        "calibration_repeats": 2,
+        "calibration_trials": 24,
+        "calibration_passes": 14,
+        "calibration_budget_stops": 10,
+        "calibration_provider_requests": 138,
+        "planning_max_binary_decisions": 16,
+        "author_reported_cells": 54,
+        "author_reported_passes": 30,
+        "author_reported_provider_errors": 23,
+        "author_reported_timeouts": 1,
+        "author_reported_unscored_cells": 24,
+        "unavailable_receipts": 3,
+        "author_reported_archive_files": 428,
+        "author_reported_native_tests": 1268,
+        "focused_tests_passed": 85
+      },
+      "limits": [
+        "54-cell study, 428 files and 1268 tests are author-reported; three supporting receipts were unavailable.",
+        "No verified live-model difficulty improvement or schema-4 difficulty certificate.",
+        "Provider requests are not independent trials; incomplete cells are not scored failures.",
+        "Duplicate-attempt ordering and failed-report retry defects remain.",
+        "Green CI for this exact head was not established."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/DIFFICULTY_SEARCH.md",
+        "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/ITERATIVE_EUREKA.md",
+        "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/src/harborforge/analysis/statistics.py#L99",
+        "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/scripts/build_free_model_case_study.py#L244"
+      ]
+    },
+    "parametric-modeller": {
+      "review_page": 15,
+      "source_revision": "fb295a6da2b23a182c55d5ea3964e4af01f08cfa",
+      "reviewed_branch": "main",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "tests_passed": 1361,
+        "test_files": 156,
+        "frame_artifacts": 26,
+        "frame_boards": 4,
+        "source_board_inches": [
+          18,
+          20
+        ],
+        "outer_frame_inches": [
+          [
+            24,
+            18
+          ],
+          [
+            26,
+            20
+          ]
+        ]
+      },
+      "limits": [
+        "Planar/prismatic geometry; explicit coordinated frame edit is not universal constraint solving.",
+        "STEP is faceted AP203 for planar boundaries, not curved-surface CAD.",
+        "Current browser CI stops at new unsaved-work prompt; downstream acceptance incomplete.",
+        "Local static build does not certify production subpath delivery or every CAD reader.",
+        "No verified public app, purchasing plan, kerf-aware nesting or stock optimization."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/plans/audit_fixes_2026_11_16.md",
+        "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/export/README.md",
+        "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/e2e/frame-example-workflow.spec.ts#L85",
+        "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/vite.config.ts",
+        "https://github.com/Tanner-Eischen/ParametricModeller/actions/runs/44122710448"
+      ]
+    },
+    "ghostfolio-agent": {
+      "review_page": 16,
+      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
+      "reviewed_branch": "main",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "typed_tools": 7,
+        "focused_tests_passed": 365,
+        "catalogue_cases": 75,
+        "catalogue_criteria": 131,
+        "empty_criteria_lists": 0,
+        "keyless_development_scenarios": 12,
+        "keyless_repeats": 2,
+        "keyless_policies": 2,
+        "keyless_trials": 48,
+        "faulty_control_passes": 10,
+        "faulty_control_trials": 24,
+        "corrected_policy_passes": 24,
+        "corrected_policy_trials": 24,
+        "model_trials": 64,
+        "model_scenarios": 20,
+        "model_development_trials": 48,
+        "model_reserved_trials": 16,
+        "prompt_a_development_passes": 24,
+        "prompt_a_development_trials": 24,
+        "prompt_a_reserved_passes": 8,
+        "prompt_a_reserved_trials": 8,
+        "prompt_b_development_passes": 24,
+        "prompt_b_development_trials": 24,
+        "prompt_b_reserved_passes": 8,
+        "prompt_b_reserved_trials": 8,
+        "accepted_completions": 185,
+        "bound_source_files": 76,
+        "exact_byte_matches": 28,
+        "crlf_matches": 48,
+        "synthetic_portfolio_total_usd": 30000,
+        "synthetic_stock_price_usd": 180,
+        "unsupported_value_usd": 999,
+        "wrong_field_heuristic_score": 95
+      },
+      "limits": [
+        "Both prompts had equal final controlled scores; no demonstrated accuracy advantage.",
+        "Reserved fixtures were inspected previously, not blind; controlled adapters are not FastAPI/React acceptance.",
+        "Production checker still accepts stock price as total; heuristic confidence is not calibrated.",
+        "Unsupported $999 fails and correct $30000 total passes; these do not repair field/account/currency attribution.",
+        "Experiment identifies dirty prior-base source with EOL differences, not clean current commit.",
+        "Railway deployment removed; single-owner/single-worker prototype."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py#L77",
+        "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py#L271",
+        "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md",
+        "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md",
+        "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/README.md"
+      ]
+    },
+    "nlwebagent": {
+      "review_page": 17,
+      "source_revision": "165e4e40876f2054364ff9175ac4df35363cf39c",
+      "reviewed_branch": "main",
+      "evidence_status": "reported_by_supplied_review",
+      "metrics": {
+        "browser_free_tests_passed": 176,
+        "browser_tests_deselected": 8,
+        "success_exit_code": 0,
+        "unverified_exit_code": 1,
+        "ci_python_versions": [
+          "3.10",
+          "3.11",
+          "3.12"
+        ]
+      },
+      "limits": [
+        "Browser-free deterministic tests do not measure real-model success across arbitrary websites.",
+        "Supplied review confirmed browser fixtures/retries in CI, not a fresh local browser run.",
+        "Automated task recording only; manual interaction recording unsupported.",
+        "A verified test needs task completion, at least one explicit expectation and all final-page expectations passing."
+      ],
+      "source_links": [
+        "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/assert_cmd.py#L64",
+        "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/test.py#L89",
+        "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/record.py#L84",
+        "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/README.md",
+        "https://github.com/Tanner-Eischen/NLWebAgent/actions/runs/44022916393"
+      ]
+    }
+  },
+  "portfolio": {
+    "reviewed_revision": "480bb3a697e4ef047161a6c5b794a361690067f7",
+    "previous_pages": 9,
+    "required_pages": 13,
+    "required_card_placements": 17,
+    "card_counts": {
+      "home": 6,
+      "geoscience": 3,
+      "ai-evaluation": 4,
+      "software": 4
+    }
+  },
+  "supplementary": {
+    "adversarial-correctness": {
+      "controls": 4,
+      "cases": 152,
+      "unsigned_passes": 117,
+      "unsigned_failures": 35,
+      "limit": "Artifact integrity checked in supplied review; full implementation unavailable."
+    },
+    "legacylens": {
+      "reviewed_revision_prefix": "bd474693",
+      "limit": "Private source does not establish later release; no new database workflow reproduction."
+    }
+  }
+}

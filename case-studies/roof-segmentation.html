@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roof Segmentation | Tanner Eischen</title>
+    <title>Building Segmentation | Tanner Eischen</title>
     <meta
       name="description"
-      content="A measured building-segmentation workbench connecting geographic evaluation, real local-image inference, and recoverable training."
+      content="Compare aerial building-segmentation models and explain how empty-background errors can reverse a model ranking."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -14,10 +14,13 @@
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
     />
-    <meta property="og:title" content="Roof Segmentation | Tanner Eischen" />
+    <meta
+      property="og:title"
+      content="Building Segmentation | Tanner Eischen"
+    />
     <meta
       property="og:description"
-      content="A measured building-segmentation workbench connecting geographic evaluation, real local-image inference, and recoverable training."
+      content="Compare aerial building-segmentation models and explain how empty-background errors can reverse a model ranking."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -28,120 +31,204 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a
+      ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
+      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a> /
-        <span aria-current="page">Roof Segmentation</span>
+        <a href="/">Home</a> /
+        <span aria-current="page">Building Segmentation</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">04 / Geospatial machine learning</p>
-        <h1>Measure building segmentation before claiming an improvement.</h1>
+        <p class="eyebrow">Geospatial machine learning and evaluation</p>
+        <h1>Building Segmentation</h1>
         <p class="case-intro">
-          A measured building-segmentation workbench connecting geographic
-          evaluation, real local-image inference, and recoverable training.
+          Compare aerial building-segmentation models and explain how
+          empty-background errors can reverse a model ranking.
+        </p>
+        <p class="case-note">
+          Last evidence review: November 18, 2026. Findings below are from that
+          dated repository review; this portfolio update does not rerun the
+          project experiments or browser acceptance.
         </p>
         <p class="case-project">
-          Roof Segmentation · Verified local CPU release · external transfer
-          limitations measured
+          Reviewed source:
+          <code>aa37cb55032566e7944f19d2dab2c5e555373bf8</code>. Frozen
+          experiments retain their own source identities in the linked receipts.
         </p>
       </header>
       <dl class="case-metrics">
         <div>
-          <dt>serving-path WHU test IoU</dt>
-          <dd>0.8921</dd>
+          <dt>architectures</dt>
+          <dd>3</dd>
         </div>
         <div>
-          <dt>WHU test tiles</dt>
+          <dt>reused-test tiles</dt>
           <dd>2,416</dd>
         </div>
         <div>
-          <dt>external city tiles</dt>
-          <dd>64</dd>
+          <dt>empty-background tiles</dt>
+          <dd>685</dd>
         </div>
       </dl>
+      <figure class="case-figure">
+        <img
+          src="../assets/images/portfolio-roof-study.svg"
+          alt="Three architectures compared on validation and reused test data; U-Net++ has 977,484 false-positive pixels on 685 empty tiles."
+          width="1200"
+          height="620"
+          loading="lazy"
+        />
+        <figcaption>
+          Recorded architecture comparison and empty-background diagnosis.
+          Validation-selected checkpoints were evaluated on a previously
+          inspected test split.
+        </figcaption>
+      </figure>
       <section>
-        <h2>The problem</h2>
+        <h2>The problem and my contribution</h2>
         <p>
-          The historical validation score mixed source geography across splits
-          and included missing image/mask pairs. It could not establish
-          predictive quality. The newer study preserves the WHU publisher
-          partitions and checks every paired file.
+          A strong aggregate score can hide failures on images without
+          buildings, and the model selected on validation need not rank first on
+          a reused test set. I train and compare building-segmentation models on
+          aerial images, keeping checkpoint selection, evaluation data and
+          external-city results traceable.
         </p>
-        <h2>My contribution</h2>
         <p>
-          I connected a frozen WHU checkpoint to real CPU inference, bounded
-          image uploads and polygons, explicit readiness and failure states, and
-          a local-upload interface. I added full-state recovery, a simple RGB
-          comparator, and an external-city experiment that exposes weak
-          transfer.
+          I connected frozen checkpoints to CPU inference, bounded local-image
+          uploads, explicit readiness and failure states, and inspectable
+          outputs. The scientific workflow includes recoverable training, a
+          simple RGB comparator, architecture comparisons and per-image
+          confusion tables. It makes failed transfer and background errors
+          visible alongside favorable scores.
         </p>
       </section>
       <section>
-        <h2>How it works</h2>
+        <h2>One workflow: compare, then explain</h2>
         <ol class="case-flow">
-          <li>Frozen data and checkpoint</li>
-          <li>Bounded local upload + CPU prediction</li>
-          <li>Mask, contours and explicit failure states</li>
-          <li>Versioned evaluation and recoverable training</li>
+          <li>Fix dataset partitions, seed and training recipe.</li>
+          <li>Select each checkpoint using validation.</li>
+          <li>Evaluate the previously inspected test split.</li>
+          <li>
+            Recompute per-image counts and inspect empty-background failures.
+          </li>
         </ol>
-        <h3>Decisions that shaped the release</h3>
-        <ul>
-          <li>
-            Measure the exact serving implementation in its locked CPU
-            environment. Keep its results separate from the original CUDA AMP
-            evaluation.
-          </li>
-          <li>
-            Treat missing weights, corrupt images, oversized inputs and
-            unavailable remote imagery as failures. Demo selection never
-            fabricates predictions.
-          </li>
-          <li>
-            Recover full optimizer, scheduler, AMP and RNG state at epoch
-            boundaries with workers=0. Validate source, data, runtime and
-            reviewed-label bindings before resuming.
-          </li>
-          <li>
-            Register 32 SpaceNet tiles per city before downloading labels or
-            scoring. Keep the original model and threshold frozen, including
-            when transfer results are poor.
-          </li>
-        </ul>
+        <p>
+          U-Net/ResNet-34, U-Net++/ResNet-34 and SegFormer-B0 each ran 40 epochs
+          with one seed and the same batch-16 recipe. The test split had already
+          been inspected; these results are descriptive reused-test evidence,
+          not a fresh independent holdout.
+        </p>
       </section>
       <section>
-        <h2>Measured results</h2>
-        <p>
-          The serving CLI and local HTTP API now share a manifest-bound
-          prediction path. On one generated numerical image, their probability
-          arrays and masks match exactly; an independent forward calculation
-          agrees within the declared tolerance. This verifies a local serving
-          transaction, not building accuracy or geographic transfer. Browser
-          interaction and original-container startup are now verified in the
-          separate browser acceptance record.
-        </p>
-        <p>
-          The original baseline remains the fixed reference; later training
-          experiments did not improve it. The new CPU result scores every WHU
-          test tile through the actual ModelService path. Reusing WHU is release
-          verification, not a new independent holdout. The 64 preselected
-          external tiles provide a separate, small transfer test.
-        </p>
+        <h2>Measured results: validation and reused-test rankings</h2>
         <section
           class="case-table"
-          aria-label="Measured release results"
+          aria-label="Architecture comparison: one seed per model"
           tabindex="0"
         >
           <table>
             <caption>
-              Roof Segmentation: release evidence
+              Architecture comparison: one seed per model
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Validation IoU · 1,036 tiles</th>
+                <th scope="col">Reused-test IoU · 2,416 tiles</th>
+                <th scope="col">False-positive pixels · 685 empty tiles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">U-Net / ResNet-34</th>
+                <td>0.913608</td>
+                <td>0.890162</td>
+                <td>82,495</td>
+              </tr>
+              <tr>
+                <th scope="row">U-Net++ / ResNet-34</th>
+                <td>0.917648</td>
+                <td>0.884568</td>
+                <td>977,484</td>
+              </tr>
+              <tr>
+                <th scope="row">SegFormer-B0</th>
+                <td>0.903176</td>
+                <td>0.881707</td>
+                <td>104,345</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <p>
+          The 685 empty masks contain 179,568,640 pixels. U-Net++ does better on
+          building-containing tiles but produces enough background false
+          positives to reverse the overall ranking. The selected
+          agricultural-looking error tiles are post-hoc extremes; their
+          appearance does not establish texture bias as a cause. A
+          background-selection training experiment is specified but has not run.
+        </p>
+      </section>
+      <section>
+        <h2>A failure worth inspecting: invalid raster area</h2>
+        <p>
+          The experimental GeoTIFF path loses validity information. In the
+          November 18 review, a 64 × 64 projected raster with a 16 × 16 NoData
+          hole contained 3,840 valid square meters. A controlled
+          constant-foreground TinyUNet made the pipeline report 4,096 square
+          meters and export all 256 invalid cells as positive, valid pixels.
+        </p>
+        <p>
+          The 6.67% area excess demonstrates validity-mask loss, not
+          trained-model accuracy. This research raster path is separate from
+          PNG/JPEG/WebP upload serving. A repair must carry validity through
+          reading, percentile normalization, thresholding, raster export and
+          polygonization; invalid pixels must remain distinct from class zero.
+          Valid-area denominators, polygon holes and output metadata need
+          regression checks. That repair is still outstanding.
+        </p>
+      </section>
+      <section>
+        <h2>Verification and reproducibility boundaries</h2>
+        <p>
+          The November 18 review recorded 55 focused test passes and passing CI
+          for the reviewed source. All three 2,416-row confusion tables
+          reproduced aggregate metrics and empty-mask counts. All 12
+          architecture-packet and seven texture-packet hashes matched. Training
+          and checkpoint inference were not rerun.
+        </p>
+        <p>
+          The compact public packets do not contain all trained weights or
+          source imagery, and the earlier CPU driver remains absent from the
+          reviewed source. A one-command CPU packet replay is still a useful
+          next step. Passing arithmetic checks validates the published counts;
+          it does not establish new model generalization.
+        </p>
+      </section>
+      <section>
+        <h2>Historical CPU baseline and external transfer</h2>
+        <p>
+          These earlier results use an older model and protocol. They remain
+          separate from the three-architecture comparison and do not imply
+          improved external transfer.
+        </p>
+        <section
+          class="case-table"
+          aria-label="Earlier model/protocol: recorded CPU and transfer results"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Earlier model/protocol: recorded CPU and transfer results
             </caption>
             <thead>
               <tr>
                 <th scope="col">Measurement</th>
-                <th scope="col">Cases</th>
+                <th scope="col">Tiles</th>
                 <th scope="col">Global IoU</th>
                 <th scope="col">Dice</th>
               </tr>
@@ -149,36 +236,36 @@
             <tbody>
               <tr>
                 <th scope="row">Original WHU GPU baseline</th>
-                <td>2416</td>
+                <td>2,416</td>
                 <td>0.892119</td>
                 <td>0.942984</td>
               </tr>
               <tr>
                 <th scope="row">Locked CPU serving path / WHU</th>
-                <td>2416</td>
+                <td>2,416</td>
                 <td>0.892125</td>
                 <td>0.942988</td>
               </tr>
               <tr>
                 <th scope="row">RGB linear-discriminant baseline / WHU</th>
-                <td>2416</td>
+                <td>2,416</td>
                 <td>0.337183</td>
                 <td>0.504319</td>
               </tr>
               <tr>
                 <th scope="row">DeepLab development follow-up / WHU</th>
-                <td>2416</td>
+                <td>2,416</td>
                 <td>0.863038</td>
                 <td>0.926485</td>
               </tr>
               <tr>
-                <th scope="row">AOI_2_Vegas</th>
+                <th scope="row">Las Vegas / AOI_2_Vegas</th>
                 <td>32</td>
                 <td>0.401588</td>
                 <td>0.573047</td>
               </tr>
               <tr>
-                <th scope="row">AOI_3_Paris</th>
+                <th scope="row">Paris / AOI_3_Paris</th>
                 <td>32</td>
                 <td>0.047352</td>
                 <td>0.090422</td>
@@ -186,242 +273,208 @@
             </tbody>
           </table>
         </section>
-      </section>
-      <section>
-        <h2>A failure worth inspecting</h2>
-        <h3>A strong within-domain score does not transfer to Paris.</h3>
         <p>
-          With the original checkpoint and threshold unchanged, IoU fell to
-          0.4016 on Las Vegas and 0.0474 on Paris, 32 tiles per city. Different
-          acquisition and annotation domains matter. The examples show actual
-          masks, predictions and missed/false-positive pixels, without selecting
-          another model after seeing the results.
+          The external comparison registered 32 SpaceNet tiles per city before
+          downloading labels or scoring, keeping the original model and
+          threshold frozen. The low Paris result exposes a transfer boundary; it
+          is not a result of the new architecture study.
         </p>
-        <pre><code>{
-  &quot;threshold&quot;: 0.5,
-  &quot;samples_per_city&quot;: 32,
-  &quot;regions&quot;: {
-    &quot;AOI_2_Vegas&quot;: {
-      &quot;samples&quot;: 32,
-      &quot;iou&quot;: 0.4015882263973643,
-      &quot;dice&quot;: 0.573047374162959,
-      &quot;precision&quot;: 0.6536702855301016,
-      &quot;recall&quot;: 0.5101287091779976,
-      &quot;f1&quot;: 0.5730473741629589,
-      &quot;pixel_accuracy&quot;: 0.8296798816568047,
-      &quot;tp&quot;: 1545338,
-      &quot;fp&quot;: 818756,
-      &quot;fn&quot;: 1483972,
-      &quot;tn&quot;: 9671934
-    },
-    &quot;AOI_3_Paris&quot;: {
-      &quot;samples&quot;: 32,
-      &quot;iou&quot;: 0.04735199844592298,
-      &quot;dice&quot;: 0.09042231936576166,
-      &quot;precision&quot;: 0.12092433431310538,
-      &quot;recall&quot;: 0.07220842891447594,
-      &quot;f1&quot;: 0.09042231936576166,
-      &quot;pixel_accuracy&quot;: 0.8839291420118344,
-      &quot;tp&quot;: 78002,
-      &quot;fp&quot;: 567046,
-      &quot;fn&quot;: 1002232,
-      &quot;tn&quot;: 11872720
-    }
-  },
-  &quot;external_tuning&quot;: false
-}</code></pre>
-      </section>
-      <section>
-        <h2>Working artifacts</h2>
-        <figure>
+        <figure class="case-figure">
           <img
             src="../assets/images/case-roof-whu-learning.png"
-            alt="Recorded WHU baseline training and validation learning curves"
-            loading="lazy"
+            alt="Archived WHU baseline training and validation learning curves"
             width="1800"
             height="666"
+            loading="lazy"
           />
           <figcaption>
-            Recorded 40-epoch baseline. Selection uses validation; this curve is
-            not evidence of external-region accuracy.
-            <a
-              href="../assets/images/case-roof-whu-learning.png"
-              target="_blank"
-              rel="noreferrer"
-              >View full-size figure</a
-            >
+            Historical 40-epoch baseline. Validation selection is not evidence
+            of external-region accuracy.
           </figcaption>
         </figure>
-        <figure>
+        <figure class="case-figure">
           <img
             src="../assets/images/case-roof-external.png"
-            alt="Actual Las Vegas and Paris RGB imagery, published footprint masks, frozen-model predictions and error maps"
-            loading="lazy"
+            alt="Archived SpaceNet images, masks, predictions and false-positive or missed pixels"
             width="1820"
             height="1960"
+            loading="lazy"
           />
           <figcaption>
-            SpaceNet Partners, CC BY-SA 4.0. Image-only rendering and
-            prediction/error overlays added by Tanner Eischen.
-            Lowest/highest-IoU positive case per city after scoring;
-            illustrative extremes, not representative samples.
-            <a
-              href="../assets/images/case-roof-external.png"
-              target="_blank"
-              rel="noreferrer"
-              >View full-size figure</a
-            >
+            Earlier external-city examples retain their original model/protocol
+            and attribution. SpaceNet-derived material is distributed under CC
+            BY-SA 4.0.
           </figcaption>
         </figure>
       </section>
       <section>
-        <h2>Limits and next questions</h2>
+        <h2>Present limits and next questions</h2>
         <ul>
           <li>
-            Binary building extent only. SpaceNet footprint labels and WHU
-            aerial annotations differ; this small transfer experiment does not
-            establish performance on arbitrary addresses or sensors.
+            Binary building extent only; WHU aerial annotations and SpaceNet
+            footprint labels differ. No performance claim applies to arbitrary
+            addresses or sensors.
           </li>
           <li>
-            Exact epoch-boundary resume supports workers=0. Persistent-worker
-            RNG and mid-batch recovery are not claimed; CPU and CUDA recovery
-            remain separate verified profiles.
+            The supported application is local PNG/JPEG/WebP upload.
+            Address-to-roof and remote-imagery workflows are unavailable; no
+            public inference service is claimed.
           </li>
           <li>
-            Scoring used four independent CPU services for verification; this
-            does not change the deployed API concurrency limit.
+            The experimental GeoTIFF NoData defect remains open. Background
+            retraining is proposed, and the architecture comparison has only one
+            seed per model.
           </li>
           <li>
-            The CUDA memory measurement covers one native 512px, batch-1
-            training step. It does not reconstruct peak memory during the
-            historical full training runs.
+            Epoch-boundary recovery is limited to the tested workers=0 profile;
+            persistent-worker RNG and mid-batch recovery are not claimed.
           </li>
           <li>
-            The three-seed factorial study is complete: all twelve runs finished
-            their planned training. Its
-            <a
-              href="https://github.com/Tanner-Eischen/RoofSegmentation/blob/33bba60/docs/WHU_FACTORIAL_2026-10-31.md"
-              target="_blank"
-              rel="noreferrer"
-              >completed analysis</a
-            >
-            separates sampling from augmentation. The later reused-test
-            follow-up is development evidence, not a fresh holdout; the original
-            baseline and browser acceptance remain separately dated.
+            Historical browser acceptance dated November 1 checked local upload
+            and exports; it does not certify the reviewed November 18 source or
+            improve scientific validation.
           </li>
           <li>
-            WHU imagery is not republished because its exact redistribution
-            terms remain unclear. The SpaceNet-derived examples include
-            attribution and CC BY-SA 4.0 terms.
-          </li>
-          <li>
-            The supported application flow is local PNG/JPEG/WebP upload. Remote
-            imagery/address workflows are unavailable. Contours omit holes and
-            components too small to form a polygon; scores are uncalibrated.
-          </li>
-          <li>
-            Actual-checkpoint browser acceptance verified local upload,
-            probability preview, three hash-matched exports, failure recovery,
-            keyboard use and mobile layout. This is a locally runnable
-            application; no public inference service is claimed.
+            WHU source imagery is not republished. Public compact evidence is
+            not a full trained-model/source-imagery release.
           </li>
         </ul>
       </section>
+      <section>
+        <h2>Source and current study</h2>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/README.md"
+              >View source on GitHub at the reviewed revision</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/docs/WHU_ARCHITECTURE_COMPARISON_2026-11-14.md"
+              >Read the architecture comparison and error diagnosis</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/roof_pipeline/predict.py"
+              >Inspect the experimental GeoTIFF read/export path</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/actions/runs/43880455737"
+              >Inspect CI for the reviewed revision</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/blob/33bba60/docs/WHU_FACTORIAL_2026-10-31.md"
+              >Read the historical three-seed factorial analysis</a
+            >
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Download historical results</h2>
+        <p>
+          The following artifacts preserve the older CPU/transfer protocol and
+          separately dated November 1 acceptance.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="../assets/evidence/wave2-browser-acceptance-2026-11-01.json"
+              download
+              >Download November 1 browser acceptance (JSON)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/RoofSegmentation/tree/d0d5238c857d65dc17af89fc821f04fbab22c4db/reports/browser-acceptance-2026-11-01"
+              >Read November 1 actual-checkpoint browser acceptance</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/evidence/roof-segmentation-verification-2026-11-01.json"
+              download
+              >Download November 1 local serving verification (JSON)</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/downloads/roof-segmentation-verification-2026-11-01.zip"
+              download
+              >Download generated-fixture parity evidence (ZIP)</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/downloads/roof-segmentation-evidence-2026-11-01.zip"
+              download
+              >Download historical compact evidence packet (ZIP)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-segmentation-handoff.json" download
+              >Download versioned evidence handoff (JSON)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-segmentation.json" download
+              >Download historical sanitized evidence (JSON)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-segmentation.sha256" download
+              >Download historical evidence checksum</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-whu-test-per-image.csv" download
+              >Download baseline per-image counts (CSV)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-serving-whu-per-image.csv" download
+              >Download earlier CPU serving-path counts (CSV)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/roof-external-per-image.csv" download
+              >Download external per-city counts (CSV)</a
+            >
+          </li>
+          <li>
+            <a href="https://spacenet.ai/spacenet-buildings-dataset-v2/"
+              >Read SpaceNet2 source, attribution and CC BY-SA 4.0 terms</a
+            >
+          </li>
+        </ul>
+      </section>
+
       <section class="case-download">
-        <h2>Inspect the evidence</h2>
+        <h2>Dated review summary</h2>
         <p>
-          <a
-            href="../assets/evidence/wave2-browser-acceptance-2026-11-01.json"
-            download
-            >New browser acceptance and pinned source revisions (JSON)</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://github.com/Tanner-Eischen/RoofSegmentation/tree/d0d5238c857d65dc17af89fc821f04fbab22c4db/reports/browser-acceptance-2026-11-01"
-            >Actual-checkpoint browser acceptance</a
-          >
-        </p>
-        <p>
-          <a
-            href="../assets/evidence/roof-segmentation-verification-2026-11-01.json"
-            download
-            >New local serving verification (JSON)</a
+          <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
+            >Download November 18 review metrics and source references (JSON)</a
           >
           ·
-          <a
-            href="../assets/downloads/roof-segmentation-verification-2026-11-01.zip"
-            download
-            >Generated-fixture parity evidence (ZIP)</a
-          >
-        </p>
-        <p>
-          <a
-            href="../assets/downloads/roof-segmentation-evidence-2026-11-01.zip"
-            download
-            >Compact evidence packet (ZIP)</a
-          >
-          ·
-          <a href="../assets/evidence/roof-segmentation-handoff.json" download
-            >Versioned evidence handoff (JSON)</a
+          <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
+            >Review summary SHA256</a
           >
         </p>
         <p class="case-note">
-          Scientific packets preserve their original measured revisions. New
-          browser acceptance is recorded separately in the public project
-          repository.
-        </p>
-        <p>
-          <a href="../assets/evidence/roof-segmentation.json" download
-            >Download sanitized evidence (JSON)</a
-          >
-          ·
-          <a href="../assets/evidence/roof-segmentation.sha256" download
-            >SHA256</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://github.com/Tanner-Eischen/RoofSegmentation"
-            rel="noreferrer"
-            target="_blank"
-            >Project repository</a
-          >
-        </p>
-        <p>
-          <a href="../assets/evidence/roof-whu-test-per-image.csv" download
-            >Baseline per-image test counts and metrics (CSV)</a
-          >
-        </p>
-        <p>
-          <a href="../assets/evidence/roof-serving-whu-per-image.csv" download
-            >Current CPU serving-path test counts (CSV)</a
-          >
-        </p>
-        <p>
-          <a href="../assets/evidence/roof-external-per-image.csv" download
-            >External per-city image counts and metrics (CSV)</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://spacenet.ai/spacenet-buildings-dataset-v2/"
-            target="_blank"
-            rel="noreferrer"
-            >SpaceNet2 source, attribution and CC BY-SA 4.0 terms</a
-          >
-        </p>
-        <p class="case-note">
-          Software controls, development-set measurements and model quality
-          retain separate denominators. Verification dates and source revisions
-          are recorded in the evidence download. Browser acceptance covers the
-          application workflow and does not add scientific validation.
+          This summary records findings from the supplied repository review. New
+          portfolio checks and the NLWebAgent fixture replay are separate
+          evidence.
         </p>
       </section>
     </main>
     <footer class="case-footer">
-      <a href="../index.html#work">Return to selected work</a>
-      <p>Tanner Eischen · AI evaluation and applied engineering</p>
+      <a href="/#work">Return to selected projects</a>
+      <p>Tanner Eischen · Geoscience, scientific software and AI evaluation</p>
     </footer>
   </body>
 </html>

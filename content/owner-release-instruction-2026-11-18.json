@@ -1,0 +1,6 @@
+{
+  "date": "2026-11-18",
+  "instruction": "User requested updating the current github.io portfolio with the supplied plan, retaining all portfolio sections and implementation steps; individual project edits deferred.",
+  "browser_authorization": "User explicitly answered Browser checks are allowed, requested deletion of the no-browser section, and supplied replacement AGENTS.md instructions.",
+  "scope": "Implement, verify and publish the existing GitHub Pages portfolio; no separate Sites deployment or individual repository changes."
+}

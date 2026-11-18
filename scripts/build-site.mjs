@@ -41,7 +41,8 @@ rmSync(output, { recursive: true, force: true });
 for (const file of files) {
   const target = resolve(output, file);
   mkdirSync(dirname(target), { recursive: true });
-  if (file.endsWith(".html")) writeFileSync(target, compiledPages.get(file));
+  // Downloadable HTML fixtures are assets, not navigable portfolio pages.
+  if (compiledPages.has(file)) writeFileSync(target, compiledPages.get(file));
   else cpSync(resolve(root, file), target);
 }
 const urls = pages.map((page) => pageUrl(page).replaceAll("&", "&amp;"));

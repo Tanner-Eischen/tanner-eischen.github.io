@@ -32,3 +32,6 @@ tmp/
 
 # Local browser QA scratch; curated reports are tracked separately
 /output/playwright/
+
+# Browser inspection state is local scratch.
+.playwright-cli/

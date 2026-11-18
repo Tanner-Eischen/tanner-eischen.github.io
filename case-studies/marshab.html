@@ -6,7 +6,7 @@
     <title>MarsHab / MarsGIS | Tanner Eischen</title>
     <meta
       name="description"
-      content="A measured DEM-to-suitability-to-routing workflow, with planetary transforms, georeferenced exports, and a global MOLA/CTX explorer."
+      content="Trace a Mars route back to its terrain, coordinates and cost model, then inspect the map, 3D view and georeferenced outputs."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="MarsHab / MarsGIS | Tanner Eischen" />
     <meta
       property="og:description"
-      content="A measured DEM-to-suitability-to-routing workflow, with planetary transforms, georeferenced exports, and a global MOLA/CTX explorer."
+      content="Trace a Mars route back to its terrain, coordinates and cost model, then inspect the map, 3D view and georeferenced outputs."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -28,109 +28,127 @@
   <body class="case-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
-      <a href="../index.html#work">← All work</a
-      ><a href="../index.html#contact">Contact Tanner</a>
+      <a href="/">Home</a><a href="/#work">Selected projects</a
+      ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
+      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
+      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a> /
+        <a href="/">Home</a> /
         <span aria-current="page">MarsHab / MarsGIS</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">06 / Planetary geospatial software</p>
-        <h1>
-          Trace a Mars route back to its terrain, coordinates and cost model.
-        </h1>
+        <p class="eyebrow">Planetary geospatial software</p>
+        <h1>MarsHab / MarsGIS</h1>
         <p class="case-intro">
-          A measured DEM-to-suitability-to-routing workflow, with planetary
-          transforms, georeferenced exports, and a global MOLA/CTX explorer.
+          Trace a Mars route back to its terrain, coordinates and cost model,
+          then inspect the map, 3D view and georeferenced outputs.
+        </p>
+        <p class="case-note">
+          Last evidence review: November 18, 2026. Findings below are from that
+          dated repository review; this portfolio update does not rerun the
+          project experiments or browser acceptance.
         </p>
         <p class="case-project">
-          MarsHab / MarsGIS · Verified terrain release and browser workflows
+          Reviewed source:
+          <code>833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0</code>. Frozen
+          experiments retain their own source identities in the linked receipts.
         </p>
       </header>
       <dl class="case-metrics">
         <div>
-          <dt>reference grid cells</dt>
-          <dd>593 × 563</dd>
+          <dt>independently checked routes</dt>
+          <dd>3</dd>
+        </div>
+        <div>
+          <dt>relative cost tolerance</dt>
+          <dd>1e-6</dd>
         </div>
         <div>
           <dt>reference grid spacing</dt>
           <dd>20 m</dd>
         </div>
-        <div>
-          <dt>candidate routes</dt>
-          <dd>3</dd>
-        </div>
       </dl>
+      <figure class="case-figure">
+        <img
+          src="../assets/images/case-marshab-comparison.png"
+          alt="Measured Jezero elevation, slope, terrain suitability and three candidate routes"
+          width="2100"
+          height="700"
+          loading="lazy"
+        />
+        <figcaption>
+          NASA MRO CTX stereo DEM distributed by USGS. Archived terrain-only
+          reference; numerical rankings are relative to this region.
+        </figcaption>
+      </figure>
       <section>
-        <h2>The problem</h2>
+        <h2>The problem and my contribution</h2>
         <p>
           Terrain scores and routes are misleading when gradients use the wrong
-          units, missing cells receive neutral scores, or path heuristics and
-          exports use inconsistent coordinates.
+          units, missing cells receive neutral scores, or routes and exports use
+          inconsistent coordinates. I built a geospatial application that turns
+          Mars elevation data into terrain maps, constrained routes, interactive
+          3D views and downloadable outputs.
         </p>
-        <h2>My contribution</h2>
         <p>
-          I repaired terrain calculations, common validity masks, Mars
-          coordinate handling and A* routing, then added analytical fixtures,
-          independent shortest-path comparisons, provenance manifests and a
-          same-origin React/FastAPI application.
+          I connected checksum-pinned elevation sources, planetary coordinate
+          transforms, source-specific radii and vertical references, common
+          validity masks, bounded terrain processing and asynchronous routing to
+          a React/FastAPI application. Analytical fixtures, independent
+          route-cost comparisons and provenance manifests make correctness
+          decisions inspectable.
         </p>
       </section>
       <section>
-        <h2>How it works</h2>
+        <h2>One workflow: terrain to a reusable export</h2>
         <ol class="case-flow">
-          <li>Checksum-pinned NASA/USGS CTX DEM</li>
-          <li>20 m metric grid + common validity mask</li>
-          <li>Terrain-only suitability + bounded routing</li>
-          <li>GeoTIFF / Mars-coordinate GeoJSON / provenance</li>
+          <li>Choose checksum-pinned NASA/USGS elevation data.</li>
+          <li>Process a metric terrain grid with a shared validity mask.</li>
+          <li>Compare constrained routes and inspect map/3D results.</li>
+          <li>Download GeoTIFF, Mars-coordinate GeoJSON and provenance.</li>
         </ol>
-        <h3>Decisions that shaped the release</h3>
-        <ul>
-          <li>
-            Use local metric coordinates for the Jezero comparison and spherical
-            Mars distances for global routing. Do not silently mix MOLA and CTX
-            datums.
-          </li>
-          <li>
-            Keep suitability weights and terrain route penalties explicit. The
-            score is relative to the region; route cost is a heuristic
-            distance-equivalent, not rover energy.
-          </li>
-          <li>
-            Preserve every route pixel and forbid diagonal corner cutting.
-            Return explicit coverage and no-path failures rather than fabricated
-            coordinates.
-          </li>
-        </ul>
-      </section>
-      <section>
-        <h2>Measured results</h2>
         <p>
-          The new independent checker reconstructed all 2,359,894 directed edges
-          and matched each of the three archived route costs to Dijkstra within
-          the declared float32-artifact tolerance. This establishes optimality
-          on the serialized graph, not physical mobility. The reference was
-          checked in place rather than regenerated, and the updated checker was
-          not retested inside the earlier container budget.
+          For the archived Jezero example, CTX is processed to a 593 × 563 grid
+          at 20 m spacing. Local metric coordinates support the comparison;
+          global routing uses spherical Mars distances. MOLA and CTX source and
+          vertical references remain explicit.
         </p>
         <p>
-          Archived Jezero CTX reference artifact, verified by its original
-          output checksums. Its manifest records an earlier dirty source
-          revision; the reviewed current revision is identified separately in
-          the evidence download. The patched 0.1.1 local release separately
-          passed a new server calculation and artifact-download checks under its
-          1 GiB profile; no deployment is implied.
+          Every route pixel is preserved and diagonal corner cutting is
+          forbidden. Missing coverage and no-path conditions return explicit
+          failures. Suitability is relative to the selected region, and terrain
+          penalties are declared distance-equivalent costs rather than
+          rover-energy predictions.
+        </p>
+        <p>
+          <a
+            href="../assets/downloads/marshab-reference-routes.geojson"
+            download
+            >Download the archived routes in Mars coordinates (GeoJSON)</a
+          >. The export preserves coordinate meaning; use a planetary-aware
+          viewer rather than interpreting it as Earth WGS84.
+        </p>
+      </section>
+      <section>
+        <h2>Measured results: an independent route-cost check</h2>
+        <p>
+          Three archived CTX routes matched independent SciPy Dijkstra costs
+          within a 1e-6 relative tolerance on the serialized graph. The checker
+          reconstructed 2,359,894 directed edges. This historical numerical
+          comparison establishes graph-cost agreement, not physical mobility or
+          habitat safety.
         </p>
         <section
           class="case-table"
-          aria-label="Measured release results"
+          aria-label="Archived Jezero CTX reference routes"
           tabindex="0"
         >
           <table>
             <caption>
-              MarsHab / MarsGIS: release evidence
+              Archived Jezero CTX reference routes
             </caption>
             <thead>
               <tr>
@@ -143,185 +161,218 @@
             <tbody>
               <tr>
                 <th scope="row">1</th>
-                <td>11510.9 m</td>
-                <td>9623.2 m</td>
-                <td>27898.5 m-equivalent</td>
+                <td>11,510.9 m</td>
+                <td>9,623.2 m</td>
+                <td>27,898.5 m-equivalent</td>
               </tr>
               <tr>
                 <th scope="row">2</th>
-                <td>18000.7 m</td>
-                <td>15174.6 m</td>
-                <td>35873.3 m-equivalent</td>
+                <td>18,000.7 m</td>
+                <td>15,174.6 m</td>
+                <td>35,873.3 m-equivalent</td>
               </tr>
               <tr>
                 <th scope="row">3</th>
-                <td>10036.4 m</td>
-                <td>8383.5 m</td>
-                <td>25936.6 m-equivalent</td>
+                <td>10,036.4 m</td>
+                <td>8,383.5 m</td>
+                <td>25,936.6 m-equivalent</td>
               </tr>
             </tbody>
           </table>
         </section>
-      </section>
-      <section>
-        <h2>A failure worth inspecting</h2>
-        <h3>
-          A shorter route can be more costly under the declared terrain penalty.
-        </h3>
         <p>
-          For candidate 1, the terrain-aware route costs 27,898.5 m-equivalent,
-          versus 33,654.3 for the distance-only route. This is an inspectable
-          algorithmic tradeoff under the chosen penalty, rather than a physical
-          energy prediction. Barrier and no-path controls test fail-closed
-          behavior.
+          The archive retains its original output checksums and experiment
+          manifest, including its earlier dirty source identity. The reviewed
+          current source revision above is a separate fact. The comparison
+          checked archived artifacts rather than regenerating the original
+          terrain experiment.
         </p>
-        <pre><code>{
-  &quot;candidate_rank&quot;: 1,
-  &quot;terrain_route_cost_m_equivalent&quot;: 27898.49477515784,
-  &quot;distance_only_route_cost_m_equivalent&quot;: 33654.316053606744,
-  &quot;cost_is_physical_energy&quot;: false
-}</code></pre>
       </section>
       <section>
-        <h2>Working artifacts</h2>
-        <figure>
-          <img
-            src="../assets/images/case-marshab-comparison.png"
-            alt="Measured Jezero elevation, slope, terrain suitability and three candidate routes"
-            loading="lazy"
-            width="2100"
-            height="700"
-          />
-          <figcaption>
-            NASA MRO CTX stereo DEM distributed by USGS. Archived terrain-only
-            reference; numerical rankings are relative to this region.
-            <a
-              href="../assets/images/case-marshab-comparison.png"
-              target="_blank"
-              rel="noreferrer"
-              >View full-size figure</a
-            >
-          </figcaption>
-        </figure>
+        <h2>One geospatial correctness decision</h2>
+        <p>
+          A shorter route can cost more under a declared terrain penalty. For
+          candidate 1, the terrain-aware route costs 27,898.5 m-equivalent,
+          compared with 33,654.3 for the distance-only route. The tradeoff can
+          be inspected against the exact cost model; it is not an energy or
+          rover-mobility prediction. Barrier and no-path controls test
+          fail-closed behavior.
+        </p>
+        <p>
+          Missing cells are excluded through a shared validity mask rather than
+          quietly becoming neutral terrain. Coordinate and unit contracts travel
+          into the exported rasters and route files.
+        </p>
       </section>
       <section>
-        <h2>Limits and next questions</h2>
+        <h2>Deployment and verification: dated evidence</h2>
+        <p>
+          The November 18 review recorded HTTP 200 for the root and readiness
+          endpoints. A fingerprint of all 94 backend Python files matched the
+          live service and the November 1 receipt; eight archive hashes matched.
+          Default-head CI was passing. Those checks establish health and backend
+          parity at that time, not every deployed frontend byte.
+        </p>
+        <p>
+          The November 1 public acceptance receipt records CTX/MOLA routing, 3D
+          interaction, full computation and 12 artifact downloads without an
+          observed restart. The full comparison HTTP smoke workflow, including
+          artifact verification, took 212.716 seconds; that is not the duration
+          of the combined browser session. It supersedes the older “public rerun
+          pending” note.
+        </p>
+        <p>
+          The November 18 review did not repeat the full computation. Earlier
+          local resource checks observed a warm 512 MiB/two-CPU run peaking at
+          343 MiB after a verifier allocation fix. A successful journey and a
+          measured local peak do not establish general capacity. The free
+          service can sleep; availability is time-specific.
+        </p>
+      </section>
+      <section>
+        <h2>Present limits and next questions</h2>
         <ul>
           <li>
             Terrain-only illustrative candidate cells. No habitat safety, soil
-            strength, ice, dust, solar power, mission economics or rover-energy
-            validation is claimed.
+            strength, ice, dust, power, economics or rover-energy validation is
+            claimed.
           </li>
           <li>
-            Global MOLA cells are about 3.7 km at the equator; they cannot
-            resolve local hazards. CTX is used only within available detailed
-            coverage.
+            Global MOLA cells are approximately 3.7 km at the equator and cannot
+            resolve local hazards; detailed CTX coverage is limited.
           </li>
           <li>
-            GeoJSON coordinates describe Mars and require a planetary-aware
-            viewer; they are not Earth RFC 7946 WGS84 coordinates.
+            The backend returns distance_m and elevation_m samples, but the
+            reviewed interface does not render an elevation-profile chart. The
+            feature remains unfinished and is not advertised as available.
           </li>
           <li>
-            Actual Chromium checks verified map/keyboard routing, CTX and MOLA
-            source labels, WebGL camera controls, route downloads,
-            stale-response rejection and useful WebGL fallback. Live
-            availability is time-specific.
+            A future profile should label distance, elevation, source, spacing
+            and vertical reference, stay independent of 3D exaggeration, and
+            clear stale results when the route changes. Synchronized map/3D
+            selection is a possible follow-up.
           </li>
           <li>
-            Implementation is public. This case study includes measured
-            artifacts and metadata. Scientific artifact provenance is retained
-            alongside the source.
+            Immediate loading of a ready Jezero example and a frontend build
+            digest remain useful delivery improvements. They have not been
+            implemented by this portfolio update.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Source and public acceptance</h2>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/README.md"
+              >View source on GitHub at the reviewed revision</a
+            >
           </li>
           <li>
-            A warm 512 MiB / two-CPU local run peaked at 343 MiB after a
-            verifier allocation fix. The unchanged free host also completed the
-            full workflow. These observed runs are no general capacity
-            guarantee.
+            <a
+              href="https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/marshab/analysis/planetary_routing.py#L367"
+              >Inspect existing elevation samples in the backend</a
+            >
           </li>
           <li>
-            The live release backend fingerprint and both source checksums
-            matched. Public CTX/MOLA routing, keyboard entry, WebGL orbit/reset
-            and the route download passed. The free service can sleep;
-            availability is time-specific.
+            <a
+              href="https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/webui/src/pages/MarsExplorer.tsx"
+              >Inspect the reviewed explorer interface</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/reports/browser-acceptance-2026-11-01/mars-public-after-csr.json"
+              >Read the successful November 1 public acceptance receipt</a
+            >
+          </li>
+          <li>
+            <a href="https://marshab.onrender.com/">Open Mars explorer</a>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Download historical results</h2>
+        <p>
+          These downloads preserve scientific provenance and older verification
+          boundaries. Browser acceptance establishes an observed application
+          journey, not additional scientific validation.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="../assets/evidence/wave2-browser-acceptance-2026-11-01.json"
+              download
+              >Download November 1 browser acceptance and source revisions
+              (JSON)</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/evidence/marshab-verification-2026-11-01.json"
+              download
+              >Download November 1 verification summary (JSON)</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/downloads/marshab-verification-2026-11-01.zip"
+              download
+              >Download November 1 verification supplement (ZIP)</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/downloads/marshab-evidence-2026-11-01.zip"
+              download
+              >Download historical compact evidence packet (ZIP)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/marshab-handoff.json" download
+              >Download versioned evidence handoff (JSON)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/marshab.json" download
+              >Download archived sanitized evidence (JSON)</a
+            >
+          </li>
+          <li>
+            <a href="../assets/evidence/marshab.sha256" download
+              >Download archived evidence checksum</a
+            >
+          </li>
+          <li>
+            <a
+              href="../assets/downloads/marshab-reference-routes.geojson"
+              download
+              >Download reference routes in Mars coordinates (GeoJSON)</a
+            >
           </li>
         </ul>
       </section>
       <section class="case-download">
-        <h2>Inspect the evidence</h2>
+        <h2>Dated review summary</h2>
         <p>
-          <a
-            href="../assets/evidence/wave2-browser-acceptance-2026-11-01.json"
-            download
-            >New browser acceptance and pinned source revisions (JSON)</a
-          >
-        </p>
-        <p>
-          <a
-            href="../assets/evidence/marshab-verification-2026-11-01.json"
-            download
-            >New local verification summary (JSON)</a
+          <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
+            >Download November 18 review metrics and source references (JSON)</a
           >
           ·
-          <a
-            href="../assets/downloads/marshab-verification-2026-11-01.zip"
-            download
-            >Verification supplement (ZIP)</a
-          >
-        </p>
-        <p>
-          <a href="../assets/downloads/marshab-evidence-2026-11-01.zip" download
-            >Compact evidence packet (ZIP)</a
-          >
-          ·
-          <a href="../assets/evidence/marshab-handoff.json" download
-            >Versioned evidence handoff (JSON)</a
+          <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
+            >Review summary SHA256</a
           >
         </p>
         <p class="case-note">
-          Scientific packets preserve their original measured revisions. New
-          browser acceptance is recorded separately in the public project
-          repository.
-        </p>
-        <p>
-          <a href="../assets/evidence/marshab.json" download
-            >Download sanitized evidence (JSON)</a
-          >
-          · <a href="../assets/evidence/marshab.sha256" download>SHA256</a>
-        </p>
-        <p>
-          <a
-            href="https://github.com/Tanner-Eischen/MarsGIS"
-            target="_blank"
-            rel="noreferrer"
-            >Public implementation on GitHub</a
-          >
-        </p>
-        <p>
-          <a
-            href="../assets/downloads/marshab-reference-routes.geojson"
-            download
-            >Reference routes in Mars coordinates (GeoJSON)</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://marshab.onrender.com"
-            target="_blank"
-            rel="noreferrer"
-            >Open the verified Mars explorer</a
-          >
-        </p>
-        <p class="case-note">
-          Software controls, development-set measurements and model quality
-          retain separate denominators. Verification dates and source revisions
-          are recorded in the evidence download. Browser acceptance covers the
-          application workflow and does not add scientific validation.
+          This summary records findings from the supplied repository review. New
+          portfolio checks and the NLWebAgent fixture replay are separate
+          evidence.
         </p>
       </section>
     </main>
     <footer class="case-footer">
-      <a href="../index.html#work">Return to selected work</a>
-      <p>Tanner Eischen · AI evaluation and applied engineering</p>
+      <a href="/#work">Return to selected projects</a>
+      <p>Tanner Eischen · Geoscience, scientific software and AI evaluation</p>
     </footer>
   </body>
 </html>

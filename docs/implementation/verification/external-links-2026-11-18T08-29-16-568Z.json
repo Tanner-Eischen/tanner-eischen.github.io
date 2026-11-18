@@ -1,0 +1,358 @@
+{
+  "checked_at_utc": "2026-11-18T08:29:16.571Z",
+  "method": "Unauthenticated CLI HTTP HEAD; GET only for unsupported HEAD. No browser/UI.",
+  "warning": "Accessible means an HTTP response, not verified demo behavior or artifact content. Inconclusive results retain local report/download fallbacks.",
+  "results": [
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 888,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering/actions/runs/44124341124",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering/actions/runs/44124341124",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 616,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 666,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/calibration_v2/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/calibration_v2/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 665,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/robustness_v1/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/case_studies/robustness_v1/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 624,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/data/volve/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/GeoSteering/blob/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb/data/volve/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 503,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 969,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/marshab/analysis/planetary_routing.py",
+      "final_url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/marshab/analysis/planetary_routing.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 823,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/webui/src/pages/MarsExplorer.tsx",
+      "final_url": "https://github.com/Tanner-Eischen/MarsGIS/blob/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0/webui/src/pages/MarsExplorer.tsx",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 621,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 811,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/actions/runs/44022916393",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/actions/runs/44022916393",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 606,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 606,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/assert_cmd.py",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/assert_cmd.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 469,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/record.py",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/record.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 478,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/test.py",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/blob/165e4e40876f2054364ff9175ac4df35363cf39c/cli/commands/test.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 595,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c",
+      "final_url": "https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 528,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ParametricModeller",
+      "final_url": "https://github.com/Tanner-Eischen/ParametricModeller",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 713,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ParametricModeller/actions/runs/44122710448",
+      "final_url": "https://github.com/Tanner-Eischen/ParametricModeller/actions/runs/44122710448",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 712,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/plans/audit_fixes_2026_11_16.md",
+      "final_url": "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/plans/audit_fixes_2026_11_16.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 656,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/export/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/tests/export/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 600,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa",
+      "final_url": "https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 561,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/Red_Team_Project",
+      "final_url": "https://github.com/Tanner-Eischen/Red_Team_Project",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 802,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/DIFFICULTY_SEARCH.md",
+      "final_url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/DIFFICULTY_SEARCH.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 1120,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/ITERATIVE_EUREKA.md",
+      "final_url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/28df64ff10eea7d94b1d138cc7e9a697b8861d81/docs/ITERATIVE_EUREKA.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 703,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/6f549055469a8c4f591857e44256bfa8bda6a29f/docs/CASE_STUDY_FREE_MODEL_WORKFLOW.md",
+      "final_url": "https://github.com/Tanner-Eischen/Red_Team_Project/blob/6f549055469a8c4f591857e44256bfa8bda6a29f/docs/CASE_STUDY_FREE_MODEL_WORKFLOW.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 630,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81",
+      "final_url": "https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 560,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 718,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/actions/runs/43880455737",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/actions/runs/43880455737",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 643,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/33bba60/docs/WHU_FACTORIAL_2026-10-31.md",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/33bba60/docs/WHU_FACTORIAL_2026-10-31.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 632,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 507,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/docs/WHU_ARCHITECTURE_COMPARISON_2026-11-14.md",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/docs/WHU_ARCHITECTURE_COMPARISON_2026-11-14.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 611,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/roof_pipeline/predict.py",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/blob/aa37cb55032566e7944f19d2dab2c5e555373bf8/roof_pipeline/predict.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 548,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/RoofSegmentation/tree/d0d5238c857d65dc17af89fc821f04fbab22c4db/reports/browser-acceptance-2026-11-01",
+      "final_url": "https://github.com/Tanner-Eischen/RoofSegmentation/tree/d0d5238c857d65dc17af89fc821f04fbab22c4db/reports/browser-acceptance-2026-11-01",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 615,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 922,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 758,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 757,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 670,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 698,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
+      "final_url": "https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 555,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/reports/browser-acceptance-2026-11-01/mars-public-after-csr.json",
+      "final_url": "https://github.com/Tanner-Eischen/tanner-eischen.github.io/blob/480bb3a697e4ef047161a6c5b794a361690067f7/reports/browser-acceptance-2026-11-01/mars-public-after-csr.json",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 779,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://github.com/usgs/nshmp-haz-fortran/blob/9f78db0c3d9cd66f90d7aeda6b1082e6dad71502/src/hazFXnga13l.f",
+      "final_url": "https://github.com/usgs/nshmp-haz-fortran/blob/9f78db0c3d9cd66f90d7aeda6b1082e6dad71502/src/hazFXnga13l.f",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 941,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://marshab.onrender.com/",
+      "status": "inconclusive",
+      "elapsed_ms": 10011,
+      "reason": "TimeoutError",
+      "scope": "Timeout/network failure is not evidence of a permanent outage."
+    },
+    {
+      "url": "https://spacenet.ai/spacenet-buildings-dataset-v2/",
+      "final_url": "https://spacenet.ai/spacenet-buildings-dataset-v2/",
+      "http_status": 200,
+      "status": "accessible",
+      "elapsed_ms": 445,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    },
+    {
+      "url": "https://www.linkedin.com/in/tanner-eischen",
+      "final_url": "https://www.linkedin.com/in/tanner-eischen",
+      "http_status": 999,
+      "status": "inconclusive",
+      "elapsed_ms": 1000,
+      "scope": "Unauthenticated CLI HTTP response; no browser interaction or UI inspection."
+    }
+  ]
+}
