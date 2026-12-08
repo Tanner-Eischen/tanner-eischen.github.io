@@ -6,16 +6,16 @@ Source for [tanner-eischen.github.io](https://tanner-eischen.github.io): geoscie
 
 ## Pages and project organization
 
-The static site contains **13 pages**: one homepage, three focus pages and nine permanent case studies. Seven projects appear in the shared project metadata; six are featured on the homepage. NLWebAgent appears as a homepage discovery link and as a full card on two focus pages. LegacyLens and Adversarial Correctness retain their secondary case-study endpoints.
+The static site contains **13 pages**: one homepage, three focus pages and nine permanent case studies. Seven projects appear in the shared project metadata; six are featured on the homepage. The homepage also links to the NLWebAgent, LegacyLens and packed-decimal grading case studies. NLWebAgent has full cards on two focus pages.
 
 | Page                                                                                   | Experience first                                               | Full project cards, in order                                                                              |
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [Home](https://tanner-eischen.github.io/)                                              | AECOM, Snorkel, Hack the Gap, UT Austin, Gauntlet and teaching | HarborForge, MarsHab / MarsGIS, Parametric Modeller, GeoSteering, Building Segmentation, Ghostfolio Agent |
-| [Geoscience and fieldwork](https://tanner-eischen.github.io/for/geoscience/)           | AECOM and UT research                                          | MarsHab / MarsGIS, GeoSteering, Building Segmentation                                                     |
+| [Geoscience and fieldwork](https://tanner-eischen.github.io/for/geoscience/)           | AECOM, UT research, M.S. thesis and expeditions                | MarsHab / MarsGIS, GeoSteering, Building Segmentation                                                     |
 | [AI evaluation and QA](https://tanner-eischen.github.io/for/ai-evaluation/)            | Snorkel AI                                                     | HarborForge, NLWebAgent, Ghostfolio Agent, Building Segmentation                                          |
-| [Software, implementation and support](https://tanner-eischen.github.io/for/software/) | Hack the Gap and technical teaching                            | Parametric Modeller, MarsHab / MarsGIS, NLWebAgent, Ghostfolio Agent                                      |
+| [Software, implementation and support](https://tanner-eischen.github.io/for/software/) | Hack the Gap, Gauntlet AI and teaching                         | Parametric Modeller, MarsHab / MarsGIS, NLWebAgent, Ghostfolio Agent                                      |
 
-These are 17 full card placements across four collection pages. Focus pages change the introduction and relevance, not the shared project facts or permanent case URL. There is no visitor detection or hidden automatic filtering.
+These are 17 full card placements across four collection pages. Each focus page uses its own project introduction. Measured results, scope and case URLs come from the shared project record.
 
 The site uses semantic HTML, modern CSS and plain JavaScript. Navigation supports keyboard focus, reduced motion and progressive enhancement. The mobile navigation remains visible until its JavaScript enhancement initializes. No framework or runtime rendering is required.
 
@@ -71,7 +71,7 @@ The complete extracted 23-page review, including source URLs, is retained in `co
 
 `content/claims.json` binds rendered wording to hash-checked evidence. Career entries trace to the supplied resume and remain self-reported experience. `content/projects.json` keeps current reviewed code revisions separate from the frozen experiment identities documented in each case. Source inspection, published experiments, local tests, CI and publicly deployed behavior remain distinct facts.
 
-The shared [general resume](assets/resume.pdf) is updated for the broad portfolio introduction and the reviewed project claims, preserving supported experience, dates, titles and credentials. All pages link this actual PDF. Targeted geoscience, AI/QA and software/support resume variants remain optional; no nonexistent variant buttons are advertised.
+The [general résumé](assets/resume.pdf) covers professional work, graduate research, expeditions and selected engineering projects. Its education section distinguishes doctoral studies, the M.S. in Geological Sciences and the B.A. in Geology.
 
 Historical scientific packets remain bound by `content/handoffs.json` and their original SHA256 values. The November 1 browser receipts, November 5 card review and November 6 CAD acceptance describe those dated releases. They are useful historical evidence, not acceptance for the November 18 portfolio or the latest underlying applications. In particular, portfolio browser checks do not certify project workflows, model success or scientific field performance.
 

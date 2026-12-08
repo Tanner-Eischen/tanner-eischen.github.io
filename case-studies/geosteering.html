@@ -6,7 +6,7 @@
     <title>GeoSteering | Tanner Eischen</title>
     <meta
       name="description"
-      content="Inspect geological decisions, constrained steering and uncertainty assumptions through controlled synthetic studies."
+      content="I built a well-steering simulator to ask how much of a well stays in its target layer when a sensor drifts. At each step the steering policy gets only the observations a geologist would have at that point."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="GeoSteering | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Inspect geological decisions, constrained steering and uncertainty assumptions through controlled synthetic studies."
+      content="I built a well-steering simulator to ask how much of a well stays in its target layer when a sensor drifts. At each step the steering policy gets only the observations a geologist would have at that point."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -29,9 +29,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a
-      ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
-      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a
+      ><a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -39,21 +39,12 @@
         <a href="/">Home</a> / <span aria-current="page">GeoSteering</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">Scientific software and geoscience</p>
         <h1>GeoSteering</h1>
         <p class="case-intro">
-          Inspect geological decisions, constrained steering and uncertainty
-          assumptions through controlled synthetic studies.
-        </p>
-        <p class="case-note">
-          Last evidence review: November 18, 2026. Findings below are from that
-          dated repository review; this portfolio update does not rerun the
-          project experiments or browser acceptance.
-        </p>
-        <p class="case-project">
-          Reviewed source:
-          <code>1ffb649fc7903fdacd158d08817c7e0a74c9fbfb</code>. Frozen
-          experiments retain their own source identities in the linked receipts.
+          I built a well-steering simulator to ask how much of a well stays in
+          its target layer when a sensor drifts. At each step the steering
+          policy gets only the observations a geologist would have at that
+          point.
         </p>
       </header>
       <dl class="case-metrics">
@@ -85,7 +76,7 @@
         </figcaption>
       </figure>
       <section>
-        <h2>The problem and my contribution</h2>
+        <h2>How the simulated well responds to a decision</h2>
         <p>
           A steering recommendation cannot improve a well path that has already
           been recorded. A useful comparison needs actions that change the
@@ -104,7 +95,7 @@
         </p>
       </section>
       <section>
-        <h2>One decision, from observation to report</h2>
+        <h2>From a well log to a steering decision</h2>
         <ol class="case-flow">
           <li>
             Import and check well data; save an offset-derived interpretation.
@@ -126,7 +117,7 @@
         </p>
       </section>
       <section>
-        <h2>Measured results: broader synthetic robustness</h2>
+        <h2>How often the well stayed in zone</h2>
         <p>
           The 132-trial study contains 12 development trials and 120 evaluation
           strategy trials across eight selected configurations and five seeds.
@@ -176,7 +167,7 @@
         </section>
       </section>
       <section>
-        <h2>A failure worth inspecting: sensor calibration</h2>
+        <h2>What happened when sensor bias exceeded the assumed range</h2>
         <p>
           A policy can improve its average placement while its uncertainty
           interval misses the true formation center. The 34-trial uncertainty
@@ -220,15 +211,14 @@
           </table>
         </section>
         <p>
-          The wider intervals cover more centers, but median-center error does
-          not improve. Five fixed bias hypotheses are used; the system does not
-          learn an unknown bias. An out-of-support +28 API case still covers 0
-          of 101 stations. This is a coverage/precision tradeoff, not calibrated
-          90% confidence.
+          Wider intervals covered more target centers without improving the
+          median center error. The algorithm evaluates five fixed sensor-bias
+          hypotheses. A simulated bias of +28 API units fell outside that range,
+          and none of 101 stations was covered.
         </p>
       </section>
       <section>
-        <h2>Verification and the remaining acceptance gap</h2>
+        <h2>Software tests in the November review</h2>
         <p>
           The November 18 review matched all 329 indexed study hashes and
           recomputed study aggregates. Six focused modules returned 94 passes
@@ -246,7 +236,7 @@
         </p>
       </section>
       <section>
-        <h2>Historical seed-123 workflow and artifacts</h2>
+        <h2>An earlier single-well example</h2>
         <p>
           The earlier single-seed example remains useful for inspecting one
           complete decision history. On the shared 5,000-ft interval, the
@@ -316,7 +306,7 @@
         </figure>
       </section>
       <section>
-        <h2>Present limits and next questions</h2>
+        <h2>Field calibration and drilling limits</h2>
         <ul>
           <li>
             Synthetic demonstration only: simplified geology, kinematics and
@@ -341,7 +331,7 @@
         </ul>
       </section>
       <section>
-        <h2>Source and published studies</h2>
+        <h2>Source code and simulation studies</h2>
         <ul>
           <li>
             <a
@@ -445,20 +435,22 @@
       </section>
 
       <section class="case-download">
-        <h2>Dated review summary</h2>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/GeoSteering/tree/1ffb649fc7903fdacd158d08817c7e0a74c9fbfb"
+            ><code>1ffb649fc</code></a
+          >. Archived simulations retain their own revisions.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >Review summary SHA256</a
+            >SHA-256 checksum</a
           >
-        </p>
-        <p class="case-note">
-          This summary records findings from the supplied repository review. New
-          portfolio checks and the NLWebAgent fixture replay are separate
-          evidence.
         </p>
       </section>
     </main>

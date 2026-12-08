@@ -14,6 +14,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { projects } = JSON.parse(
   readFileSync(resolve(root, "content/projects.json"), "utf8"),
 );
+const { placements } = JSON.parse(
+  readFileSync(resolve(root, "content/placements.json"), "utf8"),
+);
 const text = (value) => decodeAttribute(value).replace(/\s+/g, " ").trim();
 const document = (page) => parseHtml(readFileSync(resolve(root, page), "utf8"));
 const attr = (node, name) =>
@@ -101,11 +104,11 @@ test("every placement preserves the shared facts, bounded actions and real image
         project.title,
         context,
       );
-      assert.ok(
-        card
-          .querySelectorAll("p")
-          .some((p) => text(p.textContent) === project.short_summary),
-        `${context}: shared description missing`,
+      const intro = placements[page][index].relevance ?? project.short_summary;
+      assert.equal(
+        text(card.querySelector(".project-intro").textContent),
+        intro,
+        context,
       );
       assert.equal(
         text(card.querySelector(".project-result").textContent),
@@ -113,7 +116,7 @@ test("every placement preserves the shared facts, bounded actions and real image
         context,
       );
       assert.equal(
-        text(card.querySelector(".case-note").textContent),
+        text(card.querySelector(".project-scope").textContent),
         project.card.scope_line,
         context,
       );
@@ -177,10 +180,7 @@ test("NLWebAgent is a homepage discovery link without becoming a seventh full ca
   assert.ok(
     home
       .querySelectorAll('a[href="/case-studies/nlwebagent.html"]')
-      .some(
-        (a) =>
-          text(a.textContent) === "Also explore NLWebAgent browser testing.",
-      ),
+      .some((a) => text(a.textContent) === "NLWebAgent browser testing"),
   );
 });
 

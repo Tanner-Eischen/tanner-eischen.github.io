@@ -19,16 +19,13 @@ const escape = (value) =>
       ],
   );
 
-export function renderCard(project, index, relevance) {
+export function renderCard(project, relevance) {
   const { card, image } = project;
   return `<article class="project-card" data-project="${escape(project.id)}">
-    <div class="project-topline"><span class="project-number">${String(index + 1).padStart(2, "0")}</span><span class="project-state">${escape(project.category)}</span></div>
-    ${relevance ? `<p class="project-relevance">${escape(relevance)}</p>` : ""}
-    <img class="project-preview" src="/${escape(image.path)}" width="${image.width}" height="${image.height}" loading="lazy" alt="${escape(image.alt)}" />
     <h3>${escape(project.title)}</h3>
-    <p>${escape(project.short_summary)}</p>
-    <p class="project-result">${escape(card.evidence_line)}</p>
-    <p class="case-note">${escape(card.scope_line)}</p>
+    <p class="project-intro">${escape(relevance ?? project.short_summary)}</p>
+    <img class="project-preview" src="/${escape(image.path)}" width="${image.width}" height="${image.height}" loading="lazy" alt="${escape(image.alt)}" />
+    <p><span class="project-result">${escape(card.evidence_line)}</span> <span class="project-scope">${escape(card.scope_line)}</span></p>
     <ul class="tag-list" aria-label="Technologies">${card.tags.map((tag) => `<li>${escape(tag)}</li>`).join("")}</ul>
     <div class="project-actions">${card.actions.map((action) => `<a class="project-link" href="${escape(action.url)}">${escape(action.label)}</a>`).join("")}</div>
   </article>`;
@@ -42,10 +39,10 @@ for (const [page, cards] of Object.entries(placements)) {
     /<!-- project-cards:start -->[\s\S]*?<!-- project-cards:end -->/;
   if (!marker.test(before)) throw new Error(`Missing card markers: ${page}`);
   const html = cards
-    .map((entry, index) => {
+    .map((entry) => {
       const project = projects.find((p) => p.id === entry.id);
       if (!project) throw new Error(`Unknown project ${entry.id}`);
-      return renderCard(project, index, entry.relevance);
+      return renderCard(project, entry.relevance);
     })
     .join("\n");
   const after = await format(

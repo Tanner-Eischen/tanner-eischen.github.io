@@ -6,7 +6,7 @@
     <title>Parametric Modeller | Tanner Eischen</title>
     <meta
       name="description"
-      content="An editable woodworking frame, checked geometric dimensions, saved scenes, cut lists and actual SVG, PDF and DXF shop drawings."
+      content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Parametric Modeller | Tanner Eischen" />
     <meta
       property="og:description"
-      content="An editable woodworking frame, checked geometric dimensions, saved scenes, cut lists and actual SVG, PDF and DXF shop drawings."
+      content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -30,8 +30,8 @@
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a>
       <a href="/for/geoscience/">Geoscience</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
-      <a href="/for/software/">Software &amp; support</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a>
+      <a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -40,26 +40,14 @@
         <span aria-current="page">Parametric Modeller</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">Computational geometry / TypeScript CAD</p>
-        <h1>Parametric Modeller: from an editable frame to shop drawings.</h1>
+        <h1>Parametric Modeller</h1>
         <p class="case-intro">
-          One source board drives four physical frame instances. Feature history
-          stays editable through rebuilding, save/load, cut lists and
-          dimensional drawing exports.
-        </p>
-        <p class="case-project">
-          Parametric Modeller · Editable history, document recovery and
-          manufacturing outputs
+          I built a woodworking editor so a change in board length would carry
+          through to the cut list and shop drawings. In this four-board frame,
+          moving from 18-inch boards to 20-inch boards changes the outer
+          dimensions from 24 by 18 inches to 26 by 20.
         </p>
       </header>
-      <p class="case-note">
-        Last project review: November 18, 2026, at
-        <code>fb295a6da2b23a182c55d5ea3964e4af01f08cfa</code>. That review
-        records 1,361 tests in 156 files, 26 regenerated frame artifacts and a
-        successful static release build. Current browser acceptance stops at a
-        new unsaved-work prompt; the November 6 browser receipt below is
-        historical.
-      </p>
       <figure class="case-figure">
         <img
           src="../assets/images/case-parametric-modeller-frame.svg"
@@ -68,8 +56,8 @@
           alt="Actual default 18-inch source-board frame drawing with outer dimensions of 24 by 18 inches"
         />
         <figcaption>
-          Actual archived default-frame drawing. The changed 20-inch frame and
-          cut-list outputs are shown below.
+          Shop drawing for the original four-board frame. Dimensions are in
+          inches.
         </figcaption>
       </figure>
       <dl class="case-metrics">
@@ -87,14 +75,14 @@
         </div>
       </dl>
       <section>
-        <h2>The problem</h2>
+        <h2>Counting the boards in a frame</h2>
         <p>
           A useful CAD model must survive an edit without losing its feature
           history or changing what its manufacturing outputs mean. A component
           definition supplies geometry; it must not appear as a fifth board in
           the cut list when four instances make the frame.
         </p>
-        <h2>My contribution</h2>
+        <h2>Editable geometry and shop outputs</h2>
         <p>
           I built a browser-based woodworking editor around planar B-Rep
           geometry, parametric features and deterministic rebuilds. The bounded
@@ -105,7 +93,7 @@
         </p>
       </section>
       <section>
-        <h2>Document safety and manufacturing correctness</h2>
+        <h2>Saving changes and exporting solid parts</h2>
         <p>
           New, Open, Recent and example loading now share Save / Discard /
           Cancel behavior. Cancellation preserves the current document, discard
@@ -121,14 +109,13 @@
           are disabled explicitly.
         </p>
         <p>
-          STL, STEP and 3MF exports validate visible solids, block active
-          previews, convert units to millimeters and reject invalid shells. STEP
-          uses faceted AP203 for planar boundaries; this does not implement
-          general curved-surface CAD.
+          STL, STEP and 3MF exports convert dimensions to millimeters and check
+          the visible solids for invalid shells. An active preview blocks
+          export. The STEP writer uses faceted AP203 for planar faces.
         </p>
       </section>
       <section>
-        <h2>Inspect one complete workflow</h2>
+        <h2>Resizing a four-board frame</h2>
         <ol class="case-flow">
           <li>Define an 18 × 3 × 0.75 in white-oak board.</li>
           <li>Place four instances into a square-butt frame.</li>
@@ -217,7 +204,7 @@
         </section>
       </section>
       <section>
-        <h2>Current measured results</h2>
+        <h2>Frame checks and test results</h2>
         <p>
           The November 18 review reports 1,361 passing tests in 156 files. The
           frame generator regenerates 26 checked artifacts: saved/reopened
@@ -250,7 +237,7 @@
         </p>
       </section>
       <section>
-        <h2>Inspect the cut-list change</h2>
+        <h2>Cut lists at 18 and 20 inches</h2>
         <p>
           Excerpt from the archived generated reference CSVs; dimensions are in
           inches. Stock dimensions include the example's allowances and are
@@ -274,7 +261,7 @@
         </p>
       </section>
       <section>
-        <h2>One support story: a changed interaction contract</h2>
+        <h2>Why the browser test stopped at New</h2>
         <p>
           At the reviewed revision, CI passes installation, lint, type checking,
           coverage and build. The browser test loads and edits the frame, checks
@@ -292,7 +279,7 @@
         </p>
       </section>
       <section>
-        <h2>Historical browser acceptance: November 6, 2026</h2>
+        <h2>Browser walkthrough from November 6</h2>
         <p>
           The final local core run passed 1,171 tests across 143 files, lint,
           TypeScript and the production build on November 6, 2026. Frame
@@ -312,14 +299,13 @@
           mobile and unrelated CAD tools remain unverified.
         </p>
         <p>
-          The edit helper updates both source length and instance placements.
-          That explicit operation is the scope of this example; it does not
-          establish automatic propagation through arbitrary assembly
-          constraints.
+          The frame edit updates both the board length and the placement of its
+          four instances. Other assembly constraints require their own update
+          rules.
         </p>
       </section>
       <section class="case-download">
-        <h2>Download the actual outputs</h2>
+        <h2>Download the cut lists and drawings</h2>
         <p>
           Default reference state:
           <a
@@ -404,7 +390,7 @@
         </p>
       </section>
       <section>
-        <h2>Supported scope and remaining limits</h2>
+        <h2>Supported solids and drawing formats</h2>
         <p>
           Current Playwright acceptance targets the Vite development server at
           the root. The built site uses root asset paths; a GitHub project-site
@@ -443,7 +429,7 @@
         </p>
       </section>
       <section class="case-download">
-        <h2>Pinned implementation and acceptance evidence</h2>
+        <h2>Source code and test records</h2>
         <p>
           <a
             href="https://github.com/Tanner-Eischen/ParametricModeller/blob/fb295a6da2b23a182c55d5ea3964e4af01f08cfa/plans/audit_fixes_2026_11_16.md"
@@ -462,20 +448,22 @@
         </p>
       </section>
       <section class="case-download">
-        <h2>Dated review summary</h2>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa"
+            ><code>fb295a6da</code></a
+          >. The archived browser walkthrough ran on November 6.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >Review summary SHA256</a
+            >SHA-256 checksum</a
           >
-        </p>
-        <p class="case-note">
-          This summary records findings from the supplied repository review. New
-          portfolio checks and the NLWebAgent fixture replay are separate
-          evidence.
         </p>
       </section>
     </main>

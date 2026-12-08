@@ -6,7 +6,7 @@
     <title>NLWebAgent | Tanner Eischen</title>
     <meta
       name="description"
-      content="Natural-language browser testing with explicit postconditions, failure exit status, automated action recording and generated Playwright tests."
+      content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="NLWebAgent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Natural-language browser testing with explicit postconditions, failure exit status, automated action recording and generated Playwright tests."
+      content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -30,8 +30,8 @@
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a
       ><a href="/for/geoscience/">Geoscience</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
-      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a
+      ><a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -39,25 +39,13 @@
         <a href="/">Home</a> / <span aria-current="page">NLWebAgent</span>
       </nav>
       <header class="case-head">
-        <p class="eyebrow">AI evaluation / browser QA</p>
-        <h1>NLWebAgent: a completed action is not a passed test.</h1>
+        <h1>NLWebAgent</h1>
         <p class="case-intro">
-          I built a browser-testing tool that makes the expected outcome
-          explicit. Executed actions, assertions and process status remain
-          inspectable, including when a task fails.
+          NLWebAgent runs browser tasks from written instructions and records
+          the steps as Playwright tests. I used two versions of the same search
+          page to check whether a test would catch a missing result.
         </p>
       </header>
-      <p class="case-project">
-        NLWebAgent · Browser testing with explicit outcomes
-      </p>
-      <p class="case-note">
-        Last project review: November 18, 2026, at
-        <code>165e4e40876f2054364ff9175ac4df35363cf39c</code>. The review
-        records 176 browser-free tests passed and eight deselected. A separate
-        November 18 portfolio replay below now exercises two real Chromium
-        fixture outcomes and automated recording with a scripted provider; it
-        makes no arbitrary-site model-success claim.
-      </p>
       <figure class="case-figure">
         <img
           src="../assets/images/portfolio-nlwebagent-outcomes.svg"
@@ -66,8 +54,8 @@
           alt="Explicit outcome contract: completed actions and a passing expectation produce success; a missing expected outcome fails; no expectations remain unverified"
         />
         <figcaption>
-          Explicit postconditions decide the result. Completing the requested
-          actions alone is insufficient.
+          The search fixture returns exit code 0 when the expected result
+          appears and 1 when it is missing.
         </figcaption>
       </figure>
       <dl class="case-metrics">
@@ -85,14 +73,14 @@
         </div>
       </dl>
       <section>
-        <h2>The problem</h2>
+        <h2>Checking the result of a browser action</h2>
         <p>
           A browser agent can click through a task without reaching the expected
           business outcome. If the command reports success merely because
           actions finished, failed login, missing saved data or an absent
           confirmation can disappear behind a green process status.
         </p>
-        <h2>My contribution</h2>
+        <h2>Recording actions and assertions</h2>
         <p>
           I built a natural-language browser-testing tool that records executed
           actions and produces Playwright tests. Explicit page assertions
@@ -102,7 +90,7 @@
         </p>
       </section>
       <section>
-        <h2>One workflow: actions finish, but the outcome is absent</h2>
+        <h2>How the search test reports failure</h2>
         <ol class="case-flow">
           <li>
             Specify a task and at least one explicit expected page outcome.
@@ -169,7 +157,7 @@
         </p>
       </section>
       <section id="fixture-replay">
-        <h2>Actual local fixture: one pass, one failed outcome</h2>
+        <h2>Two versions of the same search page</h2>
         <p>
           On November 18, 2026, the portfolio replay ran the unmodified CLI,
           orchestrator, browser controller, assertion evaluator and code
@@ -263,13 +251,10 @@
       <section>
         <h2>Recording and generated tests</h2>
         <p>
-          The <code>record</code> command requires <code>--task</code> and
-          rejects a missing task before browser or model execution. It exports
-          executed actions from a successful automated task. In the fixture
-          below, the generated file explicitly asks the user to add outcome
-          assertions; it does not copy the test command's expectations
-          automatically. Manual user-session recording is explicitly
-          unsupported.
+          The <code>record</code> command requires <code>--task</code>. It
+          exports the actions from a successful automated run. A test author
+          adds outcome assertions to the generated file. The command currently
+          records only automated sessions.
         </p>
         <p>
           The useful acceptance boundary is that recorded events correspond to
@@ -281,7 +266,7 @@
         </p>
       </section>
       <section>
-        <h2>Inspect the actual generated Playwright excerpt</h2>
+        <h2>The generated Playwright test</h2>
         <p>
           A separate successful automated recording exported the same navigate,
           click, type and Search actions that the browser executed. This excerpt
@@ -311,7 +296,7 @@ await page.click("#search-btn");
         </p>
       </section>
       <section>
-        <h2>Measured verification and its limits</h2>
+        <h2>Regression tests and browser coverage</h2>
         <p>
           The November 18 review reports an isolated editable install and 176
           browser-free tests passed, with eight deselected and no model-provider
@@ -401,26 +386,30 @@ await page.click("#search-btn");
         </p>
       </section>
       <section class="case-download">
-        <h2>Dated review summary</h2>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c"
+            ><code>165e4e408</code></a
+          >. The regression suite ran 176 browser-free tests and deselected
+          eight browser tests. The two local Chromium runs used a scripted
+          provider.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >Review summary SHA256</a
+            >SHA-256 checksum</a
           >
-        </p>
-        <p class="case-note">
-          This summary records findings from the supplied repository review. New
-          portfolio checks and the NLWebAgent fixture replay are separate
-          evidence.
         </p>
       </section>
     </main>
     <footer class="case-footer">
       <a href="/#work">Return to selected projects</a>
-      <p>Tanner Eischen · Scientific software and AI evaluation</p>
+      <p>Tanner Eischen</p>
     </footer>
   </body>
 </html>

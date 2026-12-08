@@ -236,8 +236,7 @@ h3 {
 
 .hero {
   display: grid;
-  min-height: calc(100svh - 6.25rem);
-  grid-template-columns: minmax(0, 1.15fr) minmax(19rem, 0.85fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.75fr);
   align-items: center;
   gap: clamp(2.5rem, 7vw, 7rem);
   padding-block: clamp(3rem, 6vw, 5rem);
@@ -360,6 +359,8 @@ h3 {
 
 .hero-visual {
   position: relative;
+  width: min(100%, 22rem);
+  justify-self: center;
 }
 
 .hero-visual::before {
@@ -461,9 +462,7 @@ h3 {
 
 .project-card {
   display: flex;
-  min-height: 31rem;
   flex-direction: column;
-  justify-content: space-between;
   gap: 1.25rem;
   padding: clamp(1.4rem, 3.5vw, 2.6rem);
   border-right: 1px solid var(--line-light);
@@ -1170,6 +1169,23 @@ h3 {
 .discovery-link {
   padding-block: 1.5rem 2.5rem;
   font-weight: 600;
+}
+.discovery-link h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.discovery-link ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  list-style: none;
+  padding: 0;
+}
+.focus-tile p:last-child {
+  margin-bottom: 0;
+}
+.contact-actions .button {
+  overflow-wrap: anywhere;
 }
 .skills-grid {
   margin-top: 2.5rem;

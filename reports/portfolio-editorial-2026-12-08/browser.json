@@ -1,0 +1,491 @@
+{
+  "scope": "Portfolio pages served from the built artifact in the GitHub review job.",
+  "date": "2026-12-08",
+  "browser": "Chrome/158.0.8127.88",
+  "viewports": [
+    280,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "route_width_checks": 65,
+  "mobile_menu_checks": 4,
+  "case_navigation": "AI evaluation to local browser screenshots",
+  "resume_bytes": 144215,
+  "source_sha256": {
+    "index.html": "a5ce9ef4fb8d8fcdace369dde5e9253321b271319b6028a1f733de07fac0ac35",
+    "for/geoscience/index.html": "1bc42653764f3ccf1311fb95034af7a205c0a291052db88b589d95e768c61532",
+    "for/ai-evaluation/index.html": "21975d5b214e311f17fdbbcd742bd96a97dfba11795ee823884348b35f25041c",
+    "for/software/index.html": "da7d348d9c2b6a4ba0e5193fc2498eaad7d5bdf69c084132640e48c8c7b40a48",
+    "case-studies/geosteering.html": "6cdc969298b38ba989a15a205c742884871dd328b53dae222f3fd7239562035a",
+    "case-studies/roof-segmentation.html": "814f7155b125ab4c080b802bb9bc1ee7408d67dce5429202cb07f7777875ab56",
+    "case-studies/marshab.html": "17cf4b46712ddedc324c3d0d7775ec735d27775026f45cbb1776512716531ee7",
+    "case-studies/harborforge.html": "0afe3e32a2345f21aa13b31718c3721229ab06048b62bc0b53f31a06af31cf89",
+    "case-studies/parametric-modeller.html": "7fbaa3b00686efc9e0f9bf23dcf3f0a1b35909a1430770f51059eeb22ad360a8",
+    "case-studies/ghostfolio-agent.html": "1cc4d99bd9224f156e0d41b948093878b8aa55e7206f8a71443061976fdd1970",
+    "case-studies/nlwebagent.html": "aa830fae3eeb19b35ad8ef84bc272dd31ac390cef91fc2405232c41b83cb6e77",
+    "case-studies/legacylens.html": "a6dea05bfc5948fc0a65df5621c37ddce42baa2a6830ac3880db66910699b0ee",
+    "case-studies/adversarial-correctness.html": "693a8c5fe16b27af63b9d01b6eb0adafb2090a074773f7011780dc404c8af3f9",
+    "css/style.css": "8dd400823b5b2440e2b4a02f46e58ebb4cc083c387288fc88e9c822ef99dded1",
+    "js/custom.js": "9b9bae86bfc76bd6427bf38f7cc7f225f8424b01e45e66678a76f9dfcdee9ad4",
+    "assets/resume.pdf": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f"
+  },
+  "observations": [
+    {
+      "route": "/",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Tanner Eischen",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/geoscience/",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Geoscience and fieldwork",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/ai-evaluation/",
+      "width": 280,
+      "document_width": 265,
+      "heading": "AI evaluation and QA",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/software/",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Software development and support",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/geosteering.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "GeoSteering",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/roof-segmentation.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Building footprints in aerial imagery",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/marshab.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "MarsGIS route planning",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/harborforge.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "HarborForge",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/parametric-modeller.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Parametric Modeller",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/ghostfolio-agent.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Ghostfolio Agent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/nlwebagent.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "NLWebAgent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/legacylens.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "LegacyLens",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/adversarial-correctness.html",
+      "width": 280,
+      "document_width": 265,
+      "heading": "Testing a packed-decimal benchmark",
+      "skip_target": "main"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Tanner Eischen",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/geoscience/",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Geoscience and fieldwork",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/ai-evaluation/",
+      "width": 390,
+      "document_width": 375,
+      "heading": "AI evaluation and QA",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/software/",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Software development and support",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/geosteering.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "GeoSteering",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/roof-segmentation.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Building footprints in aerial imagery",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/marshab.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "MarsGIS route planning",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/harborforge.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "HarborForge",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/parametric-modeller.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Parametric Modeller",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/ghostfolio-agent.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Ghostfolio Agent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/nlwebagent.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "NLWebAgent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/legacylens.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "LegacyLens",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/adversarial-correctness.html",
+      "width": 390,
+      "document_width": 375,
+      "heading": "Testing a packed-decimal benchmark",
+      "skip_target": "main"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Tanner Eischen",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/geoscience/",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Geoscience and fieldwork",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/ai-evaluation/",
+      "width": 768,
+      "document_width": 753,
+      "heading": "AI evaluation and QA",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/software/",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Software development and support",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/geosteering.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "GeoSteering",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/roof-segmentation.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Building footprints in aerial imagery",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/marshab.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "MarsGIS route planning",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/harborforge.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "HarborForge",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/parametric-modeller.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Parametric Modeller",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/ghostfolio-agent.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Ghostfolio Agent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/nlwebagent.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "NLWebAgent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/legacylens.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "LegacyLens",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/adversarial-correctness.html",
+      "width": 768,
+      "document_width": 753,
+      "heading": "Testing a packed-decimal benchmark",
+      "skip_target": "main"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Tanner Eischen",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/geoscience/",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Geoscience and fieldwork",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/ai-evaluation/",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "AI evaluation and QA",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/software/",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Software development and support",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/geosteering.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "GeoSteering",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/roof-segmentation.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Building footprints in aerial imagery",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/marshab.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "MarsGIS route planning",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/harborforge.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "HarborForge",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/parametric-modeller.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Parametric Modeller",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/ghostfolio-agent.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Ghostfolio Agent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/nlwebagent.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "NLWebAgent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/legacylens.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "LegacyLens",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/adversarial-correctness.html",
+      "width": 1024,
+      "document_width": 1009,
+      "heading": "Testing a packed-decimal benchmark",
+      "skip_target": "main"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Tanner Eischen",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/geoscience/",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Geoscience and fieldwork",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/ai-evaluation/",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "AI evaluation and QA",
+      "skip_target": "main"
+    },
+    {
+      "route": "/for/software/",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Software development and support",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/geosteering.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "GeoSteering",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/roof-segmentation.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Building footprints in aerial imagery",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/marshab.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "MarsGIS route planning",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/harborforge.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "HarborForge",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/parametric-modeller.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Parametric Modeller",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/ghostfolio-agent.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Ghostfolio Agent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/nlwebagent.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "NLWebAgent",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/legacylens.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "LegacyLens",
+      "skip_target": "main"
+    },
+    {
+      "route": "/case-studies/adversarial-correctness.html",
+      "width": 1440,
+      "document_width": 1425,
+      "heading": "Testing a packed-decimal benchmark",
+      "skip_target": "main"
+    }
+  ]
+}
