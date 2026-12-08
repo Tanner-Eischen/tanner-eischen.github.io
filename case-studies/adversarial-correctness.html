@@ -3,25 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Adversarial correctness benchmark | Tanner Eischen</title>
-    <meta
-      name="description"
-      content="Separate candidate execution from the reference answer, then challenge the grader with controls that should fail."
-    />
+    <title>Testing a packed-decimal benchmark | Tanner Eischen</title>
+    <meta name="description" content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign." />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
     />
-    <meta
-      property="og:title"
-      content="Adversarial correctness benchmark | Tanner Eischen"
-    />
-    <meta
-      property="og:description"
-      content="Separate candidate execution from the reference answer, then challenge the grader with controls that should fail."
-    />
+    <meta property="og:title" content="Testing a packed-decimal benchmark | Tanner Eischen" />
+    <meta property="og:description" content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign." />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,8 +24,8 @@
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a>
       <a href="/for/geoscience/">Geoscience</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
-      <a href="/for/software/">Software &amp; support</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a>
+      <a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -42,19 +33,9 @@
         <a href="../index.html">Home</a> /
         <span aria-current="page">Adversarial correctness benchmark</span>
       </nav>
-      <header class="case-head">
-        <p class="eyebrow">01 / AI evaluation</p>
-        <h1>Make a benchmark measure the submitted program.</h1>
-        <p class="case-intro">
-          Separate candidate execution from the reference answer, then challenge
-          the grader with controls that should fail.
-        </p>
-        <p class="case-project">
-          Adversarial correctness benchmark · Historical control evidence
-        </p>
-      </header>
-      <section>
-        <h2>Current evidence-access boundary</h2>
+      <header class="case-head"><h1>Testing a packed-decimal benchmark</h1><p class="case-intro">The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign.</p></header>
+<section>
+        <h2>Published controls and source availability</h2>
         <p>
           Last review: November 18, 2026. The public evidence checksum matches.
           Its four deterministic controls each cover 152 cases; the unsigned
@@ -83,14 +64,14 @@
         </div>
       </dl>
       <section>
-        <h2>The problem</h2>
+        <h2>A grader that ran the wrong program</h2>
         <p>
           The generated harness ran the reference solution while grading a
           candidate. A passing report could therefore hide a broken submission.
           Optional 0x prefixes were also decoded incorrectly, and reports
           inserted success claims instead of deriving them from attempts.
         </p>
-        <h2>My contribution</h2>
+        <h2>Isolating and testing the submission</h2>
         <p>
           I built a packed-decimal benchmark with independent fixtures, bounded
           candidate execution, versioned result records, and reports generated
@@ -99,14 +80,14 @@
         </p>
       </section>
       <section>
-        <h2>How it works</h2>
+        <h2>From a test input to a score</h2>
         <ol class="case-flow">
           <li>Known answers + seeded cases</li>
           <li>Candidate process</li>
           <li>Independent verifier</li>
           <li>Per-case result records</li>
         </ol>
-        <h3>Decisions that shaped the release</h3>
+        <h3>Input and scoring rules</h3>
         <ul>
           <li>
             Expected answers come from known integers and independent fixtures;
@@ -124,7 +105,7 @@
         </ul>
       </section>
       <section>
-        <h2>Recorded control results</h2>
+        <h2>Results on 152 cases per control</h2>
         <p>
           Deterministic controls establish grader behavior. These are not
           language-model performance measurements.
@@ -176,10 +157,8 @@
         </section>
       </section>
       <section>
-        <h2>A failure worth inspecting</h2>
-        <h3>
-          An unsigned decoder returns the right digits with the wrong sign.
-        </h3>
+        <h2>The unsigned decoder</h2>
+        <h3>A negative packed decimal</h3>
         <p>
           The candidate exits successfully, but 123D must decode to -123. The
           verifier records a failed case rather than borrowing the reference
@@ -194,7 +173,7 @@
 }</code></pre>
       </section>
       <section>
-        <h2>Limits and next questions</h2>
+        <h2>What the controls cover</h2>
         <ul>
           <li>
             Frozen cases establish regression behavior; they do not establish
@@ -211,7 +190,7 @@
         </ul>
       </section>
       <section class="case-download">
-        <h2>Inspect the evidence</h2>
+        <h2>Download the control results</h2>
         <p>
           <a href="../assets/evidence/adversarial-correctness.json" download
             >Download sanitized evidence (JSON)</a

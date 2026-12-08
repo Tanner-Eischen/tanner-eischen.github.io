@@ -3,26 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Evaluation systems that make failures inspectable | Tanner Eischen
-    </title>
-    <meta
-      name="description"
-      content="I design benchmark tasks, reference solutions, rubrics and deterministic checks, and review reasoning and reproducibility defects. My projects extend that work into terminal-agent evaluation, browser testing and controlled model comparisons."
-    />
+    <title>AI evaluation and QA | Tanner Eischen</title>
+    <meta name="description" content="When a coding agent says it has fixed a bug, I want to know what happens when someone runs the program. I write the tasks, reference answers and graders that let me check." />
     <meta name="theme-color" content="#f5cf3d" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/for/ai-evaluation/"
     />
-    <meta
-      property="og:title"
-      content="Evaluation systems that make failures inspectable | Tanner Eischen"
-    />
-    <meta
-      property="og:description"
-      content="I design benchmark tasks, reference solutions, rubrics and deterministic checks, and review reasoning and reproducibility defects. My projects extend that work into terminal-agent evaluation, browser testing and controlled model comparisons."
-    />
+    <meta property="og:title" content="AI evaluation and QA | Tanner Eischen" />
+    <meta property="og:description" content="When a coding agent says it has fixed a bug, I want to know what happens when someone runs the program. I write the tasks, reference answers and graders that let me check." />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -62,138 +51,28 @@
         data-nav
       >
         <a href="/">Home</a
-        ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
-        ><a href="/for/software/">Software, implementation &amp; support</a
+        ><a href="/for/geoscience/">Geoscience</a
+        ><a href="/for/software/">Software</a
         ><a href="/assets/resume.pdf">Résumé</a
         ><a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </header>
     <main tabindex="-1" id="main">
-      <nav
-        class="case-breadcrumb section-shell focus-breadcrumb"
-        aria-label="Breadcrumb"
-      >
-        <a href="/">Home</a> /
-        <span aria-current="page">AI evaluation &amp; QA</span>
-      </nav>
+      
       <section class="focus-hero section-shell" aria-labelledby="focus-title">
-        <p class="eyebrow">AI evaluation &amp; QA</p>
-        <h1 id="focus-title">
-          Evaluation systems that make failures inspectable
-        </h1>
-        <p class="hero-intro">
-          I design benchmark tasks, reference solutions, rubrics and
-          deterministic checks, and review reasoning and reproducibility
-          defects. My projects extend that work into terminal-agent evaluation,
-          browser testing and controlled model comparisons.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/assets/resume.pdf"
-            >View résumé</a
-          ><a class="button button-secondary" href="#work"
-            >Explore selected projects</a
-          >
-        </div>
+        
+        <h1 id="focus-title">AI evaluation and QA</h1>
+        <p class="hero-intro">When a coding agent says it has fixed a bug, I want to know what happens when someone runs the program. I write the tasks, reference answers and graders that let me check.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">View projects</a><a class="button button-secondary" href="/assets/resume.pdf">Résumé (PDF)</a></div>
       </section>
-      <section
-        id="experience"
-        class="experience section-shell"
-        aria-labelledby="experience-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="kicker">Experience first</p>
-            <h2 id="experience-title">Relevant experience</h2>
-          </div>
-          <p>
-            Selected for relevance. Formal titles and dates are in my résumé.
-          </p>
-        </div>
-        <div class="experience-list">
-          <article class="experience-item">
-            <p class="experience-company">Snorkel AI</p>
-            <div>
-              <h3>Expert Contributor &amp; Reviewer</h3>
-              <p>
-                Authored 50+ benchmark tasks for Terminal Bench and Reasoning
-                Bench and identified 100+ reasoning, validation and
-                reproducibility defects. I build reference solutions, rubrics
-                and deterministic checks across coding, physics, mathematics and
-                geoscience.
-              </p>
-            </div>
-          </article>
-          <article class="experience-item">
-            <p class="experience-company">
-              UT Austin · Institute for Geophysics
-            </p>
-            <div>
-              <h3>Research Assistant</h3>
-              <p>
-                Built Python/Jupyter workflows for 3D seismic data from Axial
-                Seamount, covering data cleaning, quality control, visualization
-                and interpretation.
-              </p>
-            </div>
-          </article>
-          <article class="experience-item">
-            <p class="experience-company">Gauntlet AI</p>
-            <div>
-              <h3>AI Engineering Fellow</h3>
-              <p>
-                Completed a 10-week program of end-to-end product sprints,
-                building applications with Python, TypeScript, React, FastAPI,
-                model APIs and Docker.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section
-        id="capabilities"
-        class="editorial-section section-shell"
-        aria-labelledby="capabilities-title"
-      >
-        <p class="kicker">Methods &amp; practice</p>
-        <h2 id="capabilities-title">What I evaluate</h2>
-        <ol class="capability-list">
-          <li>
-            <h3>Requirements into executable checks</h3>
-            <p>
-              Define the observable outcome and test the conditions that matter.
-            </p>
-          </li>
-          <li>
-            <h3>Independent reference answers</h3>
-            <p>
-              Separate reference solutions and protected graders from the system
-              under test.
-            </p>
-          </li>
-          <li>
-            <h3>Failure analysis with boundaries</h3>
-            <p>
-              Reproduce failures and distinguish measured behavior from broader
-              claims.
-            </p>
-          </li>
-        </ol>
-      </section>
+      <section id="experience" class="experience section-shell" aria-labelledby="experience-title"><div class="section-heading"><h2 id="experience-title">Experience</h2></div><div class="experience-list"><article class="experience-item"><p class="experience-company">Snorkel AI</p><div><h3>Expert Contributor &amp; Reviewer</h3><p>I write benchmark tasks with executable reference solutions and checks that other reviewers can run. I contribute to Terminal Bench and Reasoning Bench and review scientific and coding work on Sequoia.</p></div></article></div></section>
+      
       <section
         id="work"
         class="work section-shell"
         aria-labelledby="work-title"
       >
-        <div class="section-heading">
-          <div>
-            <p class="kicker">Inspectable work</p>
-            <h2 id="work-title">Selected projects</h2>
-          </div>
-          <p>
-            Each case connects a useful workflow to its results, sources and
-            current limits.
-          </p>
-        </div>
+        <div class="section-heading"><h2 id="work-title">Evaluation projects</h2></div>
         <div class="project-grid">
           <!-- project-cards:start -->
           <article class="project-card" data-project="harborforge">
@@ -400,77 +279,27 @@
           <!-- project-cards:end -->
         </div>
       </section>
-      <section
-        id="failure"
-        class="editorial-section section-shell"
-        aria-labelledby="failure-title"
-      >
-        <p class="kicker">Methods &amp; practice</p>
-        <h2 id="failure-title">One failure in detail</h2>
-        <div class="story-panel">
-          <p class="card-label">NLWebAgent · explicit postconditions</p>
-          <h3>
-            The actions finish. The expected outcome is absent. The test fails.
-          </h3>
-          <p>
-            Submitting a form is not enough: if the expected confirmation is
-            missing, the assertion must fail and the CLI must return a nonzero
-            exit status. No expectations means unverified, not a pass. This
-            panel explains the implemented contract; it is not a recorded
-            live-model run.
-          </p>
-          <a class="text-link" href="/case-studies/nlwebagent.html"
-            >Read the assertion workflow</a
-          >
-        </div>
-      </section>
-      <section
-        id="roles"
-        class="editorial-section section-shell"
-        aria-labelledby="roles-title"
-      >
-        <p class="kicker">Methods &amp; practice</p>
-        <h2 id="roles-title">From experience to the role</h2>
-        <p>
-          This work supports model evaluation, benchmark engineering, software
-          QA, test automation, scientific review and technical subject-matter
-          work. Teaching strengthens rubric explanation and technical
-          communication.
-        </p>
-        <p>
-          The 24 calibration trials, 64 model trials and 176 regression tests
-          answer different questions; their denominators remain separate.
-        </p>
-        <p>
-          Explore <a href="/for/software/">software and support</a> or
-          <a href="/for/geoscience/">geoscience and fieldwork</a> for roles
-          spanning domains.
-        </p>
-      </section>
+      <section id="failure" class="editorial-section section-shell" aria-labelledby="failure-title"><h2 id="failure-title">When the search button works and the test still fails</h2><p>I ran the same scripted search against two local pages. Both accepted the query. Only one displayed the expected result. The second run returned a failing exit code, and its screenshot shows what the test saw.</p><p><a href="/case-studies/nlwebagent.html#fixture-replay">Compare the two browser screenshots</a></p></section>
+      
       <section
         id="contact"
         class="contact section-shell"
         aria-labelledby="contact-title"
       >
-        <p class="kicker">Contact</p>
+        
         <div class="contact-layout">
           <div>
-            <h2 id="contact-title">Let’s talk about the work.</h2>
-            <p class="contact-copy">
-              Open to geoscience, scientific software, AI evaluation,
-              implementation and technical support opportunities.
-            </p>
+            <h2 id="contact-title">Contact</h2>
+            <p class="contact-copy">Based in Minneapolis–Saint Paul, Minnesota. Open to travel and relocation.</p>
           </div>
           <div class="contact-actions">
             <a class="button button-light" href="mailto:tannereischen@gmail.com"
-              >Email me</a
+              >tannereischen@gmail.com</a
             ><a
               class="button button-ghost"
               href="https://www.linkedin.com/in/tanner-eischen"
               >LinkedIn</a
-            ><a class="button button-ghost" href="/assets/resume.pdf"
-              >View résumé</a
-            >
+            ><a class="button button-ghost" href="https://github.com/Tanner-Eischen">GitHub</a>
           </div>
         </div>
       </section>

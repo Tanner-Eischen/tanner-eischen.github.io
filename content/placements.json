@@ -24,51 +24,51 @@
     "for/geoscience/index.html": [
       {
         "id": "marshab",
-        "relevance": "Real geospatial data, coordinate and unit handling, terrain processing, numerical reference checks and georeferenced outputs."
+        "relevance": "A landing site and its destination can look close on a map and still be separated by steep terrain. The map lets you examine slope and export the path with its coordinates."
       },
       {
         "id": "geosteering",
-        "relevance": "Geological interpretation, well-data QC, constrained planning, decision records and explicit uncertainty assumptions."
+        "relevance": "I tested what happens when a steering policy trusts a miscalibrated sensor. Each decision uses only the well observations available at that point."
       },
       {
         "id": "roof-segmentation",
-        "relevance": "Imagery QA, model comparison, valid-data boundaries and diagnosis of spatial-model failure."
+        "relevance": "I checked how a model trained on WHU aerial images transferred to 32 tiles each from Las Vegas and Paris. The Paris sample exposed a large drop in recall."
       }
     ],
     "for/ai-evaluation/index.html": [
       {
         "id": "harborforge",
-        "relevance": "Independent grading, controlled task development and explicit accounting for incomplete model runs."
+        "relevance": "The grader runs independently of the agent. One reference debugging task catches a program that totals intervals correctly but leaves touching intervals unmerged."
       },
       {
         "id": "nlwebagent",
-        "relevance": "A browser task passes only when explicit outcome assertions pass; unsuccessful execution produces a failing process status."
+        "relevance": "The same scripted search submits successfully in two browser fixtures. Removing the expected result from one fixture changes the process exit code."
       },
       {
         "id": "ghostfolio-agent",
-        "relevance": "Outcome-evaluation design and adversarial numerical checks, including the production field-binding error that remains open."
+        "relevance": "I compared two prompts on the same synthetic accounts, then tested the numeric checker used by the application. The two tests exercised different code paths."
       },
       {
         "id": "roof-segmentation",
-        "relevance": "Model-selection discipline, reused-test limits and subgroup errors that explain a ranking reversal."
+        "relevance": "The best model on validation lost its lead on a reused test set. Splitting images by whether they contained a building exposed one reason the ranking changed."
       }
     ],
     "for/software/index.html": [
       {
         "id": "parametric-modeller",
-        "relevance": "An observable edit-to-output workflow with saved state, document recovery, physical units and manufacturing files."
+        "relevance": "I used a four-board frame to check that an edit survives a save and reopen, that the cut list counts physical boards, and that the drawing dimensions follow the edit."
       },
       {
         "id": "marshab",
-        "relevance": "A deployed map/API workflow with asynchronous computation, data contracts and inspectable exports."
+        "relevance": "The browser sends a route request to a Python service. You can rotate the result in 3D or export its coordinates as GeoJSON for use in another GIS."
       },
       {
         "id": "nlwebagent",
-        "relevance": "Reproducible browser actions, explicit postconditions and generated Playwright tests support QA and troubleshooting."
+        "relevance": "The command-line tool records browser actions and exports a Playwright test. Its replay file captures the actions. A test author still needs to add assertions about the result."
       },
       {
         "id": "ghostfolio-agent",
-        "relevance": "Typed integrations, FastAPI/React, owner authentication and an independently inspectable evaluation harness."
+        "relevance": "A React interface calls seven typed portfolio tools through FastAPI. I traced a wrong answer to a checker that discarded the names of the fields it compared."
       }
     ]
   }

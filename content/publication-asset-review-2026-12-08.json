@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "scope": "Editorial update using the existing portrait, project figures and downloads. The replacement public résumé contains professional history, education and the same public contact channels.",
+  "asset": {
+    "path": "assets/resume.pdf",
+    "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
+    "bytes": 144215
+  },
+  "research_links": [
+    "https://hdl.handle.net/10342/8712",
+    "https://studio.m-anage.com/agu/fm20/webprogram/Paper712783.html"
+  ],
+  "retained_assets": "See the November 18 asset review for the provenance of the existing images and project downloads."
+}

@@ -3,25 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Building Segmentation | Tanner Eischen</title>
-    <meta
-      name="description"
-      content="Compare aerial building-segmentation models and explain how empty-background errors can reverse a model ranking."
-    />
+    <title>Building footprints in aerial imagery | Tanner Eischen</title>
+    <meta name="description" content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed." />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
     />
-    <meta
-      property="og:title"
-      content="Building Segmentation | Tanner Eischen"
-    />
-    <meta
-      property="og:description"
-      content="Compare aerial building-segmentation models and explain how empty-background errors can reverse a model ranking."
-    />
+    <meta property="og:title" content="Building footprints in aerial imagery | Tanner Eischen" />
+    <meta property="og:description" content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed." />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -32,9 +23,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a
-      ><a href="/for/geoscience/">Geoscience &amp; fieldwork</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
-      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/for/geoscience/">Geoscience</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a
+      ><a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -42,25 +33,8 @@
         <a href="/">Home</a> /
         <span aria-current="page">Building Segmentation</span>
       </nav>
-      <header class="case-head">
-        <p class="eyebrow">Geospatial machine learning and evaluation</p>
-        <h1>Building Segmentation</h1>
-        <p class="case-intro">
-          Compare aerial building-segmentation models and explain how
-          empty-background errors can reverse a model ranking.
-        </p>
-        <p class="case-note">
-          Last evidence review: November 18, 2026. Findings below are from that
-          dated repository review; this portfolio update does not rerun the
-          project experiments or browser acceptance.
-        </p>
-        <p class="case-project">
-          Reviewed source:
-          <code>aa37cb55032566e7944f19d2dab2c5e555373bf8</code>. Frozen
-          experiments retain their own source identities in the linked receipts.
-        </p>
-      </header>
-      <dl class="case-metrics">
+      <header class="case-head"><h1>Building footprints in aerial imagery</h1><p class="case-intro">U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed.</p></header>
+<dl class="case-metrics">
         <div>
           <dt>architectures</dt>
           <dd>3</dd>
@@ -82,14 +56,10 @@
           height="620"
           loading="lazy"
         />
-        <figcaption>
-          Recorded architecture comparison and empty-background diagnosis.
-          Validation-selected checkpoints were evaluated on a previously
-          inspected test split.
-        </figcaption>
+        <figcaption>U-Net produced 82,495 false-positive pixels on the empty tiles. U-Net++ produced 977,484 on the same images.</figcaption>
       </figure>
       <section>
-        <h2>The problem and my contribution</h2>
+        <h2>Training and serving the models</h2>
         <p>
           A strong aggregate score can hide failures on images without
           buildings, and the model selected on validation need not rank first on
@@ -107,7 +77,7 @@
         </p>
       </section>
       <section>
-        <h2>One workflow: compare, then explain</h2>
+        <h2>Training and selection protocol</h2>
         <ol class="case-flow">
           <li>Fix dataset partitions, seed and training recipe.</li>
           <li>Select each checkpoint using validation.</li>
@@ -124,7 +94,7 @@
         </p>
       </section>
       <section>
-        <h2>Measured results: validation and reused-test rankings</h2>
+        <h2>Rankings on validation and reused test images</h2>
         <section
           class="case-table"
           aria-label="Architecture comparison: one seed per model"
@@ -174,7 +144,7 @@
         </p>
       </section>
       <section>
-        <h2>A failure worth inspecting: invalid raster area</h2>
+        <h2>A missing-data mask inflated the mapped area</h2>
         <p>
           The experimental GeoTIFF path loses validity information. In the
           November 18 review, a 64 × 64 projected raster with a 16 × 16 NoData
@@ -193,7 +163,7 @@
         </p>
       </section>
       <section>
-        <h2>Verification and reproducibility boundaries</h2>
+        <h2>Model files and tests</h2>
         <p>
           The November 18 review recorded 55 focused test passes and passing CI
           for the reviewed source. All three 2,416-row confusion tables
@@ -210,7 +180,7 @@
         </p>
       </section>
       <section>
-        <h2>Historical CPU baseline and external transfer</h2>
+        <h2>Earlier CPU baseline and transfer to Las Vegas and Paris</h2>
         <p>
           These earlier results use an older model and protocol. They remain
           separate from the three-architecture comparison and do not imply
@@ -308,7 +278,7 @@
         </figure>
       </section>
       <section>
-        <h2>Present limits and next questions</h2>
+        <h2>Sampling limits and follow-up tests</h2>
         <ul>
           <li>
             Binary building extent only; WHU aerial annotations and SpaceNet
@@ -341,7 +311,7 @@
         </ul>
       </section>
       <section>
-        <h2>Source and current study</h2>
+        <h2>Source code and model comparison</h2>
         <ul>
           <li>
             <a
@@ -455,21 +425,17 @@
       </section>
 
       <section class="case-download">
-        <h2>Dated review summary</h2>
+        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/RoofSegmentation/tree/aa37cb55032566e7944f19d2dab2c5e555373bf8"><code>aa37cb550</code></a>. The earlier CPU baseline and transfer checks use the checkpoints listed in their downloads.</p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >Review summary SHA256</a
+            >SHA-256 checksum</a
           >
         </p>
-        <p class="case-note">
-          This summary records findings from the supplied repository review. New
-          portfolio checks and the NLWebAgent fixture replay are separate
-          evidence.
-        </p>
+        
       </section>
     </main>
     <footer class="case-footer">

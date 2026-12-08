@@ -5,7 +5,9 @@
       "id": "doctorate-awarded",
       "wording": "I earned a PhD in Geophysics from the University of Texas at Austin,",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -25,7 +27,9 @@
       "id": "tasks-count",
       "wording": "more than 50 tasks",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -45,7 +49,9 @@
       "id": "review-defects-count",
       "wording": "more than 100 reasoning, validation, and reproducibility defects.",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -65,7 +71,9 @@
       "id": "seismic-volume",
       "wording": "terabyte-scale 3D seismic data",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -85,7 +93,9 @@
       "id": "tutoring-count",
       "wording": "more than 20 students",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -105,7 +115,9 @@
       "id": "act-outcome",
       "wording": "Their average ACT score increased by five points.",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -125,7 +137,9 @@
       "id": "wells-count",
       "wording": "more than 25 wells and borings",
       "state": "held",
-      "surfaces": ["index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -465,7 +479,9 @@
       "id": "harborforge-historical-calibration",
       "wording": "24 calibration trials across four free models: 14 passes and 10 token/output-limit stops, all at $0.",
       "claim_type": "quantitative",
-      "surfaces": ["case-studies/harborforge.html"],
+      "surfaces": [
+        "case-studies/harborforge.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/harborforge-case-study-summary.json",
@@ -529,10 +545,13 @@
     },
     {
       "id": "harborforge-calibration-headline",
-      "wording": "Public calibration: 24 trials, 14 passes and 10 budget stops across three task templates.",
+      "wording": "Four models ran 24 trials across three task templates. Fourteen passed.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/ai-evaluation/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -548,9 +567,31 @@
       "hold_publication": false,
       "quantities": [
         {
+          "name": "calibration_models",
+          "value": 4,
+          "unit": "models",
+          "dataset_scenario": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+          "denominator": "{'calibration_models': 4, 'calibration_task_templates': 3, 'calibration_repeats': 2, 'calibration_trials': 24, 'calibration_passes': 14, 'calibration_budget_stops': 10, 'calibration_provider_requests': 138, 'planning_max_binary_decisions': 16, 'author_reported_cells': 54, 'author_reported_passes': 30, 'author_reported_provider_errors': 23, 'author_reported_timeouts': 1, 'author_reported_unscored_cells': 24, 'unavailable_receipts': 3, 'author_reported_archive_files': 428, 'author_reported_native_tests': 1268, 'focused_tests_passed': 85}",
+          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
+          "limitation": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
+          "json_pointer": "/projects/harborforge/metrics/calibration_models"
+        },
+        {
+          "name": "calibration_task_templates",
+          "value": 3,
+          "unit": "templates",
+          "dataset_scenario": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+          "denominator": "{'calibration_models': 4, 'calibration_task_templates': 3, 'calibration_repeats': 2, 'calibration_trials': 24, 'calibration_passes': 14, 'calibration_budget_stops': 10, 'calibration_provider_requests': 138, 'planning_max_binary_decisions': 16, 'author_reported_cells': 54, 'author_reported_passes': 30, 'author_reported_provider_errors': 23, 'author_reported_timeouts': 1, 'author_reported_unscored_cells': 24, 'unavailable_receipts': 3, 'author_reported_archive_files': 428, 'author_reported_native_tests': 1268, 'focused_tests_passed': 85}",
+          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
+          "limitation": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
+          "json_pointer": "/projects/harborforge/metrics/calibration_task_templates"
+        },
+        {
           "name": "calibration_trials",
           "value": 24,
-          "unit": "count",
+          "unit": "trials",
           "dataset_scenario": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
           "denominator": "{'calibration_models': 4, 'calibration_task_templates': 3, 'calibration_repeats': 2, 'calibration_trials': 24, 'calibration_passes': 14, 'calibration_budget_stops': 10, 'calibration_provider_requests': 138, 'planning_max_binary_decisions': 16, 'author_reported_cells': 54, 'author_reported_passes': 30, 'author_reported_provider_errors': 23, 'author_reported_timeouts': 1, 'author_reported_unscored_cells': 24, 'unavailable_receipts': 3, 'author_reported_archive_files': 428, 'author_reported_native_tests': 1268, 'focused_tests_passed': 85}",
           "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
@@ -561,7 +602,7 @@
         {
           "name": "calibration_passes",
           "value": 14,
-          "unit": "count",
+          "unit": "trials",
           "dataset_scenario": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
           "denominator": "{'calibration_models': 4, 'calibration_task_templates': 3, 'calibration_repeats': 2, 'calibration_trials': 24, 'calibration_passes': 14, 'calibration_budget_stops': 10, 'calibration_provider_requests': 138, 'planning_max_binary_decisions': 16, 'author_reported_cells': 54, 'author_reported_passes': 30, 'author_reported_provider_errors': 23, 'author_reported_timeouts': 1, 'author_reported_unscored_cells': 24, 'unavailable_receipts': 3, 'author_reported_archive_files': 428, 'author_reported_native_tests': 1268, 'focused_tests_passed': 85}",
           "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
@@ -572,7 +613,7 @@
         {
           "name": "calibration_budget_stops",
           "value": 10,
-          "unit": "count",
+          "unit": "trials",
           "dataset_scenario": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
           "denominator": "{'calibration_models': 4, 'calibration_task_templates': 3, 'calibration_repeats': 2, 'calibration_trials': 24, 'calibration_passes': 14, 'calibration_budget_stops': 10, 'calibration_provider_requests': 138, 'planning_max_binary_decisions': 16, 'author_reported_cells': 54, 'author_reported_passes': 30, 'author_reported_provider_errors': 23, 'author_reported_timeouts': 1, 'author_reported_unscored_cells': 24, 'unavailable_receipts': 3, 'author_reported_archive_files': 428, 'author_reported_native_tests': 1268, 'focused_tests_passed': 85}",
           "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
@@ -584,10 +625,12 @@
     },
     {
       "id": "harborforge-description",
-      "wording": "I built a Python platform for independent terminal-agent evaluation and controlled task development. It separates task authors, solvers and protected graders, preserves experiment lineage, and requires matched evidence before accepting harder revisions. Scientific ETL, geospatial and debugging examples make the validation workflow inspectable.",
+      "wording": "I built HarborForge to grade the program a coding agent leaves behind after a terminal task.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -604,10 +647,13 @@
     },
     {
       "id": "harborforge-limits",
-      "wording": "Research infrastructure. The new planning workflow is implemented; live difficulty improvement is not established.",
+      "wording": "The other ten reached a token or output limit before finishing.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/ai-evaluation/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -624,7 +670,7 @@
     },
     {
       "id": "mars-headline",
-      "wording": "Three archived CTX routes matched independent Dijkstra costs within a 1e-6 relative tolerance.",
+      "wording": "On three archived routes, my solver matched an independent Dijkstra calculation within a relative tolerance of 1e-6.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -659,7 +705,7 @@
         },
         {
           "name": "relative cost tolerance",
-          "value": 1e-6,
+          "value": 1e-06,
           "unit": "relative tolerance",
           "dataset_scenario": "Archived CTX terrain graph",
           "denominator": "Independent Dijkstra cost",
@@ -672,13 +718,11 @@
     },
     {
       "id": "marshab-description",
-      "wording": "I built a geospatial application that turns Mars elevation data into terrain maps, constrained routes, interactive 3D views and downloadable outputs. The workflow connects coordinate handling, numerical analysis, an API and a browser interface, with source identity and an independent route-cost check.",
+      "wording": "Pick two points on Mars and compare routes across the terrain. I built the map, routing service and 3D view.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
-        "index.html",
-        "for/geoscience/index.html",
-        "for/software/index.html"
+        "index.html"
       ],
       "evidence": [
         {
@@ -696,7 +740,7 @@
     },
     {
       "id": "marshab-limits",
-      "wording": "Measured-terrain demonstration. Route cost agreement does not establish rover mobility or habitat safety.",
+      "wording": "The comparison measures travel cost under the model’s terrain assumptions.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
@@ -720,10 +764,13 @@
     },
     {
       "id": "parametric-modeller-headline",
-      "wording": "A two-variant frame example regenerates 26 checked artifacts, including saved scenes, cut lists and drawings.",
+      "wording": "Changing a frame board from 18 to 20 inches updates all four boards and their drawings.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/software/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/software/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -739,24 +786,48 @@
       "hold_publication": false,
       "quantities": [
         {
-          "name": "frame_artifacts",
-          "value": 26,
-          "unit": "count",
+          "name": "frame_boards",
+          "value": 4,
+          "unit": "boards",
           "dataset_scenario": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
           "denominator": "{'tests_passed': 1361, 'test_files': 156, 'frame_artifacts': 26, 'frame_boards': 4, 'source_board_inches': [18, 20], 'outer_frame_inches': [[24, 18], [26, 20]]}",
           "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
           "limitation": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
           "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "json_pointer": "/projects/parametric-modeller/metrics/frame_artifacts"
+          "json_pointer": "/projects/parametric-modeller/metrics/frame_boards"
+        },
+        {
+          "name": "source_board_inches-0",
+          "value": 18,
+          "unit": "inches",
+          "dataset_scenario": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+          "denominator": "{'tests_passed': 1361, 'test_files': 156, 'frame_artifacts': 26, 'frame_boards': 4, 'source_board_inches': [18, 20], 'outer_frame_inches': [[24, 18], [26, 20]]}",
+          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
+          "limitation": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
+          "json_pointer": "/projects/parametric-modeller/metrics/source_board_inches/0"
+        },
+        {
+          "name": "source_board_inches-1",
+          "value": 20,
+          "unit": "inches",
+          "dataset_scenario": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+          "denominator": "{'tests_passed': 1361, 'test_files': 156, 'frame_artifacts': 26, 'frame_boards': 4, 'source_board_inches': [18, 20], 'outer_frame_inches': [[24, 18], [26, 20]]}",
+          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
+          "limitation": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
+          "json_pointer": "/projects/parametric-modeller/metrics/source_board_inches/1"
         }
       ]
     },
     {
       "id": "parametric-modeller-description",
-      "wording": "I built a browser-based woodworking modeler with editable feature history, document recovery and manufacturing outputs. A four-board frame connects a dimension change to a revised cut list and drawings. Recent work adds guarded document replacement, transform-aware material metadata, and STL, STEP and 3MF exports for planar solids.",
+      "wording": "I built a woodworking editor that keeps a cut list and shop drawings in sync with a model.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/software/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -773,10 +844,13 @@
     },
     {
       "id": "parametric-modeller-limits",
-      "wording": "Planar/prismatic models. Current browser acceptance needs its new unsaved-work step handled and rerun.",
+      "wording": "Both sizes have downloadable cut lists.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/software/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/software/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -793,10 +867,13 @@
     },
     {
       "id": "geo-headline",
-      "wording": "Across 120 synthetic evaluation strategy trials, guided in-zone placement averaged 85.83%, versus 39.29% for the offset plan and 28.34% for HOLD.",
+      "wording": "Across 120 synthetic strategy trials, guided steering averaged 85.83% of the path in the target zone. The offset plan averaged 39.29%.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/geoscience/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -875,10 +952,12 @@
     },
     {
       "id": "geosteering-description",
-      "wording": "I built a local scientific workbench for importing well data, correlating markers, planning constrained trajectories and reviewing decisions against progressively revealed observations. Versioned interpretations, causal comparisons and frozen studies expose where steering policies and uncertainty estimates depend on assumed sensor calibration.",
+      "wording": "I built a simulator to test how a well path changes as new geological observations come in.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -895,10 +974,13 @@
     },
     {
       "id": "geosteering-limits",
-      "wording": "Controlled synthetic evaluation. The worst guided trial reached 37.31%; real-field performance is unvalidated.",
+      "wording": "The lowest guided result was 37.31%.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html",
+        "for/geoscience/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -915,7 +997,7 @@
     },
     {
       "id": "roof-headline",
-      "wording": "Three architectures compared. Validation and reused-test rankings differed; error analysis identified excess background false positives.",
+      "wording": "U-Net++ marked 977,484 pixels as buildings on 685 WHU tiles that contained none.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -938,49 +1020,36 @@
       "hold_publication": false,
       "quantities": [
         {
-          "name": "validation_tiles",
-          "value": 1036,
-          "unit": "count",
-          "dataset_scenario": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
-          "denominator": "{'architectures': 3, 'epochs_per_model': 40, 'seeds_per_model': 1, 'batch_size': 16, 'validation_tiles': 1036, 'reused_test_tiles': 2416, 'empty_tiles': 685, 'empty_pixels': 179568640, 'models': [{'name': 'U-Net / ResNet-34', 'validation_iou': 0.913608, 'reused_test_iou': 0.890162, 'empty_false_positive_pixels': 82495}, {'name': 'U-Net++ / ResNet-34', 'validation_iou': 0.917648, 'reused_test_iou': 0.884568, 'empty_false_positive_pixels': 977484}, {'name': 'SegFormer-B0', 'validation_iou': 0.903176, 'reused_test_iou': 0.881707, 'empty_false_positive_pixels': 104345}], 'focused_tests_passed': 55, 'architecture_packet_hashes': 12, 'texture_packet_hashes': 7, 'nodata_fixture_side_pixels': 64, 'nodata_hole_side_pixels': 16, 'valid_area_m2': 3840, 'reported_area_m2': 4096, 'invalid_positive_pixels': 256, 'area_excess_pct': 6.67, 'historical_cpu_whu_iou': 0.892125, 'historical_cpu_whu_tiles': 2416, 'historical_vegas_iou': 0.401588, 'historical_vegas_tiles': 32, 'historical_paris_iou': 0.047352, 'historical_paris_tiles': 32}",
-          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
-          "limitation": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
-          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "json_pointer": "/projects/roof-segmentation/metrics/validation_tiles"
-        },
-        {
-          "name": "reused_test_tiles",
-          "value": 2416,
-          "unit": "count",
-          "dataset_scenario": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
-          "denominator": "{'architectures': 3, 'epochs_per_model': 40, 'seeds_per_model': 1, 'batch_size': 16, 'validation_tiles': 1036, 'reused_test_tiles': 2416, 'empty_tiles': 685, 'empty_pixels': 179568640, 'models': [{'name': 'U-Net / ResNet-34', 'validation_iou': 0.913608, 'reused_test_iou': 0.890162, 'empty_false_positive_pixels': 82495}, {'name': 'U-Net++ / ResNet-34', 'validation_iou': 0.917648, 'reused_test_iou': 0.884568, 'empty_false_positive_pixels': 977484}, {'name': 'SegFormer-B0', 'validation_iou': 0.903176, 'reused_test_iou': 0.881707, 'empty_false_positive_pixels': 104345}], 'focused_tests_passed': 55, 'architecture_packet_hashes': 12, 'texture_packet_hashes': 7, 'nodata_fixture_side_pixels': 64, 'nodata_hole_side_pixels': 16, 'valid_area_m2': 3840, 'reported_area_m2': 4096, 'invalid_positive_pixels': 256, 'area_excess_pct': 6.67, 'historical_cpu_whu_iou': 0.892125, 'historical_cpu_whu_tiles': 2416, 'historical_vegas_iou': 0.401588, 'historical_vegas_tiles': 32, 'historical_paris_iou': 0.047352, 'historical_paris_tiles': 32}",
-          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
-          "limitation": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
-          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "json_pointer": "/projects/roof-segmentation/metrics/reused_test_tiles"
-        },
-        {
           "name": "empty_tiles",
           "value": 685,
-          "unit": "count",
+          "unit": "tiles",
           "dataset_scenario": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
           "denominator": "{'architectures': 3, 'epochs_per_model': 40, 'seeds_per_model': 1, 'batch_size': 16, 'validation_tiles': 1036, 'reused_test_tiles': 2416, 'empty_tiles': 685, 'empty_pixels': 179568640, 'models': [{'name': 'U-Net / ResNet-34', 'validation_iou': 0.913608, 'reused_test_iou': 0.890162, 'empty_false_positive_pixels': 82495}, {'name': 'U-Net++ / ResNet-34', 'validation_iou': 0.917648, 'reused_test_iou': 0.884568, 'empty_false_positive_pixels': 977484}, {'name': 'SegFormer-B0', 'validation_iou': 0.903176, 'reused_test_iou': 0.881707, 'empty_false_positive_pixels': 104345}], 'focused_tests_passed': 55, 'architecture_packet_hashes': 12, 'texture_packet_hashes': 7, 'nodata_fixture_side_pixels': 64, 'nodata_hole_side_pixels': 16, 'valid_area_m2': 3840, 'reported_area_m2': 4096, 'invalid_positive_pixels': 256, 'area_excess_pct': 6.67, 'historical_cpu_whu_iou': 0.892125, 'historical_cpu_whu_tiles': 2416, 'historical_vegas_iou': 0.401588, 'historical_vegas_tiles': 32, 'historical_paris_iou': 0.047352, 'historical_paris_tiles': 32}",
           "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
           "limitation": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
           "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
           "json_pointer": "/projects/roof-segmentation/metrics/empty_tiles"
+        },
+        {
+          "name": "models-1-empty_false_positive_pixels",
+          "value": 977484,
+          "unit": "pixels",
+          "dataset_scenario": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
+          "denominator": "{'architectures': 3, 'epochs_per_model': 40, 'seeds_per_model': 1, 'batch_size': 16, 'validation_tiles': 1036, 'reused_test_tiles': 2416, 'empty_tiles': 685, 'empty_pixels': 179568640, 'models': [{'name': 'U-Net / ResNet-34', 'validation_iou': 0.913608, 'reused_test_iou': 0.890162, 'empty_false_positive_pixels': 82495}, {'name': 'U-Net++ / ResNet-34', 'validation_iou': 0.917648, 'reused_test_iou': 0.884568, 'empty_false_positive_pixels': 977484}, {'name': 'SegFormer-B0', 'validation_iou': 0.903176, 'reused_test_iou': 0.881707, 'empty_false_positive_pixels': 104345}], 'focused_tests_passed': 55, 'architecture_packet_hashes': 12, 'texture_packet_hashes': 7, 'nodata_fixture_side_pixels': 64, 'nodata_hole_side_pixels': 16, 'valid_area_m2': 3840, 'reported_area_m2': 4096, 'invalid_positive_pixels': 256, 'area_excess_pct': 6.67, 'historical_cpu_whu_iou': 0.892125, 'historical_cpu_whu_tiles': 2416, 'historical_vegas_iou': 0.401588, 'historical_vegas_tiles': 32, 'historical_paris_iou': 0.047352, 'historical_paris_tiles': 32}",
+          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
+          "limitation": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
+          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
+          "json_pointer": "/projects/roof-segmentation/metrics/models/1/empty_false_positive_pixels"
         }
       ]
     },
     {
       "id": "roof-segmentation-description",
-      "wording": "I train and compare building-segmentation models on aerial images, keeping checkpoint selection, reused-test evaluation and external-city results traceable. A three-model comparison and per-image error analysis show how strong performance on building-containing images can hide false positives on images without buildings.",
+      "wording": "I compared three models that outline buildings in aerial photographs.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
-        "index.html",
-        "for/geoscience/index.html",
-        "for/ai-evaluation/index.html"
+        "index.html"
       ],
       "evidence": [
         {
@@ -998,7 +1067,7 @@
     },
     {
       "id": "roof-segmentation-limits",
-      "wording": "WHU study, one seed per model. Background retraining is proposed; external transfer is limited and GeoTIFF NoData handling still needs correction.",
+      "wording": "Each model ran with one seed. The test images had been used in earlier experiments.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
@@ -1022,7 +1091,7 @@
     },
     {
       "id": "ghostfolio-agent-headline",
-      "wording": "64 published model trials across 20 synthetic scenarios; both compared prompts passed every final scored case.",
+      "wording": "Both prompts passed all 32 scored trials apiece across 20 synthetic scenarios.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -1070,13 +1139,11 @@
     },
     {
       "id": "ghostfolio-agent-description",
-      "wording": "I developed a portfolio-analysis assistant with typed tools, a FastAPI service and React interface. Recent work adds owner authentication, persistent verification settings and reproducible outcome evaluations covering account scope, losses, unavailable data and conversation context. Published reports retain failures, trial records and source fingerprints.",
+      "wording": "I built an assistant that answers questions about a single investment portfolio.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
-        "index.html",
-        "for/ai-evaluation/index.html",
-        "for/software/index.html"
+        "index.html"
       ],
       "evidence": [
         {
@@ -1094,7 +1161,7 @@
     },
     {
       "id": "ghostfolio-agent-limits",
-      "wording": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
+      "wording": "A separate application check accepted a $180 share price as the total of a $30,000 account.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
@@ -1118,10 +1185,13 @@
     },
     {
       "id": "nlwebagent-headline",
-      "wording": "176 browser-free tests passed in the November 18 review; CI at the reviewed revision also passes browser fixtures and retries.",
+      "wording": "In the November 2026 review, 176 tests passed without a browser.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": ["for/ai-evaluation/index.html", "for/software/index.html"],
+      "surfaces": [
+        "for/ai-evaluation/index.html",
+        "for/software/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1151,10 +1221,12 @@
     },
     {
       "id": "nlwebagent-description",
-      "wording": "I built a natural-language browser-testing tool that records executed actions and produces Playwright tests. Explicit page assertions determine whether a task passes, and the CLI preserves failure status, execution artifacts and cleanup. Recent work adds regression coverage for navigation, authentication postconditions, model responses and replay.",
+      "wording": "NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["for/ai-evaluation/index.html", "for/software/index.html"],
+      "surfaces": [
+        "case-studies/nlwebagent.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1171,10 +1243,13 @@
     },
     {
       "id": "nlwebagent-limits",
-      "wording": "Alpha tool. Deterministic tests do not establish model success rates across arbitrary websites. Generated action replays still need explicit outcome assertions.",
+      "wording": "The separate Chromium example uses a scripted provider.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["for/ai-evaluation/index.html", "for/software/index.html"],
+      "surfaces": [
+        "for/ai-evaluation/index.html",
+        "for/software/index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1191,150 +1266,190 @@
     },
     {
       "id": "career-experience-current-0",
-      "wording": "Supported drilling oversight for 25+ wells and borings and delivered groundwater, geospatial and hydrogeologic analyses for 6+ technical reports.",
+      "wording": "I helped oversee drilling for at least 25 monitoring wells and borings. I used the field data to map groundwater flow for client reports.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-experience-current-1",
-      "wording": "Authored 50+ benchmark tasks for Terminal Bench and Reasoning Bench and identified 100+ reasoning, validation and reproducibility defects. I build reference solutions, rubrics and deterministic checks across coding, physics, mathematics and geoscience.",
+      "wording": "I’ve written at least 50 benchmark tasks across coding, mathematics, physics and geoscience. I also review tasks on the Sequoia project.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-experience-current-2",
-      "wording": "Built and shipped 10+ features and REST API integrations across internal products and three client projects. My work includes input validation, structured error handling, accessible interfaces, tests and integration documentation.",
+      "wording": "I built time-entry, supervisor approval and reporting features for nonprofit staff.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/software/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-experience-current-3",
-      "wording": "Built Python/Jupyter workflows for 3D seismic data from Axial Seamount, covering data cleaning, quality control, visualization and interpretation.",
+      "wording": "I processed 3D seismic data in Python to study magma storage beneath Axial Seamount.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
-        "index.html",
-        "for/ai-evaluation/index.html",
-        "for/geoscience/index.html",
-        "for/software/index.html"
+        "index.html"
       ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
           "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
+          "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-experience-current-4",
-      "wording": "Completed a 10-week program of end-to-end product sprints, building applications with Python, TypeScript, React, FastAPI, model APIs and Docker.",
+      "wording": "In a 10-week accelerator, I built and demonstrated applications in weekly sprints. One was Socrates, a tutor that asks follow-up questions about a student’s reasoning.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
-        "index.html",
-        "for/ai-evaluation/index.html",
-        "for/software/index.html"
+        "index.html"
       ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
           "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
+          "kind": "repository_reported"
+        },
+        {
+          "path": "content/source-snapshots/socrates-readme.txt",
+          "sha256": "9015d94471c1a8fa645e35898b0a8faf60402749a9a5f532e7cca1ead4655bbb",
+          "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-experience-current-5",
-      "wording": "I explain quantitative ideas, diagnose misunderstandings and turn complex procedures into actionable feedback. Teaching supports technical training, troubleshooting and clear communication.",
+      "wording": "I tutored students in mathematics, physics and ACT/SAT preparation.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/software/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
           "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "kind": "repository_reported"
+        },
+        {
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
       "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
       "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "career-education-current",
-      "wording": "PhD, Geological Sciences (Marine Geophysics), University of Texas at Austin; M.S., Geological Sciences, East Carolina University; B.S., Geology, Gustavus Adolphus College.",
+      "wording": "Doctoral studies in marine geophysics at UT Austin. M.S. in Geological Sciences, East Carolina University. B.A. in Geology, Gustavus Adolphus College.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
-          "path": "assets/evidence/portfolio-career-2026-11-18.json",
-          "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
-      "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
-      "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "scope": "Education and credentials as listed on the owner’s general résumé.",
+      "qualification": "Doctoral studies at UT Austin. Awarded degrees listed are the M.S. and B.A.",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
@@ -1343,27 +1458,31 @@
       "wording": "Certificate in Environmental Geology and Hydrogeology, East Carolina University. IBM Full Stack Software Developer Professional Certificate.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["index.html", "for/geoscience/index.html"],
+      "surfaces": [
+        "index.html"
+      ],
       "evidence": [
         {
-          "path": "assets/evidence/portfolio-career-2026-11-18.json",
-          "sha256": "5497dd5a5d84d99e2e6580ddf994a72d45a6273c60baa0180676bf0fbabac230",
+          "path": "assets/resume.pdf",
+          "sha256": "eefeb97c9c5c5928c7fded840ed449c67c155d7fbf1e0a869473db2b4f62ef0f",
           "kind": "repository_reported"
         }
       ],
       "source_revision": null,
-      "scope": "Owner-supplied resume facts and portfolio copy. No independent credential verification. Original resume source is archived in content/resume-before-2026-11-18.pdf.",
-      "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "scope": "Education and credentials as listed on the owner’s general résumé.",
+      "qualification": "Doctoral studies at UT Austin. Awarded degrees listed are the M.S. and B.A.",
+      "verification_date": "2026-12-08",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "nlwebagent-fixture-observed",
-      "wording": "Actual local fixture: one pass, one failed outcome",
+      "wording": "Two versions of the same search page",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": ["case-studies/nlwebagent.html"],
+      "surfaces": [
+        "case-studies/nlwebagent.html"
+      ],
       "evidence": [
         {
           "path": "assets/evidence/nlwebagent-fixture-2026-11-18.json",

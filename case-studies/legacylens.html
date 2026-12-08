@@ -3,22 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LegacyLens / Quasar | Tanner Eischen</title>
-    <meta
-      name="description"
-      content="Index immutable Fortran source, recover continued declarations, and return source-checked excerpts with honest retrieval limits."
-    />
+    <title>LegacyLens | Tanner Eischen</title>
+    <meta name="description" content="A Fortran routine declaration can span several lines. I built LegacyLens to return the original file and line numbers, then checked its citations against a pinned copy of the USGS code." />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/legacylens.html"
     />
-    <meta property="og:title" content="LegacyLens / Quasar | Tanner Eischen" />
-    <meta
-      property="og:description"
-      content="Index immutable Fortran source, recover continued declarations, and return source-checked excerpts with honest retrieval limits."
-    />
+    <meta property="og:title" content="LegacyLens | Tanner Eischen" />
+    <meta property="og:description" content="A Fortran routine declaration can span several lines. I built LegacyLens to return the original file and line numbers, then checked its citations against a pinned copy of the USGS code." />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -30,8 +24,8 @@
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a>
       <a href="/for/geoscience/">Geoscience</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a>
-      <a href="/for/software/">Software &amp; support</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a>
+      <a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
@@ -39,20 +33,9 @@
         <a href="../index.html">Home</a> /
         <span aria-current="page">LegacyLens / Quasar</span>
       </nav>
-      <header class="case-head">
-        <p class="eyebrow">03 / Scientific retrieval</p>
-        <h1>Keep source navigation tied to exact code.</h1>
-        <p class="case-intro">
-          Index immutable Fortran source, recover continued declarations, and
-          return source-checked excerpts with honest retrieval limits.
-        </p>
-        <p class="case-project">
-          LegacyLens / Quasar · Historical local evidence; source reconciliation
-          pending
-        </p>
-      </header>
-      <section>
-        <h2>Current source-access boundary</h2>
+      <header class="case-head"><h1>LegacyLens</h1><p class="case-intro">A Fortran routine declaration can span several lines. I built LegacyLens to return the original file and line numbers, then checked its citations against a pinned copy of the USGS code.</p></header>
+<section>
+        <h2>Which version the results describe</h2>
         <p>
           Last review: November 18, 2026. The private main revision
           <code>bd474693</code> remains unchanged. Its README advertises
@@ -84,13 +67,13 @@
         </div>
       </dl>
       <section>
-        <h2>The problem</h2>
+        <h2>Declarations split across lines</h2>
         <p>
           The advertised ingest/query/evaluation commands were TODOs. Citation
           validation accepted broad spans and ambiguous basenames, while the
           parser missed continued routine declarations.
         </p>
-        <h2>My contribution</h2>
+        <h2>Indexing and checking source citations</h2>
         <p>
           I connected ingestion, real local embeddings, pgvector retrieval,
           source validation, CLI/API workflows and versioned evaluation. A
@@ -99,14 +82,14 @@
         </p>
       </section>
       <section>
-        <h2>How it works</h2>
+        <h2>From pinned source to a citation</h2>
         <ol class="case-flow">
           <li>Pinned Git snapshot</li>
           <li>Source-aligned chunks + BGE vectors</li>
           <li>Symbol/file navigation + vector search</li>
           <li>Exact citations or abstention</li>
         </ol>
-        <h3>Decisions that shaped the release</h3>
+        <h3>Symbol lookup and vector search</h3>
         <ul>
           <li>
             The corpus, model artifacts and chunker each have an identity.
@@ -123,7 +106,7 @@
         </ul>
       </section>
       <section>
-        <h2>Recorded historical results</h2>
+        <h2>Results on the 28-file index</h2>
         <p>
           Both strategies were measured on the same 28-file, 4,597-vector index.
           The ten answerable development questions have representative,
@@ -171,8 +154,8 @@
         </section>
       </section>
       <section>
-        <h2>A failure worth inspecting</h2>
-        <h3>A three-line declaration needs three physical source lines.</h3>
+        <h2>A missed declaration</h2>
+        <h3>Lines 9744 to 9746</h3>
         <p>
           The query returns the actual declaration and leading documentation.
           Out-of-range spans, conflicting text and ambiguous basenames are
@@ -217,7 +200,7 @@
         </p>
       </section>
       <section>
-        <h2>Limits and next questions</h2>
+        <h2>Limits of the retrieval evaluation</h2>
         <ul>
           <li>
             Exact-span judgments are representative, not exhaustive; zero
@@ -234,7 +217,7 @@
         </ul>
       </section>
       <section class="case-download">
-        <h2>Inspect the evidence</h2>
+        <h2>Download the evaluation results</h2>
         <p>
           <a href="../assets/evidence/legacylens.json" download
             >Download sanitized evidence (JSON)</a

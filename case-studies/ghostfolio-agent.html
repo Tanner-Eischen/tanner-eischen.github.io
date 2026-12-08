@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ghostfolio Agent | Tanner Eischen</title>
-    <meta
-      name="description"
-      content="Typed portfolio integrations, controlled outcome studies and an openly documented production numerical field-binding failure."
-    />
+    <meta name="description" content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case." />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
@@ -15,10 +12,7 @@
       href="https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
     />
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
-    <meta
-      property="og:description"
-      content="Typed portfolio integrations, controlled outcome studies and an openly documented production numerical field-binding failure."
-    />
+    <meta property="og:description" content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case." />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -30,47 +24,23 @@
     <nav class="case-nav" aria-label="Project navigation">
       <a href="/">Home</a><a href="/#work">Selected projects</a
       ><a href="/for/geoscience/">Geoscience</a
-      ><a href="/for/ai-evaluation/">AI evaluation &amp; QA</a
-      ><a href="/for/software/">Software &amp; support</a
+      ><a href="/for/ai-evaluation/">AI evaluation</a
+      ><a href="/for/software/">Software</a
       ><a href="/assets/resume.pdf">Résumé</a><a href="/#contact">Contact</a>
     </nav>
     <main tabindex="-1" id="main" class="case-shell">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">Ghostfolio Agent</span>
       </nav>
-      <header class="case-head">
-        <p class="eyebrow">Applied software / outcome evaluation</p>
-        <h1>Ghostfolio Agent: inspect the answer and its evidence.</h1>
-        <p class="case-intro">
-          I developed a portfolio-analysis assistant with typed tools, owner
-          authentication and reproducible evaluations. Equal benchmark scores
-          and a remaining production checker defect make the evidence boundary
-          concrete.
-        </p>
-      </header>
-      <p class="case-project">
-        Ghostfolio Agent · Single-owner application and controlled outcome
-        evaluation
-      </p>
-      <p class="case-note">
-        Last project review: November 18, 2026, at
-        <code>3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23</code>. The review
-        recorded the checks below; no new live model experiment is claimed by
-        this portfolio update. The published experiment identifies its own
-        source files and a dirty tree based on the previous commit.
-      </p>
-      <figure class="case-figure">
+      <header class="case-head"><h1>Ghostfolio Agent</h1><p class="case-intro">I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case.</p></header>
+<figure class="case-figure">
         <img
           src="../assets/images/portfolio-ghostfolio-study.svg"
           width="1200"
           height="620"
           alt="Both prompts pass 32 of 32 controlled trials; unsupported 999-dollar total rejects, but the incorrect 180-dollar portfolio total still passes the production checker"
         />
-        <figcaption>
-          Equal final prompt scores and a production failure coexist. The
-          benchmark grader and the production numerical checker are separate
-          paths.
-        </figcaption>
+        <figcaption>Each prompt passed 32 trials. The application’s checker also accepted a share price in the account-total field.</figcaption>
       </figure>
       <dl class="case-metrics">
         <div>
@@ -87,15 +57,9 @@
         </div>
       </dl>
       <section>
-        <h2>The problem</h2>
-        <p>
-          A portfolio assistant must connect a financial answer to the correct
-          metric, account and currency. Finding the same number somewhere in a
-          tool response is insufficient: a share price can be mistaken for the
-          total portfolio value. A passing benchmark also cannot certify a
-          production path it does not exercise.
-        </p>
-        <h2>My contribution</h2>
+        <h2>Checking which number answers the question</h2>
+        <p>A tool response can contain the account balance, the price of a share and amounts in different currencies. Checking an answer requires knowing which field supplied the number.</p>
+        <h2>The application and its test harness</h2>
         <p>
           I developed seven typed portfolio tools, a FastAPI service and React
           interface, then added owner authentication, persistent verification
@@ -105,7 +69,7 @@
         </p>
       </section>
       <section>
-        <h2>One concrete workflow</h2>
+        <h2>Tracing a portfolio total</h2>
         <ol class="case-flow">
           <li>Ask for a portfolio total using synthetic account data.</li>
           <li>
@@ -123,14 +87,10 @@
             Compare application behavior with the independent benchmark outcome.
           </li>
         </ol>
-        <p>
-          Authentication and persisted settings improve application handling.
-          They do not resolve the production checker's remaining field-binding
-          defect or establish multi-user deployment readiness.
-        </p>
+        
       </section>
       <section>
-        <h2>Measured outcomes, with separate denominators</h2>
+        <h2>Prompt comparison and checker tests</h2>
         <section
           class="case-table"
           aria-label="Ghostfolio outcome measurements"
@@ -199,7 +159,7 @@
         </p>
       </section>
       <section>
-        <h2>A failure worth inspecting: the wrong financial field</h2>
+        <h2>How a share price passed as an account total</h2>
         <p>
           With <code>total_value=30000</code> and <code>stock_price=180</code>,
           the current checker still accepts “portfolio total $180” at heuristic
@@ -257,7 +217,7 @@
         </p>
       </section>
       <section>
-        <h2>Source identity and reproducibility</h2>
+        <h2>Reproducing the published comparison</h2>
         <p>
           Published reports bind 76 source files, data/settings and per-trial
           records. The review found 28 hashes matching current bytes and 48
@@ -275,7 +235,7 @@
         </p>
       </section>
       <section>
-        <h2>Limits and next steps</h2>
+        <h2>Deployment and test coverage</h2>
         <ul>
           <li>
             Single owner and single worker; no public multi-user service is
@@ -327,34 +287,25 @@
             >Inspect failure propagation</a
           >
         </p>
-        <p class="case-note">
-          The older November 5 control receipt is not used as proof that the
-          reviewed production checker rejects wrong-field totals. Published
-          controlled outcomes and current application behavior retain separate
-          evidence boundaries.
-        </p>
+        
       </section>
       <section class="case-download">
-        <h2>Dated review summary</h2>
+        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"><code>3afbf8cf9</code></a>. The prompt experiment used a working tree based on the preceding commit. The report lists hashes for the files it used.</p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >Review summary SHA256</a
+            >SHA-256 checksum</a
           >
         </p>
-        <p class="case-note">
-          This summary records findings from the supplied repository review. New
-          portfolio checks and the NLWebAgent fixture replay are separate
-          evidence.
-        </p>
+        
       </section>
     </main>
     <footer class="case-footer">
       <a href="/#work">Return to selected projects</a>
-      <p>Tanner Eischen · Scientific software and AI evaluation</p>
+      <p>Tanner Eischen</p>
     </footer>
   </body>
 </html>
