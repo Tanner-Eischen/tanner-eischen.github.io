@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Parametric Modeller | Tanner Eischen</title>
-    <meta name="description" content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20." />
+    <meta
+      name="description"
+      content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
@@ -12,7 +15,10 @@
       href="https://tanner-eischen.github.io/case-studies/parametric-modeller.html"
     />
     <meta property="og:title" content="Parametric Modeller | Tanner Eischen" />
-    <meta property="og:description" content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20." />
+    <meta
+      property="og:description"
+      content="I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,15 +39,26 @@
         <a href="../index.html">Home</a> /
         <span aria-current="page">Parametric Modeller</span>
       </nav>
-      <header class="case-head"><h1>Parametric Modeller</h1><p class="case-intro">I built a woodworking editor so a change in board length would carry through to the cut list and shop drawings. In this four-board frame, moving from 18-inch boards to 20-inch boards changes the outer dimensions from 24 by 18 inches to 26 by 20.</p></header>
-<figure class="case-figure">
+      <header class="case-head">
+        <h1>Parametric Modeller</h1>
+        <p class="case-intro">
+          I built a woodworking editor so a change in board length would carry
+          through to the cut list and shop drawings. In this four-board frame,
+          moving from 18-inch boards to 20-inch boards changes the outer
+          dimensions from 24 by 18 inches to 26 by 20.
+        </p>
+      </header>
+      <figure class="case-figure">
         <img
           src="../assets/images/case-parametric-modeller-frame.svg"
           width="1623"
           height="570"
           alt="Actual default 18-inch source-board frame drawing with outer dimensions of 24 by 18 inches"
         />
-        <figcaption>Shop drawing for the original four-board frame. Dimensions are in inches.</figcaption>
+        <figcaption>
+          Shop drawing for the original four-board frame. Dimensions are in
+          inches.
+        </figcaption>
       </figure>
       <dl class="case-metrics">
         <div>
@@ -91,12 +108,7 @@
           material; assembly updates are transactional and unsupported commands
           are disabled explicitly.
         </p>
-        <p>
-          STL, STEP and 3MF exports validate visible solids, block active
-          previews, convert units to millimeters and reject invalid shells. STEP
-          uses faceted AP203 for planar boundaries; this does not implement
-          general curved-surface CAD.
-        </p>
+        <p>STL, STEP and 3MF exports convert dimensions to millimeters and check the visible solids for invalid shells. An active preview blocks export. The STEP writer uses faceted AP203 for planar faces.</p>
       </section>
       <section>
         <h2>Resizing a four-board frame</h2>
@@ -282,12 +294,7 @@
           Named views, orbit, fit and reset were checked at desktop widths;
           mobile and unrelated CAD tools remain unverified.
         </p>
-        <p>
-          The edit helper updates both source length and instance placements.
-          That explicit operation is the scope of this example; it does not
-          establish automatic propagation through arbitrary assembly
-          constraints.
-        </p>
+        <p>The frame edit updates both the board length and the placement of its four instances. Other assembly constraints require their own update rules.</p>
       </section>
       <section class="case-download">
         <h2>Download the cut lists and drawings</h2>
@@ -433,7 +440,14 @@
         </p>
       </section>
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa"><code>fb295a6da</code></a>. The archived browser walkthrough ran on November 6.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/ParametricModeller/tree/fb295a6da2b23a182c55d5ea3964e4af01f08cfa"
+            ><code>fb295a6da</code></a
+          >. The archived browser walkthrough ran on November 6.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -443,7 +457,6 @@
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">

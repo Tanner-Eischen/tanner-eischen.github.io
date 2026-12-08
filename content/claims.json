@@ -5,9 +5,7 @@
       "id": "doctorate-awarded",
       "wording": "I earned a PhD in Geophysics from the University of Texas at Austin,",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -27,9 +25,7 @@
       "id": "tasks-count",
       "wording": "more than 50 tasks",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -49,9 +45,7 @@
       "id": "review-defects-count",
       "wording": "more than 100 reasoning, validation, and reproducibility defects.",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -71,9 +65,7 @@
       "id": "seismic-volume",
       "wording": "terabyte-scale 3D seismic data",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -93,9 +85,7 @@
       "id": "tutoring-count",
       "wording": "more than 20 students",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -115,9 +105,7 @@
       "id": "act-outcome",
       "wording": "Their average ACT score increased by five points.",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -137,9 +125,7 @@
       "id": "wells-count",
       "wording": "more than 25 wells and borings",
       "state": "held",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "content/resume-before-2026-11-18.pdf",
@@ -479,9 +465,7 @@
       "id": "harborforge-historical-calibration",
       "wording": "24 calibration trials across four free models: 14 passes and 10 token/output-limit stops, all at $0.",
       "claim_type": "quantitative",
-      "surfaces": [
-        "case-studies/harborforge.html"
-      ],
+      "surfaces": ["case-studies/harborforge.html"],
       "evidence": [
         {
           "path": "assets/evidence/harborforge-case-study-summary.json",
@@ -548,10 +532,7 @@
       "wording": "Four models ran 24 trials across three task templates. Fourteen passed.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/ai-evaluation/index.html"
-      ],
+      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -628,9 +609,7 @@
       "wording": "I built HarborForge to grade the program a coding agent leaves behind after a terminal task.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -650,10 +629,7 @@
       "wording": "The other ten reached a token or output limit before finishing.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/ai-evaluation/index.html"
-      ],
+      "surfaces": ["index.html", "for/ai-evaluation/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -705,7 +681,7 @@
         },
         {
           "name": "relative cost tolerance",
-          "value": 1e-06,
+          "value": 1e-6,
           "unit": "relative tolerance",
           "dataset_scenario": "Archived CTX terrain graph",
           "denominator": "Independent Dijkstra cost",
@@ -721,9 +697,7 @@
       "wording": "Pick two points on Mars and compare routes across the terrain. I built the map, routing service and 3D view.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -767,10 +741,7 @@
       "wording": "Changing a frame board from 18 to 20 inches updates all four boards and their drawings.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/software/index.html"
-      ],
+      "surfaces": ["index.html", "for/software/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -825,9 +796,7 @@
       "wording": "I built a woodworking editor that keeps a cut list and shop drawings in sync with a model.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -847,10 +816,7 @@
       "wording": "Both sizes have downloadable cut lists.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/software/index.html"
-      ],
+      "surfaces": ["index.html", "for/software/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -870,10 +836,7 @@
       "wording": "Across 120 synthetic strategy trials, guided steering averaged 85.83% of the path in the target zone. The offset plan averaged 39.29%.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/geoscience/index.html"
-      ],
+      "surfaces": ["index.html", "for/geoscience/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -955,9 +918,7 @@
       "wording": "I built a simulator to test how a well path changes as new geological observations come in.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -977,10 +938,7 @@
       "wording": "The lowest guided result was 37.31%.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html",
-        "for/geoscience/index.html"
-      ],
+      "surfaces": ["index.html", "for/geoscience/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1048,9 +1006,7 @@
       "wording": "I compared three models that outline buildings in aerial photographs.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1091,7 +1047,7 @@
     },
     {
       "id": "ghostfolio-agent-headline",
-      "wording": "Both prompts passed all 32 scored trials apiece across 20 synthetic scenarios.",
+      "wording": "Each prompt passed 32 of 32 trials across 20 synthetic scenarios.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -1142,9 +1098,7 @@
       "wording": "I built an assistant that answers questions about a single investment portfolio.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1188,10 +1142,7 @@
       "wording": "In the November 2026 review, 176 tests passed without a browser.",
       "claim_type": "quantitative",
       "state": "rendered",
-      "surfaces": [
-        "for/ai-evaluation/index.html",
-        "for/software/index.html"
-      ],
+      "surfaces": ["for/ai-evaluation/index.html", "for/software/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1224,9 +1175,7 @@
       "wording": "NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "case-studies/nlwebagent.html"
-      ],
+      "surfaces": ["case-studies/nlwebagent.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1246,10 +1195,7 @@
       "wording": "The separate Chromium example uses a scripted provider.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "for/ai-evaluation/index.html",
-        "for/software/index.html"
-      ],
+      "surfaces": ["for/ai-evaluation/index.html", "for/software/index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-review-2026-11-18.json",
@@ -1269,9 +1215,7 @@
       "wording": "I helped oversee drilling for at least 25 monitoring wells and borings. I used the field data to map groundwater flow for client reports.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1296,9 +1240,7 @@
       "wording": "I’ve written at least 50 benchmark tasks across coding, mathematics, physics and geoscience. I also review tasks on the Sequoia project.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1323,9 +1265,7 @@
       "wording": "I built time-entry, supervisor approval and reporting features for nonprofit staff.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1350,9 +1290,7 @@
       "wording": "I processed 3D seismic data in Python to study magma storage beneath Axial Seamount.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1377,9 +1315,7 @@
       "wording": "In a 10-week accelerator, I built and demonstrated applications in weekly sprints. One was Socrates, a tutor that asks follow-up questions about a student’s reasoning.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1409,9 +1345,7 @@
       "wording": "I tutored students in mathematics, physics and ACT/SAT preparation.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/evidence/portfolio-career-2026-11-18.json",
@@ -1436,9 +1370,7 @@
       "wording": "Doctoral studies in marine geophysics at UT Austin. M.S. in Geological Sciences, East Carolina University. B.A. in Geology, Gustavus Adolphus College.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/resume.pdf",
@@ -1458,9 +1390,7 @@
       "wording": "Certificate in Environmental Geology and Hydrogeology, East Carolina University. IBM Full Stack Software Developer Professional Certificate.",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "index.html"
-      ],
+      "surfaces": ["index.html"],
       "evidence": [
         {
           "path": "assets/resume.pdf",
@@ -1480,9 +1410,7 @@
       "wording": "Two versions of the same search page",
       "claim_type": "qualitative",
       "state": "rendered",
-      "surfaces": [
-        "case-studies/nlwebagent.html"
-      ],
+      "surfaces": ["case-studies/nlwebagent.html"],
       "evidence": [
         {
           "path": "assets/evidence/nlwebagent-fixture-2026-11-18.json",

@@ -4,15 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MarsGIS route planning | Tanner Eischen</title>
-    <meta name="description" content="In the Jezero crater example, the shortest route crosses terrain that makes it more expensive to traverse. I built MarsGIS to compare paths on an elevation map and export their coordinates for use in another GIS." />
+    <meta
+      name="description"
+      content="In the Jezero crater example, the shortest route crosses terrain that makes it more expensive to traverse. I built MarsGIS to compare paths on an elevation map and export their coordinates for use in another GIS."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/marshab.html"
     />
-    <meta property="og:title" content="MarsGIS route planning | Tanner Eischen" />
-    <meta property="og:description" content="In the Jezero crater example, the shortest route crosses terrain that makes it more expensive to traverse. I built MarsGIS to compare paths on an elevation map and export their coordinates for use in another GIS." />
+    <meta
+      property="og:title"
+      content="MarsGIS route planning | Tanner Eischen"
+    />
+    <meta
+      property="og:description"
+      content="In the Jezero crater example, the shortest route crosses terrain that makes it more expensive to traverse. I built MarsGIS to compare paths on an elevation map and export their coordinates for use in another GIS."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,8 +42,16 @@
         <a href="/">Home</a> /
         <span aria-current="page">MarsHab / MarsGIS</span>
       </nav>
-      <header class="case-head"><h1>MarsGIS route planning</h1><p class="case-intro">In the Jezero crater example, the shortest route crosses terrain that makes it more expensive to traverse. I built MarsGIS to compare paths on an elevation map and export their coordinates for use in another GIS.</p></header>
-<dl class="case-metrics">
+      <header class="case-head">
+        <h1>MarsGIS route planning</h1>
+        <p class="case-intro">
+          In the Jezero crater example, the shortest route crosses terrain that
+          makes it more expensive to traverse. I built MarsGIS to compare paths
+          on an elevation map and export their coordinates for use in another
+          GIS.
+        </p>
+      </header>
+      <dl class="case-metrics">
         <div>
           <dt>independently checked routes</dt>
           <dd>3</dd>
@@ -56,7 +73,11 @@
           height="700"
           loading="lazy"
         />
-        <figcaption>Jezero terrain, slope and three candidate routes. The elevation grid comes from NASA’s Mars Reconnaissance Orbiter Context Camera stereo data, distributed by USGS.</figcaption>
+        <figcaption>
+          Jezero terrain, slope and three candidate routes. The elevation grid
+          comes from NASA’s Mars Reconnaissance Orbiter Context Camera stereo
+          data, distributed by USGS.
+        </figcaption>
       </figure>
       <section>
         <h2>Building a terrain grid from Mars elevation data</h2>
@@ -67,14 +88,7 @@
           Mars elevation data into terrain maps, constrained routes, interactive
           3D views and downloadable outputs.
         </p>
-        <p>
-          I connected checksum-pinned elevation sources, planetary coordinate
-          transforms, source-specific radii and vertical references, common
-          validity masks, bounded terrain processing and asynchronous routing to
-          a React/FastAPI application. Analytical fixtures, independent
-          route-cost comparisons and provenance manifests make correctness
-          decisions inspectable.
-        </p>
+        <p>I used the radius, coordinate system and elevation reference specified by each source grid. The Python service computes slope and route costs on valid cells. The React map displays the result, and the export records the inputs and cost settings.</p>
       </section>
       <section>
         <h2>How to compare and export routes</h2>
@@ -164,14 +178,7 @@
       </section>
       <section>
         <h2>How missing elevation affects a route</h2>
-        <p>
-          A shorter route can cost more under a declared terrain penalty. For
-          candidate 1, the terrain-aware route costs 27,898.5 m-equivalent,
-          compared with 33,654.3 for the distance-only route. The tradeoff can
-          be inspected against the exact cost model; it is not an energy or
-          rover-mobility prediction. Barrier and no-path controls test
-          fail-closed behavior.
-        </p>
+        <p>For candidate 1, the terrain-aware route cost 27,898.5 equivalent meters. Scoring the shortest route under the same terrain penalties gave 33,654.3. These are units of modeled travel cost. The barrier tests check that the solver reports an unreachable destination when all paths are blocked.</p>
         <p>
           Missing cells are excluded through a shared validity mask rather than
           quietly becoming neutral terrain. Coordinate and unit contracts travel
@@ -327,7 +334,14 @@
         </ul>
       </section>
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/MarsGIS/tree/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0"><code>833b6f802</code></a>. The archived routes identify the terrain grid used for scoring.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/MarsGIS/tree/833b6f8024e6a02ff7cedfc7ece442a26e5d8cf0"
+            ><code>833b6f802</code></a
+          >. The archived routes identify the terrain grid used for scoring.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -337,7 +351,6 @@
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">

@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ghostfolio Agent | Tanner Eischen</title>
-    <meta name="description" content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case." />
+    <meta
+      name="description"
+      content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
@@ -12,7 +15,10 @@
       href="https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
     />
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
-    <meta property="og:description" content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case." />
+    <meta
+      property="og:description"
+      content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -32,15 +38,26 @@
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">Ghostfolio Agent</span>
       </nav>
-      <header class="case-head"><h1>Ghostfolio Agent</h1><p class="case-intro">I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case.</p></header>
-<figure class="case-figure">
+      <header class="case-head">
+        <h1>Ghostfolio Agent</h1>
+        <p class="case-intro">
+          I built an assistant for questions about investment accounts. In one
+          synthetic account, the application accepted a $180 share price as the
+          total of a $30,000 portfolio. Both prompts had passed every scored
+          benchmark case.
+        </p>
+      </header>
+      <figure class="case-figure">
         <img
           src="../assets/images/portfolio-ghostfolio-study.svg"
           width="1200"
           height="620"
           alt="Both prompts pass 32 of 32 controlled trials; unsupported 999-dollar total rejects, but the incorrect 180-dollar portfolio total still passes the production checker"
         />
-        <figcaption>Each prompt passed 32 trials. The application’s checker also accepted a share price in the account-total field.</figcaption>
+        <figcaption>
+          Each prompt passed 32 trials. The application’s checker also accepted
+          a share price in the account-total field.
+        </figcaption>
       </figure>
       <dl class="case-metrics">
         <div>
@@ -58,7 +75,11 @@
       </dl>
       <section>
         <h2>Checking which number answers the question</h2>
-        <p>A tool response can contain the account balance, the price of a share and amounts in different currencies. Checking an answer requires knowing which field supplied the number.</p>
+        <p>
+          A tool response can contain the account balance, the price of a share
+          and amounts in different currencies. Checking an answer requires
+          knowing which field supplied the number.
+        </p>
         <h2>The application and its test harness</h2>
         <p>
           I developed seven typed portfolio tools, a FastAPI service and React
@@ -87,7 +108,6 @@
             Compare application behavior with the independent benchmark outcome.
           </li>
         </ol>
-        
       </section>
       <section>
         <h2>Prompt comparison and checker tests</h2>
@@ -149,14 +169,7 @@
             </tbody>
           </table>
         </section>
-        <p>
-          Across the 64 final model trials, both prompts passed every scored
-          case. No accuracy advantage was demonstrated. The 185 accepted
-          completions are not 185 independent trials. Both prompts use the same
-          model and repaired harness, so this comparison does not isolate every
-          code change. Controlled-adapter results do not establish FastAPI/React
-          acceptance.
-        </p>
+        <p>Each prompt passed 32 of 32 trials on the same model and repaired harness. The 185 accepted completions include intermediate calls within those runs. The comparison found no accuracy advantage for either prompt.</p>
       </section>
       <section>
         <h2>How a share price passed as an account total</h2>
@@ -202,19 +215,8 @@
             </tbody>
           </table>
         </section>
-        <p>
-          The production checker flattens numerical values into a set.
-          Membership does not identify metric, account or currency. The stricter
-          benchmark grader does not repair this code path. The earlier portfolio
-          claim and visual saying the wrong-field answer was rejected have been
-          superseded.
-        </p>
-        <p>
-          The proposed repair is to bind each claim to typed evidence
-          identities, reject wrong-field/account/currency matches, accept the
-          same $180 when correctly described as share price, and verify that
-          failures reach API/UI metadata. That repair remains open.
-        </p>
+        <p>The application collects all numbers from a tool response into a set. Once it discards the field names, $180 matches whether the answer calls it a share price or an account total. The benchmark uses a separate grader.</p>
+        <p>A repair would keep the field name, account and currency with each value. The regression test should accept $180 as the share price, reject it as the account total, and carry the failure through to the API response and the interface.</p>
       </section>
       <section>
         <h2>Reproducing the published comparison</h2>
@@ -287,10 +289,17 @@
             >Inspect failure propagation</a
           >
         </p>
-        
       </section>
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"><code>3afbf8cf9</code></a>. The prompt experiment used a working tree based on the preceding commit. The report lists hashes for the files it used.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"
+            ><code>3afbf8cf9</code></a
+          >. The prompt experiment used a working tree based on the preceding
+          commit. The report lists hashes for the files it used.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -300,7 +309,6 @@
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">

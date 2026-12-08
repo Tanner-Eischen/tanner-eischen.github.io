@@ -4,15 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Building footprints in aerial imagery | Tanner Eischen</title>
-    <meta name="description" content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed." />
+    <meta
+      name="description"
+      content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/roof-segmentation.html"
     />
-    <meta property="og:title" content="Building footprints in aerial imagery | Tanner Eischen" />
-    <meta property="og:description" content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed." />
+    <meta
+      property="og:title"
+      content="Building footprints in aerial imagery | Tanner Eischen"
+    />
+    <meta
+      property="og:description"
+      content="U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,8 +42,15 @@
         <a href="/">Home</a> /
         <span aria-current="page">Building Segmentation</span>
       </nav>
-      <header class="case-head"><h1>Building footprints in aerial imagery</h1><p class="case-intro">U-Net++ led on validation images and fell behind U-Net on a previously used test set. I split the images by whether they contained a building to find out where the models disagreed.</p></header>
-<dl class="case-metrics">
+      <header class="case-head">
+        <h1>Building footprints in aerial imagery</h1>
+        <p class="case-intro">
+          U-Net++ led on validation images and fell behind U-Net on a previously
+          used test set. I split the images by whether they contained a building
+          to find out where the models disagreed.
+        </p>
+      </header>
+      <dl class="case-metrics">
         <div>
           <dt>architectures</dt>
           <dd>3</dd>
@@ -56,7 +72,10 @@
           height="620"
           loading="lazy"
         />
-        <figcaption>U-Net produced 82,495 false-positive pixels on the empty tiles. U-Net++ produced 977,484 on the same images.</figcaption>
+        <figcaption>
+          U-Net produced 82,495 false-positive pixels on the empty tiles.
+          U-Net++ produced 977,484 on the same images.
+        </figcaption>
       </figure>
       <section>
         <h2>Training and serving the models</h2>
@@ -67,14 +86,7 @@
           aerial images, keeping checkpoint selection, evaluation data and
           external-city results traceable.
         </p>
-        <p>
-          I connected frozen checkpoints to CPU inference, bounded local-image
-          uploads, explicit readiness and failure states, and inspectable
-          outputs. The scientific workflow includes recoverable training, a
-          simple RGB comparator, architecture comparisons and per-image
-          confusion tables. It makes failed transfer and background errors
-          visible alongside favorable scores.
-        </p>
+        <p>I served the saved models on a CPU and kept the confusion counts for each image. That let me trace changes in an aggregate score to particular tiles and examine predictions outside the training region.</p>
       </section>
       <section>
         <h2>Training and selection protocol</h2>
@@ -134,14 +146,7 @@
             </tbody>
           </table>
         </section>
-        <p>
-          The 685 empty masks contain 179,568,640 pixels. U-Net++ does better on
-          building-containing tiles but produces enough background false
-          positives to reverse the overall ranking. The selected
-          agricultural-looking error tiles are post-hoc extremes; their
-          appearance does not establish texture bias as a cause. A
-          background-selection training experiment is specified but has not run.
-        </p>
+        <p>The 685 empty tiles contain 179,568,640 background pixels. U-Net++ did better on images containing buildings, but its errors on the empty tiles reversed the overall ranking. I selected the agricultural-looking examples after seeing their errors. Whether texture caused those errors remains an open question.</p>
       </section>
       <section>
         <h2>A missing-data mask inflated the mapped area</h2>
@@ -171,13 +176,7 @@
           architecture-packet and seven texture-packet hashes matched. Training
           and checkpoint inference were not rerun.
         </p>
-        <p>
-          The compact public packets do not contain all trained weights or
-          source imagery, and the earlier CPU driver remains absent from the
-          reviewed source. A one-command CPU packet replay is still a useful
-          next step. Passing arithmetic checks validates the published counts;
-          it does not establish new model generalization.
-        </p>
+        <p>The packets include the counts needed to recalculate the scores. Repeating inference also requires the trained weights, source imagery and the CPU driver used in the earlier run.</p>
       </section>
       <section>
         <h2>Earlier CPU baseline and transfer to Las Vegas and Paris</h2>
@@ -425,7 +424,15 @@
       </section>
 
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/RoofSegmentation/tree/aa37cb55032566e7944f19d2dab2c5e555373bf8"><code>aa37cb550</code></a>. The earlier CPU baseline and transfer checks use the checkpoints listed in their downloads.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/RoofSegmentation/tree/aa37cb55032566e7944f19d2dab2c5e555373bf8"
+            ><code>aa37cb550</code></a
+          >. The earlier CPU baseline and transfer checks use the checkpoints
+          listed in their downloads.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -435,7 +442,6 @@
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">

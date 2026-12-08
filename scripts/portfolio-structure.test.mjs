@@ -180,10 +180,7 @@ test("NLWebAgent is a homepage discovery link without becoming a seventh full ca
   assert.ok(
     home
       .querySelectorAll('a[href="/case-studies/nlwebagent.html"]')
-      .some(
-        (a) =>
-          text(a.textContent) === "NLWebAgent browser testing",
-      ),
+      .some((a) => text(a.textContent) === "NLWebAgent browser testing"),
   );
 });
 

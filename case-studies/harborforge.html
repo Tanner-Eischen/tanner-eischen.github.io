@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HarborForge | Tanner Eischen</title>
-    <meta name="description" content="I built a test harness for coding agents that runs their programs through an independent grader. In one task, a program returned the right total for a set of time intervals even though it had merged the intervals incorrectly." />
+    <meta
+      name="description"
+      content="I built a test harness for coding agents that runs their programs through an independent grader. In one task, a program returned the right total for a set of time intervals even though it had merged the intervals incorrectly."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
@@ -12,7 +15,10 @@
       href="https://tanner-eischen.github.io/case-studies/harborforge.html"
     />
     <meta property="og:title" content="HarborForge | Tanner Eischen" />
-    <meta property="og:description" content="I built a test harness for coding agents that runs their programs through an independent grader. In one task, a program returned the right total for a set of time intervals even though it had merged the intervals incorrectly." />
+    <meta
+      property="og:description"
+      content="I built a test harness for coding agents that runs their programs through an independent grader. In one task, a program returned the right total for a set of time intervals even though it had merged the intervals incorrectly."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,8 +39,16 @@
         <a href="../index.html">Home</a> /
         <span aria-current="page">HarborForge</span>
       </nav>
-      <header class="case-head"><h1>HarborForge</h1><p class="case-intro">I built a test harness for coding agents that runs their programs through an independent grader. In one task, a program returned the right total for a set of time intervals even though it had merged the intervals incorrectly.</p></header>
-<figure class="case-figure">
+      <header class="case-head">
+        <h1>HarborForge</h1>
+        <p class="case-intro">
+          I built a test harness for coding agents that runs their programs
+          through an independent grader. In one task, a program returned the
+          right total for a set of time intervals even though it had merged the
+          intervals incorrectly.
+        </p>
+      </header>
+      <figure class="case-figure">
         <img
           src="../assets/images/portfolio-harborforge-study.svg"
           width="1200"
@@ -131,11 +145,7 @@
             inconclusive.
           </li>
         </ol>
-        <p>
-          This is implemented research infrastructure. No live-model difficulty
-          certificate has been earned for the new schema-4 planning workflow,
-          and live difficulty improvement is not established.
-        </p>
+        <p>The planning workflow is implemented. Testing whether its revised tasks are harder still requires matched live-model runs.</p>
       </section>
       <section>
         <h2>Results from 24 calibration trials</h2>
@@ -216,14 +226,7 @@
       </section>
       <section>
         <h2>Why ten trials stopped early</h2>
-        <p>
-          The stored category <code>AGENT_TIMEOUT</code> includes token and
-          output-limit stops. Those count as unsuccessful completions. If the
-          verifier never ran, the record has no independent correctness verdict;
-          it does not establish that a submitted raster or program was graded
-          wrong. This prevents a resource-limit outcome from becoming an
-          unsupported claim about a model's scientific reasoning.
-        </p>
+        <p>The runner records token and output limits under <code>AGENT_TIMEOUT</code>. All ten stopped runs count as unsuccessful completions. When the grader never runs, the trial has no verdict about the program’s correctness.</p>
       </section>
       <section>
         <h2>Debugging an interval merge</h2>
@@ -257,13 +260,7 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
           unscored. These are author-reported counts, not an independently
           verified improvement over the earlier calibration.
         </p>
-        <p>
-          The November 18 review found the linked live summary, sealed-archive
-          verification and post-study receipt unavailable. Claims of 428
-          archived files and 1,268 native tests therefore remain
-          author-reported. A missing public bundle does not show that the study
-          did not occur; it limits what another reviewer can inspect.
-        </p>
+        <p>The November 18 review could not retrieve the live summary, archive verification or post-study receipt. The figures of 428 archived files and 1,268 native tests come from the author’s report.</p>
         <p>
           The next evidence step is a sanitized, tracked bundle with source/task
           identities, planned and observed counts, inclusion rules, outcomes and
@@ -273,12 +270,7 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
       </section>
       <section>
         <h2>Available tests and missing trial records</h2>
-        <p>
-          The November 18 review records 85 passing focused difficulty,
-          statistics, report and replay tests. A broader expensive selection was
-          stopped and is excluded. A successful CI run for this exact revision
-          was not established.
-        </p>
+        <p>The November 18 review recorded 85 passing tests for task difficulty, statistics, reports and replay. A broader test run stopped before completion. CI status for that revision was unconfirmed.</p>
         <ul>
           <li>
             Duplicate attempts remain order-dependent: <code>[0,1,0]</code> and
@@ -404,7 +396,14 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
         </p>
       </section>
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81"><code>28df64ff1</code></a>. The calibration uses the November 2 and 5 experiment records.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/Red_Team_Project/tree/28df64ff10eea7d94b1d138cc7e9a697b8861d81"
+            ><code>28df64ff1</code></a
+          >. The calibration uses the November 2 and 5 experiment records.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -414,7 +413,6 @@ After:  {"intervals":[[-11,-6],[-4,3],[5,14]],"covered":21}</code></pre>
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">

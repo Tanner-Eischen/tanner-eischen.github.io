@@ -4,15 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Testing a packed-decimal benchmark | Tanner Eischen</title>
-    <meta name="description" content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign." />
+    <meta
+      name="description"
+      content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/adversarial-correctness.html"
     />
-    <meta property="og:title" content="Testing a packed-decimal benchmark | Tanner Eischen" />
-    <meta property="og:description" content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign." />
+    <meta
+      property="og:title"
+      content="Testing a packed-decimal benchmark | Tanner Eischen"
+    />
+    <meta
+      property="og:description"
+      content="The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -33,21 +42,18 @@
         <a href="../index.html">Home</a> /
         <span aria-current="page">Adversarial correctness benchmark</span>
       </nav>
-      <header class="case-head"><h1>Testing a packed-decimal benchmark</h1><p class="case-intro">The original grading harness ran the reference solution when it was supposed to run the submitted program. I rebuilt the grader and tested it with a decoder that reads the digits correctly but drops the sign.</p></header>
-<section>
+      <header class="case-head">
+        <h1>Testing a packed-decimal benchmark</h1>
+        <p class="case-intro">
+          The original grading harness ran the reference solution when it was
+          supposed to run the submitted program. I rebuilt the grader and tested
+          it with a decoder that reads the digits correctly but drops the sign.
+        </p>
+      </header>
+      <section>
         <h2>Published controls and source availability</h2>
-        <p>
-          Last review: November 18, 2026. The public evidence checksum matches.
-          Its four deterministic controls each cover 152 cases; the unsigned
-          control records 117 passes and 35 failures. This confirms artifact
-          integrity, not full implementation reproducibility or real deployment
-          performance.
-        </p>
-        <p>
-          No current repository source for a complete implementation review was
-          established. The historical sanitized evidence remains useful as a
-          supporting QA example; a minimal public replay remains future work.
-        </p>
+        <p>The November 18 review verified the checksum of the published results. Each of four deterministic controls ran on 152 cases. The unsigned decoder passed 117 and failed 35.</p>
+        <p>The public download contains sanitized results. Reproducing the whole benchmark requires implementation files that were unavailable in the November review.</p>
       </section>
       <dl class="case-metrics">
         <div>

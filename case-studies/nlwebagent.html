@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>NLWebAgent | Tanner Eischen</title>
-    <meta name="description" content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result." />
+    <meta
+      name="description"
+      content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result."
+    />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
     <link
@@ -12,7 +15,10 @@
       href="https://tanner-eischen.github.io/case-studies/nlwebagent.html"
     />
     <meta property="og:title" content="NLWebAgent | Tanner Eischen" />
-    <meta property="og:description" content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result." />
+    <meta
+      property="og:description"
+      content="NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result."
+    />
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -32,15 +38,25 @@
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a> / <span aria-current="page">NLWebAgent</span>
       </nav>
-      <header class="case-head"><h1>NLWebAgent</h1><p class="case-intro">NLWebAgent runs browser tasks from written instructions and records the steps as Playwright tests. I used two versions of the same search page to check whether a test would catch a missing result.</p></header>
-<figure class="case-figure">
+      <header class="case-head">
+        <h1>NLWebAgent</h1>
+        <p class="case-intro">
+          NLWebAgent runs browser tasks from written instructions and records
+          the steps as Playwright tests. I used two versions of the same search
+          page to check whether a test would catch a missing result.
+        </p>
+      </header>
+      <figure class="case-figure">
         <img
           src="../assets/images/portfolio-nlwebagent-outcomes.svg"
           width="1200"
           height="620"
           alt="Explicit outcome contract: completed actions and a passing expectation produce success; a missing expected outcome fails; no expectations remain unverified"
         />
-        <figcaption>The search fixture returns exit code 0 when the expected result appears and 1 when it is missing.</figcaption>
+        <figcaption>
+          The search fixture returns exit code 0 when the expected result
+          appears and 1 when it is missing.
+        </figcaption>
       </figure>
       <dl class="case-metrics">
         <div>
@@ -234,15 +250,7 @@
       </section>
       <section>
         <h2>Recording and generated tests</h2>
-        <p>
-          The <code>record</code> command requires <code>--task</code> and
-          rejects a missing task before browser or model execution. It exports
-          executed actions from a successful automated task. In the fixture
-          below, the generated file explicitly asks the user to add outcome
-          assertions; it does not copy the test command's expectations
-          automatically. Manual user-session recording is explicitly
-          unsupported.
-        </p>
+        <p>The <code>record</code> command requires <code>--task</code>. It exports the actions from a successful automated run. A test author adds outcome assertions to the generated file. The command currently records only automated sessions.</p>
         <p>
           The useful acceptance boundary is that recorded events correspond to
           executed actions. A generated action replay still needs an explicit
@@ -373,7 +381,16 @@ await page.click("#search-btn");
         </p>
       </section>
       <section class="case-download">
-        <h2>Review data</h2><p class="case-note">Project review, November 18, 2026. Source revision <a href="https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c"><code>165e4e408</code></a>. The regression suite ran 176 browser-free tests and deselected eight browser tests. The two local Chromium runs used a scripted provider.</p>
+        <h2>Review data</h2>
+        <p class="case-note">
+          Project review, November 18, 2026. Source revision
+          <a
+            href="https://github.com/Tanner-Eischen/NLWebAgent/tree/165e4e40876f2054364ff9175ac4df35363cf39c"
+            ><code>165e4e408</code></a
+          >. The regression suite ran 176 browser-free tests and deselected
+          eight browser tests. The two local Chromium runs used a scripted
+          provider.
+        </p>
         <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
             >Download November 18 review metrics and source references (JSON)</a
@@ -383,7 +400,6 @@ await page.click("#search-btn");
             >SHA-256 checksum</a
           >
         </p>
-        
       </section>
     </main>
     <footer class="case-footer">
