@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "November 18 portfolio organization, case-study evidence and resume alignment. Portfolio checks are distinct from underlying project status.",
+  "scope": "December 8 portfolio writing, project navigation and general résumé.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "User-supplied professional content, derived evidence figures and synthetic fixture outputs reviewed; no new unrelated assets.",
-      "evidence": "content/publication-asset-review-2026-11-18.json",
-      "evidence_sha256": "7bdfcda67a4a6b12b33994493df43496c25dcb87977b7888f5ad5454377fb538"
+      "reason": "Existing project figures and portrait; replacement owner-supplied general résumé reviewed for public use.",
+      "evidence": "content/publication-asset-review-2026-12-08.json",
+      "evidence_sha256": "1234b9d0bd32ccdd0b9df12e7996461be3a1687852ee280ab65e2ee36b2264da"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Corrected user-reported focused skip-link overlap. 91 focus, activation and scroll checks across 13 pages at 280–768 px, 52 route and viewport checks, and contrast checks pass, including no-JavaScript focus transfer.",
-      "evidence": "reports/portfolio-update-2026-11-18/browser-proof-skip-link-fix.json",
-      "evidence_sha256": "9bc0ba2966a7088e07de2ac5d069de17040f42226f27d3a08e2eb6627391be64"
+      "reason": "Checked all 13 built pages in Chromium at five widths, keyboard skip navigation, mobile menus, internal project navigation and the résumé download.",
+      "evidence": "reports/portfolio-editorial-2026-12-08/browser.json",
+      "evidence_sha256": "7b512abfe32037c320ac5d2c051cca989a56ce5fd88fa44be6c5f3d0d5c87a8b"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "User requested updating the existing github.io portfolio and explicitly authorized browser checks.",
-      "evidence": "content/owner-release-instruction-2026-11-18.json",
-      "evidence_sha256": "e0c6fd238b927c0d49cb2d0643cb2a4f2d5e3c942febb044f93026ea90b0ac3d"
+      "reason": "The owner requested edits to the existing GitHub-hosted website.",
+      "evidence": "content/owner-release-instruction-2026-12-08.json",
+      "evidence_sha256": "86831daea8989a150521ab47bc509589d87e52ffb208708cd4d6848af84eab93"
     }
   ]
 }

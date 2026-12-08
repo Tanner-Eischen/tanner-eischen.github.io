@@ -86,7 +86,11 @@
           aerial images, keeping checkpoint selection, evaluation data and
           external-city results traceable.
         </p>
-        <p>I served the saved models on a CPU and kept the confusion counts for each image. That let me trace changes in an aggregate score to particular tiles and examine predictions outside the training region.</p>
+        <p>
+          I served the saved models on a CPU and kept the confusion counts for
+          each image. That let me trace changes in an aggregate score to
+          particular tiles and examine predictions outside the training region.
+        </p>
       </section>
       <section>
         <h2>Training and selection protocol</h2>
@@ -146,7 +150,13 @@
             </tbody>
           </table>
         </section>
-        <p>The 685 empty tiles contain 179,568,640 background pixels. U-Net++ did better on images containing buildings, but its errors on the empty tiles reversed the overall ranking. I selected the agricultural-looking examples after seeing their errors. Whether texture caused those errors remains an open question.</p>
+        <p>
+          The 685 empty tiles contain 179,568,640 background pixels. U-Net++ did
+          better on images containing buildings, but its errors on the empty
+          tiles reversed the overall ranking. I selected the
+          agricultural-looking examples after seeing their errors. Whether
+          texture caused those errors remains an open question.
+        </p>
       </section>
       <section>
         <h2>A missing-data mask inflated the mapped area</h2>
@@ -176,7 +186,11 @@
           architecture-packet and seven texture-packet hashes matched. Training
           and checkpoint inference were not rerun.
         </p>
-        <p>The packets include the counts needed to recalculate the scores. Repeating inference also requires the trained weights, source imagery and the CPU driver used in the earlier run.</p>
+        <p>
+          The packets include the counts needed to recalculate the scores.
+          Repeating inference also requires the trained weights, source imagery
+          and the CPU driver used in the earlier run.
+        </p>
       </section>
       <section>
         <h2>Earlier CPU baseline and transfer to Las Vegas and Paris</h2>

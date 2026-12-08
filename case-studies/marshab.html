@@ -88,7 +88,12 @@
           Mars elevation data into terrain maps, constrained routes, interactive
           3D views and downloadable outputs.
         </p>
-        <p>I used the radius, coordinate system and elevation reference specified by each source grid. The Python service computes slope and route costs on valid cells. The React map displays the result, and the export records the inputs and cost settings.</p>
+        <p>
+          I used the radius, coordinate system and elevation reference specified
+          by each source grid. The Python service computes slope and route costs
+          on valid cells. The React map displays the result, and the export
+          records the inputs and cost settings.
+        </p>
       </section>
       <section>
         <h2>How to compare and export routes</h2>
@@ -178,7 +183,13 @@
       </section>
       <section>
         <h2>How missing elevation affects a route</h2>
-        <p>For candidate 1, the terrain-aware route cost 27,898.5 equivalent meters. Scoring the shortest route under the same terrain penalties gave 33,654.3. These are units of modeled travel cost. The barrier tests check that the solver reports an unreachable destination when all paths are blocked.</p>
+        <p>
+          For candidate 1, the terrain-aware route cost 27,898.5 equivalent
+          meters. Scoring the shortest route under the same terrain penalties
+          gave 33,654.3. These are units of modeled travel cost. The barrier
+          tests check that the solver reports an unreachable destination when
+          all paths are blocked.
+        </p>
         <p>
           Missing cells are excluded through a shared validity mask rather than
           quietly becoming neutral terrain. Coordinate and unit contracts travel

@@ -22,8 +22,7 @@
     "check:http": "python scripts/verify_built_site.py",
     "cards": "node scripts/render-cards.mjs --write",
     "check:cards": "node scripts/render-cards.mjs --check",
-    "prebuild": "npm run check:cards",
-    "precheck": "node reports/portfolio-editorial-prep.mjs"
+    "prebuild": "npm run check:cards"
   },
   "devDependencies": {
     "ajv": "8.20.0",
