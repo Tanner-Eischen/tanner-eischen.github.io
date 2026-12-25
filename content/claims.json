@@ -1047,7 +1047,7 @@
     },
     {
       "id": "ghostfolio-agent-headline",
-      "wording": "Each prompt passed 32 of 32 trials across 20 synthetic scenarios.",
+      "wording": "The automatic grader matched 69 of 120 answers in the original app and 95 of 120 in RC1.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -1057,65 +1057,81 @@
       ],
       "evidence": [
         {
-          "path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "sha256": "1db04acb70cf90d1d2e8aa873aab17a446f5c7d3b4c25d85b3a44a6cbeb73908",
-          "kind": "repository_reported"
+          "path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "sha256": "15ae314e120cf35650812541783161d8298fb8d7745fb1653a52b452f0ae44c4",
+          "kind": "independently_artifact_checked"
         }
       ],
-      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
-      "scope": "Dated evidence from supplied November 18 repository review; project experiments were not repeated during the portfolio update.",
-      "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Ghostfolio Agent RC2, recorded examples and a separately scored comparison between 3afbf8c and RC1.",
+      "qualification": "The release ZIP includes later fixes. The live comparison measures answers on synthetic inputs.",
+      "verification_date": "2026-12-25",
       "owner_approval_state": "confirmed",
       "hold_publication": false,
       "quantities": [
         {
-          "name": "model_trials",
-          "value": 64,
+          "name": "original_matches",
+          "value": 69,
           "unit": "count",
-          "dataset_scenario": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
-          "denominator": "{'typed_tools': 7, 'focused_tests_passed': 365, 'catalogue_cases': 75, 'catalogue_criteria': 131, 'empty_criteria_lists': 0, 'keyless_development_scenarios': 12, 'keyless_repeats': 2, 'keyless_policies': 2, 'keyless_trials': 48, 'faulty_control_passes': 10, 'faulty_control_trials': 24, 'corrected_policy_passes': 24, 'corrected_policy_trials': 24, 'model_trials': 64, 'model_scenarios': 20, 'model_development_trials': 48, 'model_reserved_trials': 16, 'prompt_a_development_passes': 24, 'prompt_a_development_trials': 24, 'prompt_a_reserved_passes': 8, 'prompt_a_reserved_trials': 8, 'prompt_b_development_passes': 24, 'prompt_b_development_trials': 24, 'prompt_b_reserved_passes': 8, 'prompt_b_reserved_trials': 8, 'accepted_completions': 185, 'bound_source_files': 76, 'exact_byte_matches': 28, 'crlf_matches': 48, 'synthetic_portfolio_total_usd': 30000, 'synthetic_stock_price_usd': 180, 'unsupported_value_usd': 999, 'wrong_field_heuristic_score': 95}",
-          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
-          "limitation": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
-          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "json_pointer": "/projects/ghostfolio-agent/metrics/model_trials"
+          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
+          "denominator": "120 attempts per app version",
+          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
+          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
+          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "json_pointer": "/summary/before/tasks"
         },
         {
-          "name": "model_scenarios",
-          "value": 20,
+          "name": "rc1_matches",
+          "value": 95,
           "unit": "count",
-          "dataset_scenario": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
-          "denominator": "{'typed_tools': 7, 'focused_tests_passed': 365, 'catalogue_cases': 75, 'catalogue_criteria': 131, 'empty_criteria_lists': 0, 'keyless_development_scenarios': 12, 'keyless_repeats': 2, 'keyless_policies': 2, 'keyless_trials': 48, 'faulty_control_passes': 10, 'faulty_control_trials': 24, 'corrected_policy_passes': 24, 'corrected_policy_trials': 24, 'model_trials': 64, 'model_scenarios': 20, 'model_development_trials': 48, 'model_reserved_trials': 16, 'prompt_a_development_passes': 24, 'prompt_a_development_trials': 24, 'prompt_a_reserved_passes': 8, 'prompt_a_reserved_trials': 8, 'prompt_b_development_passes': 24, 'prompt_b_development_trials': 24, 'prompt_b_reserved_passes': 8, 'prompt_b_reserved_trials': 8, 'accepted_completions': 185, 'bound_source_files': 76, 'exact_byte_matches': 28, 'crlf_matches': 48, 'synthetic_portfolio_total_usd': 30000, 'synthetic_stock_price_usd': 180, 'unsupported_value_usd': 999, 'wrong_field_heuristic_score': 95}",
-          "selection_protocol": "As documented in supplied November 18 review and pinned study; no pooled cross-project success rate.",
-          "limitation": "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation.",
-          "evidence_path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "json_pointer": "/projects/ghostfolio-agent/metrics/model_scenarios"
+          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
+          "denominator": "120 attempts per app version",
+          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
+          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
+          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "json_pointer": "/summary/after/tasks"
+        },
+        {
+          "name": "attempts_per_version",
+          "value": 120,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
+          "denominator": "120 attempts per app version",
+          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
+          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
+          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "json_pointer": "/summary/after/attempts"
         }
       ]
     },
     {
       "id": "ghostfolio-agent-description",
-      "wording": "I built an assistant that answers questions about a single investment portfolio.",
+      "wording": "I built a portfolio assistant that checks answers against account records and market quotes.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": ["index.html"],
       "evidence": [
         {
-          "path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "sha256": "1db04acb70cf90d1d2e8aa873aab17a446f5c7d3b4c25d85b3a44a6cbeb73908",
-          "kind": "repository_reported"
+          "path": "assets/evidence/ghostfolio-replay.json",
+          "sha256": "256302ee3c5a28f649269bb83d27caeb061438502ebd08074e5d0ebd45d9063d",
+          "kind": "independently_artifact_checked"
+        },
+        {
+          "path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "sha256": "15ae314e120cf35650812541783161d8298fb8d7745fb1653a52b452f0ae44c4",
+          "kind": "independently_artifact_checked"
         }
       ],
-      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
-      "scope": "Dated evidence from supplied November 18 repository review; project experiments were not repeated during the portfolio update.",
-      "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Ghostfolio Agent RC2, recorded examples and a separately scored comparison between 3afbf8c and RC1.",
+      "qualification": "The release ZIP includes later fixes. The live comparison measures answers on synthetic inputs.",
+      "verification_date": "2026-12-25",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
     {
       "id": "ghostfolio-agent-limits",
-      "wording": "A separate application check accepted a $180 share price as the total of a $30,000 account.",
+      "wording": "The demo shows why a $180 share price can’t stand in for a $30,000 portfolio balance.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
@@ -1125,15 +1141,15 @@
       ],
       "evidence": [
         {
-          "path": "assets/evidence/portfolio-review-2026-11-18.json",
-          "sha256": "1db04acb70cf90d1d2e8aa873aab17a446f5c7d3b4c25d85b3a44a6cbeb73908",
-          "kind": "repository_reported"
+          "path": "assets/evidence/ghostfolio-replay.json",
+          "sha256": "256302ee3c5a28f649269bb83d27caeb061438502ebd08074e5d0ebd45d9063d",
+          "kind": "independently_artifact_checked"
         }
       ],
-      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
-      "scope": "Dated evidence from supplied November 18 repository review; project experiments were not repeated during the portfolio update.",
-      "qualification": "Keep current source revision separate from frozen experiment identity. Limitations appear beside results.",
-      "verification_date": "2026-11-18",
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Ghostfolio Agent RC2, recorded examples and a separately scored comparison between 3afbf8c and RC1.",
+      "qualification": "The release ZIP includes later fixes. The live comparison measures answers on synthetic inputs.",
+      "verification_date": "2026-12-25",
       "owner_approval_state": "confirmed",
       "hold_publication": false
     },
@@ -1424,6 +1440,39 @@
       "verification_date": "2026-11-18",
       "owner_approval_state": "confirmed",
       "hold_publication": false
+    },
+    {
+      "id": "ghostfolio-agent-rc2-replay",
+      "wording": "104 of 120 matched the automatic key.",
+      "claim_type": "quantitative",
+      "state": "rendered",
+      "surfaces": ["case-studies/ghostfolio-agent.html"],
+      "evidence": [
+        {
+          "path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "sha256": "15ae314e120cf35650812541783161d8298fb8d7745fb1653a52b452f0ae44c4",
+          "kind": "independently_artifact_checked"
+        }
+      ],
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Offline playback through RC2 of the previously recorded 120 RC1 attempts.",
+      "qualification": "No new model calls. This is a check of the revised code against known examples.",
+      "verification_date": "2026-12-25",
+      "owner_approval_state": "confirmed",
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "rc2_matches",
+          "value": 104,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
+          "denominator": "120 captured attempts",
+          "selection_protocol": "Replayed all of RC1’s recorded drafts and tool choices on RC2 with the frozen grader.",
+          "limitation": "Previously examined inputs. No new live inference.",
+          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+          "json_pointer": "/offline_replay/rc2/matches_key"
+        }
+      ]
     }
   ]
 }

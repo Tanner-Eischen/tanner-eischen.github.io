@@ -264,23 +264,27 @@
       "id": "ghostfolio-agent",
       "title": "Ghostfolio Agent",
       "category": "Application evaluation",
-      "short_summary": "I built an assistant that answers questions about a single investment portfolio.",
-      "contribution": "I developed a portfolio-analysis assistant with typed tools, a FastAPI service and React interface. Recent work adds owner authentication, persistent verification settings and reproducible outcome evaluations covering account scope, losses, unavailable data and conversation context. Published reports retain failures, trial records and source fingerprints.",
+      "short_summary": "I built a portfolio assistant that checks answers against account records and market quotes.",
+      "contribution": "I built a React and FastAPI assistant with seven portfolio tools. I compared its answers across 240 live model attempts and tested the Docker download against a disposable Ghostfolio server.",
       "current_readiness": "local_evidence",
-      "source_revision": "3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23",
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ghostfolio-agent",
       "source_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
-      "demo_url": null,
-      "report_url": "assets/evidence/portfolio-review-2026-11-18.json",
-      "verification_date": "2026-11-18",
+      "demo_url": "/case-studies/ghostfolio-agent.html#replay",
+      "report_url": "assets/downloads/ghostfolio-cloud-evaluation.html",
+      "verification_date": "2026-12-25",
       "evidence": [
+        "assets/evidence/ghostfolio-cloud-2026-12-25.json",
+        "assets/evidence/ghostfolio-replay.json",
+        "assets/downloads/ghostfolio-cloud-evidence.zip",
+        "assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip",
         "assets/evidence/portfolio-review-2026-11-18.json",
         "assets/evidence/ghostfolio-agent.json",
         "content/source-snapshots/ghostfolio-agent-readme.txt"
       ],
       "limits": [
-        "Single-owner prototype. No accuracy advantage was established; production numeric-field attribution remains a known limitation."
+        "The 240 live attempts compared the earlier app and RC1 using synthetic cases. RC2 was tested with a separate replay of the captured drafts."
       ],
       "pages": [
         "index.html",
@@ -289,24 +293,24 @@
         "case-studies/ghostfolio-agent.html"
       ],
       "image": {
-        "path": "assets/images/portfolio-ghostfolio-study.svg",
+        "path": "assets/images/ghostfolio-checks.svg",
         "width": 1200,
         "height": 620,
-        "alt": "Both prompts pass 32 of 32 final trials; unsupported 999 dollars rejected but wrong-field 180 dollars still accepted."
+        "alt": "The updated checker accepts $180 as AAPL’s share price and rejects it as the portfolio total."
       },
       "card": {
         "case_url": "/case-studies/ghostfolio-agent.html",
-        "evidence_line": "Each prompt passed 32 of 32 trials across 20 synthetic scenarios.",
-        "scope_line": "A separate application check accepted a $180 share price as the total of a $30,000 account.",
+        "evidence_line": "The automatic grader matched 69 of 120 answers in the original app and 95 of 120 in RC1.",
+        "scope_line": "The demo shows why a $180 share price can’t stand in for a $30,000 portfolio balance.",
         "tags": ["FastAPI", "React", "Typed tools"],
         "actions": [
           {
-            "label": "See the incorrect account total",
+            "label": "Try the demo",
             "url": "/case-studies/ghostfolio-agent.html"
           },
           {
-            "label": "Source code",
-            "url": "https://github.com/Tanner-Eischen/ghostfolio-agent"
+            "label": "Download RC2 (ZIP)",
+            "url": "/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip"
           }
         ]
       }

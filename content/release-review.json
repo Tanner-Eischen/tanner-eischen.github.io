@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "December 8 portfolio writing, project navigation and general résumé.",
+  "scope": "Ghostfolio Agent demo, release download, evaluation results and shared project cards.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "Existing project figures and portrait; replacement owner-supplied general résumé reviewed for public use.",
-      "evidence": "content/publication-asset-review-2026-12-08.json",
-      "evidence_sha256": "1234b9d0bd32ccdd0b9df12e7996461be3a1687852ee280ab65e2ee36b2264da"
+      "reason": "Reviewed project-owned artwork, release files and synthetic evaluation records.",
+      "evidence": "content/publication-asset-review-2026-12-25.json",
+      "evidence_sha256": "c5edc69679dfb654098fee423f1adf7af3007e8c5f4f9f52bb721530fc1d7b80"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Checked all 13 built pages in Chromium at five widths, keyboard skip navigation, mobile menus, internal project navigation and the résumé download.",
-      "evidence": "reports/portfolio-editorial-2026-12-08/browser.json",
-      "evidence_sha256": "7b512abfe32037c320ac5d2c051cca989a56ce5fd88fa44be6c5f3d0d5c87a8b"
+      "reason": "Chrome checked all four demo decisions and explanations at three widths, no-script fallback, three project cards, download checksums, report pagination and filters.",
+      "evidence": "reports/ghostfolio-2026-12-25/browser.json",
+      "evidence_sha256": "2add3ad80a1fbdc4106c2759f16a5bacca456b4744a7a7e136cc4f22c8403d9c"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested edits to the existing GitHub-hosted website.",
-      "evidence": "content/owner-release-instruction-2026-12-08.json",
-      "evidence_sha256": "86831daea8989a150521ab47bc509589d87e52ffb208708cd4d6848af84eab93"
+      "reason": "The owner requested publication of the app and the Ghostfolio portfolio update.",
+      "evidence": "content/owner-release-instruction-2026-12-25.json",
+      "evidence_sha256": "759b68b000973a69a2fa1b2cada89dc651fd07387d772e9450399eeface43a6b"
     }
   ]
 }

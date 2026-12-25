@@ -6,10 +6,12 @@
     <title>Ghostfolio Agent | Tanner Eischen</title>
     <meta
       name="description"
-      content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case."
+      content="Try four portfolio checks, compare 240 live model attempts and download Ghostfolio Agent to run locally with Docker."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/ghostfolio.css" />
+    <script src="../js/ghostfolio.js" defer></script>
     <link
       rel="canonical"
       href="https://tanner-eischen.github.io/case-studies/ghostfolio-agent.html"
@@ -17,7 +19,7 @@
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="I built an assistant for questions about investment accounts. In one synthetic account, the application accepted a $180 share price as the total of a $30,000 portfolio. Both prompts had passed every scored benchmark case."
+      content="Try four portfolio checks, compare 240 live model attempts and download Ghostfolio Agent to run locally with Docker."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -41,288 +43,240 @@
       <header class="case-head">
         <h1>Ghostfolio Agent</h1>
         <p class="case-intro">
-          I built an assistant for questions about investment accounts. In one
-          synthetic account, the application accepted a $180 share price as the
-          total of a $30,000 portfolio. Both prompts had passed every scored
-          benchmark case.
+          My portfolio assistant accepted a $180 share price as the total of a
+          $30,000 account. I changed how it matches numbers to financial
+          records, then tested what visitors would actually see in chat.
         </p>
+        <div class="replay-links">
+          <a href="#replay">Try the demo ↓</a>
+          <a href="#results">See the results</a>
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip" download
+            >Download RC2 (ZIP)</a
+          >
+          <a href="https://github.com/Tanner-Eischen/ghostfolio-agent"
+            >GitHub source</a
+          >
+        </div>
       </header>
-      <figure class="case-figure">
-        <img
-          src="../assets/images/portfolio-ghostfolio-study.svg"
-          width="1200"
-          height="620"
-          alt="Both prompts pass 32 of 32 controlled trials; unsupported 999-dollar total rejects, but the incorrect 180-dollar portfolio total still passes the production checker"
-        />
-        <figcaption>
-          Each prompt passed 32 trials. The application’s checker also accepted
-          a share price in the account-total field.
-        </figcaption>
-      </figure>
-      <dl class="case-metrics">
-        <div>
-          <dt>published model trials</dt>
-          <dd>64</dd>
+      <section id="replay" aria-labelledby="replay-title">
+        <h2 id="replay-title">Which claim would you accept?</h2>
+        <p>
+          Choose a claim to replay the decision recorded by the RC2 checker. The
+          holdings are fictional. No sign-in or model calls are needed.
+        </p>
+        <div class="replay-layout">
+          <div class="replay-book">
+            <span>SAMPLE PORTFOLIO · USD</span><strong>$30,000</strong>
+            <div><b>AAPL</b><span>50 × $180</span><b>$9,000</b></div>
+            <div><b>MSFT</b><span>50 × $420</span><b>$21,000</b></div>
+          </div>
+          <div>
+            <div class="replay-choices" hidden>
+              <button type="button" aria-pressed="false">
+                Portfolio total <strong>$30,000</strong>
+              </button>
+              <button type="button" aria-pressed="false">
+                AAPL share price <strong>$180</strong>
+              </button>
+              <button type="button" aria-pressed="false">
+                Portfolio total <strong>$180</strong>
+              </button>
+              <button type="button" aria-pressed="false">
+                Portfolio total <strong>$999</strong>
+              </button>
+            </div>
+            <div
+              class="replay-verdict"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+            <ul class="replay-results">
+              <li>
+                Portfolio total is $30,000. <strong>Claim accepted</strong>
+                <span
+                  >50 × $180 plus 50 × $420 gives $9,000 + $21,000 =
+                  $30,000.</span
+                >
+              </li>
+              <li>
+                AAPL share price is $180. <strong>Claim accepted</strong>
+                <span>The quote lists $180 for one share of AAPL.</span>
+              </li>
+              <li>
+                Portfolio total is $180. <strong>Claim rejected</strong>
+                <span
+                  >$180 buys one share of AAPL. The two positions together are
+                  worth $30,000.</span
+                >
+              </li>
+              <li>
+                Portfolio total is $999. <strong>Claim rejected</strong>
+                <span
+                  >Neither position nor the portfolio total supports $999.</span
+                >
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <dt>synthetic scenarios</dt>
-          <dd>20</dd>
-        </div>
-        <div>
-          <dt>final score, each prompt</dt>
-          <dd>32 / 32</dd>
-        </div>
-      </dl>
-      <section>
-        <h2>Checking which number answers the question</h2>
-        <p>
-          A tool response can contain the account balance, the price of a share
-          and amounts in different currencies. Checking an answer requires
-          knowing which field supplied the number.
-        </p>
-        <h2>The application and its test harness</h2>
-        <p>
-          I developed seven typed portfolio tools, a FastAPI service and React
-          interface, then added owner authentication, persistent verification
-          settings and reproducible outcome evaluations. The harness covers
-          account scope, losses, unavailable data and conversation context,
-          retaining failures, per-trial records and source fingerprints.
+        <p class="replay-source">
+          A rejection is the correct result for the last two claims.
+          <a href="/assets/evidence/ghostfolio-replay.json" download
+            >Download the recorded checks (JSON)</a
+          >
         </p>
       </section>
-      <section>
-        <h2>Tracing a portfolio total</h2>
-        <ol class="case-flow">
-          <li>Ask for a portfolio total using synthetic account data.</li>
-          <li>
-            Retrieve typed tool results containing the account total and a stock
-            price.
-          </li>
-          <li>
-            Generate an answer and run the production verification pipeline.
-          </li>
-          <li>
-            Inspect whether the claimed amount belongs to the requested
-            financial field.
-          </li>
-          <li>
-            Compare application behavior with the independent benchmark outcome.
-          </li>
-        </ol>
-      </section>
-      <section>
-        <h2>Prompt comparison and checker tests</h2>
-        <section
-          class="case-table"
-          aria-label="Ghostfolio outcome measurements"
-          tabindex="0"
-        >
-          <table>
-            <caption>
-              November 18 review of published and locally replayed evidence
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Measurement</th>
-                <th scope="col">Result</th>
-                <th scope="col">Boundary</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Published development model trials</th>
-                <td>24 / 24 per prompt; 48 total</td>
-                <td>
-                  12 development scenarios, two repeats, same model and repaired
-                  harness.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Published reserved-scenario model trials</th>
-                <td>8 / 8 per prompt; 16 total</td>
-                <td>
-                  Eight additional scenarios; fixtures were previously
-                  inspected, not blind.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Keyless deterministic replay</th>
-                <td>Faulty control 10 / 24; corrected policy 24 / 24</td>
-                <td>
-                  12 development scenarios × two repeats × two policies = 48
-                  trials; injected-fault detection, not LLM improvement.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Evaluation catalogue</th>
-                <td>75 cases; 131 criteria; zero empty lists</td>
-                <td>
-                  Catalogue validity is separate from executed model trials.
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Focused verification/evaluation tests</th>
-                <td>365 passed</td>
-                <td>
-                  Reported by the November 18 review; exact-head CI was green.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
+      <section class="gf-explanation">
+        <h2>Why the original checker missed it</h2>
         <p>
-          Each prompt passed 32 of 32 trials on the same model and repaired
-          harness. The 185 accepted completions include intermediate calls
-          within those runs. The comparison found no accuracy advantage for
-          either prompt.
-        </p>
-      </section>
-      <section>
-        <h2>How a share price passed as an account total</h2>
-        <p>
-          With <code>total_value=30000</code> and <code>stock_price=180</code>,
-          the current checker still accepts “portfolio total $180” at heuristic
-          confidence 95 and the pipeline passes. The score is not calibrated
-          confidence. The following is a transcription of the synthetic replay
-          reported in the November 18 review, not a live financial response.
-        </p>
-        <section
-          class="case-table"
-          aria-label="Production checker counterexamples"
-          tabindex="0"
-        >
-          <table>
-            <caption>
-              Synthetic claims against the same tool values
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Claim</th>
-                <th scope="col">Observed checker/pipeline</th>
-                <th scope="col">Interpretation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Portfolio total $30,000</th>
-                <td>Pass / pass</td>
-                <td>Correct total.</td>
-              </tr>
-              <tr>
-                <th scope="row">Portfolio total $999</th>
-                <td>Fail / fail</td>
-                <td>Unsupported value now propagates failure.</td>
-              </tr>
-              <tr>
-                <th scope="row">Portfolio total $180</th>
-                <td>Pass / pass</td>
-                <td>Known defect: stock price accepted as total.</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-        <p>
-          The application collects all numbers from a tool response into a set.
-          Once it discards the field names, $180 matches whether the answer
-          calls it a share price or an account total. The benchmark uses a
-          separate grader.
-        </p>
-        <p>
-          A repair would keep the field name, account and currency with each
-          value. The regression test should accept $180 as the share price,
-          reject it as the account total, and carry the failure through to the
-          API response and the interface.
-        </p>
-      </section>
-      <section>
-        <h2>Reproducing the published comparison</h2>
-        <p>
-          Published reports bind 76 source files, data/settings and per-trial
-          records. The review found 28 hashes matching current bytes and 48
-          matching after reconstructing Windows CRLF; it found no substantive
-          differences in those files. This is a dirty-tree experiment with
-          recorded file identities, not a clean-current-commit run. An exact
-          experiment source archive and explicit end-of-line policy remain
-          desirable.
-        </p>
-        <p>
-          The keyless benchmark is reproducible without model access, but the
-          chat application still requires a model provider. Initial test
-          failures in the review came from inherited SOCKS-proxy configuration
-          and were resolved without changing source.
-        </p>
-      </section>
-      <section>
-        <h2>Deployment and test coverage</h2>
-        <ul>
-          <li>
-            Single owner and single worker; no public multi-user service is
-            established. The Railway deployment was removed, so this page does
-            not advertise a live application.
-          </li>
-          <li>
-            All published comparisons here use synthetic scenarios. Equal scores
-            do not establish an accuracy gain or real financial decision
-            quality.
-          </li>
-          <li>
-            Production metric, account and currency attribution remains
-            unresolved. The numerical heuristic must not be described as
-            field-bound verification.
-          </li>
-          <li>
-            A synthetic end-to-end FastAPI/React walkthrough and a locked
-            backend dependency set remain follow-up work.
-          </li>
-        </ul>
-      </section>
-      <section class="case-download">
-        <h2>Source, studies and downloads</h2>
-        <p>
+          The
           <a
             href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"
-            >View reviewed source on GitHub</a
+            >original version</a
           >
-          ·
+          looked for a matching number anywhere in the tool output. It found
+          $180, but that number belonged to the price of one share. The revised
+          checker also considers the field, account, symbol and currency. When a
+          source is missing, the assistant can keep confirmed facts and explain
+          what it could not verify.
+        </p>
+      </section>
+      <section id="results" aria-labelledby="results-title">
+        <p class="gf-label">Live model evaluation · December 2026</p>
+        <h2 id="results-title">How often did the answer match?</h2>
+        <p>
+          I sent 40 synthetic scenarios through two versions of the app,
+          repeating each one three times. All 240 attempts used the same Qwen
+          model on AI Horde. The automatic grader checked the displayed answer
+          and the saved conversation.
+        </p>
+        <div class="gf-scores">
+          <div>
+            <h3>Original app</h3>
+            <strong>69 / 120</strong>
+            <span>57.5% matched the key</span>
+            <div class="gf-rail" aria-hidden="true"><i></i></div>
+          </div>
+          <div>
+            <h3>First release candidate · RC1</h3>
+            <strong>95 / 120</strong>
+            <span>79.2% matched the key</span>
+            <div class="gf-rail" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+        <p>
+          Of the 120 pairs, 32 improved, 6 regressed and 82 stayed the same. The
+          original app failed to save a reply on 18 attempts. RC1 saved all 120.
+          With only eight task categories, the size of the improvement remains
+          uncertain.
+        </p>
+        <p>
+          <strong>Where the score fell short.</strong> The automatic grader
+          missed some valid wording and bold numbers. A separate review of the
+          answers counted 89 of 120 for the original app and 101 of 120 for RC1.
+          Both counts include application failures.
+        </p>
+        <div class="replay-links">
+          <a href="/assets/downloads/ghostfolio-cloud-evaluation.html"
+            >Explore all 120 pairs →</a
+          >
+          <a href="/assets/downloads/ghostfolio-cloud-evidence.zip" download
+            >Trial records (ZIP)</a
+          >
+          <a href="/assets/evidence/ghostfolio-cloud-2026-12-25.json" download
+            >Results (JSON)</a
+          >
+        </div>
+      </section>
+      <section>
+        <h2>What I fixed in RC2</h2>
+        <p>
+          RC1 struggled with follow-up questions. When the model reused an
+          earlier share count, the checker sometimes withheld an answer because
+          it had no fresh evidence. RC2 can retrieve a current holding when the
+          question clearly identifies one stock and the account is unambiguous.
+        </p>
+        <p>
+          I replayed the 120 recorded RC1 attempts through RC2 without calling
+          the model again.
+          <strong>104 of 120 matched the automatic key.</strong> This measures
+          how the new code handled earlier drafts. A fresh live run could
+          produce different answers.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/main/docs/evaluations/cloud-qwen/REPORT.md"
+            >Read the method, limitations and follow-up results</a
+          >
+        </p>
+      </section>
+      <section id="download" class="gf-install">
+        <h2>Run the app locally</h2>
+        <p>
+          Download and unzip RC2. With Docker and Compose 2.24 or later
+          installed, open a terminal in the extracted folder and run
+        </p>
+        <pre><code>docker compose up --build</code></pre>
+        <p>
+          Open <code>http://localhost:3000</code> to try the checks without
+          credentials. For a personal portfolio, the owner can verify a
+          Ghostfolio connection before adding a model key. Free-form chat
+          requires a provider key and may incur charges.
+        </p>
+        <p>
+          I tested the installation with two fictional accounts on a real
+          Ghostfolio 3.107.0 server. The app matched the €1,855 balance,
+          including €155 in cash, and the €93 loss. The test ran separately from
+          the cloud study.
+        </p>
+        <div class="replay-links">
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip" download
+            >Download RC2 (ZIP)</a
+          >
+          <a
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip.sha256"
+            download
+            >SHA-256 checksum</a
+          >
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent#owner-setup"
+            >Owner setup</a
+          >
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/main/docs/INSTALL_CHECK.md"
+            >Installation checks</a
+          >
+        </div>
+      </section>
+      <section class="case-download">
+        <h2>Earlier experiments</h2>
+        <p>
+          In November, two prompts each passed 32 of 32 trials on a narrower
+          benchmark. A separate application check still accepted the incorrect
+          $180 balance. That discrepancy led me to test the complete chat flow.
+        </p>
+        <p>
           <a
             href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/docs/REAL_MODEL_COMPARISON_2026-11-16.md"
-            >Read the published real-model comparison and trial artifacts</a
-          >
-        </p>
-        <p>
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/evals/benchmark/README.md"
-            >Read the keyless replay instructions</a
+            >November prompt comparison</a
           >
           ·
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/fact_checker.py#L77"
-            >Inspect the production numeric checker</a
-          >
-          ·
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23/src/verification/pipeline.py#L271"
-            >Inspect failure propagation</a
-          >
-        </p>
-      </section>
-      <section class="case-download">
-        <h2>Review data</h2>
-        <p class="case-note">
-          Project review, November 18, 2026. Source revision
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/3afbf8cf96aaad6a8ae19d394e5987df0fd2cd23"
-            ><code>3afbf8cf9</code></a
-          >. The prompt experiment used a working tree based on the preceding
-          commit. The report lists hashes for the files it used.
-        </p>
-        <p>
           <a href="/assets/evidence/portfolio-review-2026-11-18.json" download
-            >Download November 18 review metrics and source references (JSON)</a
+            >November review (JSON)</a
           >
           ·
           <a href="/assets/evidence/portfolio-review-2026-11-18.sha256" download
-            >SHA-256 checksum</a
+            >Checksum</a
           >
+        </p>
+        <p>
+          The
+          <a href="/assets/evidence/ghostfolio-agent.json"
+            >older 11-control test</a
+          >
+          recorded a rejection for $180 without identifying an app revision. The
+          four-case replay above records the decisions for the original and
+          updated checkers separately.
         </p>
       </section>
     </main>

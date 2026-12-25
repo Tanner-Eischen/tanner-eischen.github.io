@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-25",
+  "scope": "Ghostfolio Agent case study, demo, evaluation report, source ZIP and three project cards",
+  "review": "The new SVG, recorded decisions and interactive report use synthetic examples. The source ZIP includes its MIT license. The downloads exclude credentials, personal account data, model weights and local environments.",
+  "project_commit": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+  "files": {
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip": "02d0bc9c711bf1da991ef5ca3757718619a89ec48dcd2119c0e50e543cd739dd",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip.sha256": "b1b53ad7ff874f6a62a3def523b87507bea4b3a7ae8178a0dc11839b11952562",
+    "assets/evidence/ghostfolio-cloud-2026-12-25.json": "15ae314e120cf35650812541783161d8298fb8d7745fb1653a52b452f0ae44c4",
+    "assets/downloads/ghostfolio-cloud-evaluation.html": "a424b82393d59b73a1cf4711a78e4d1d11ecdd789e7cc194930f9fbffc460a2a",
+    "assets/downloads/ghostfolio-cloud-evidence.zip": "4b595e5fb360ba6bd0a8a707c180630ecf4b9974e519f4fa17287ce0a006f0aa",
+    "assets/evidence/ghostfolio-replay.json": "256302ee3c5a28f649269bb83d27caeb061438502ebd08074e5d0ebd45d9063d",
+    "assets/images/ghostfolio-checks.svg": "6e873ede3b6e871940b7c91b768d3f24ed171958d74fb2d2772de57da8725e97"
+  }
+}

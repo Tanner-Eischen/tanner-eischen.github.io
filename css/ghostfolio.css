@@ -1,0 +1,229 @@
+.replay-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.4rem;
+  margin: 1.35rem 0 2rem;
+}
+.replay-links a:first-child {
+  padding: 0.8rem 1.2rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  border-radius: 0.42rem;
+}
+#replay {
+  max-width: none;
+  margin-top: 1.6rem;
+  background: #f6f0d6;
+  border: 1px solid #dcd4ae;
+  padding: clamp(1rem, 3vw, 2.1rem);
+  border-radius: 1.2rem;
+  scroll-margin-top: 1.5rem;
+}
+#replay h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+}
+#replay > p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+.replay-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.4rem;
+}
+.replay-book {
+  padding: 1.5rem;
+  border-radius: 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  align-self: start;
+}
+.replay-book > strong {
+  font: 500 clamp(2rem, 4.5vw, 3.25rem) var(--display-font);
+  white-space: nowrap;
+  display: block;
+  margin: 0.4rem 0 1rem;
+}
+.replay-book > span {
+  color: var(--yellow);
+  font: 600 0.77rem var(--mono-font);
+  letter-spacing: 0.08em;
+}
+.replay-book > div {
+  display: flex;
+  gap: 0.45rem;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  border-top: 1px solid #625f4c;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.replay-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.replay-choices button {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.85rem;
+  text-align: left;
+  font: 500 0.9rem var(--body-font);
+  border: 1px solid #a69e85;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.replay-choices strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1.2rem;
+}
+.replay-choices button[aria-pressed="true"] {
+  background: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.replay-choices button:focus-visible,
+.replay-links a:focus-visible {
+  outline: 3px solid #185989;
+  outline-offset: 3px;
+}
+.replay-verdict {
+  margin: 1rem 0 0;
+  min-height: 6rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.replay-verdict strong {
+  display: block;
+  font-size: 1.12rem;
+}
+.replay-verdict > span {
+  display: block;
+}
+#replay [hidden] {
+  display: none;
+}
+#replay .replay-source {
+  font-size: 0.88rem;
+  margin: 0.8rem 0 0;
+}
+@media (max-width: 720px) {
+  .replay-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .replay-choices button {
+    padding: 0.72rem;
+  }
+  .replay-book {
+    padding: 1.05rem;
+  }
+  .replay-book > div {
+    font-size: 0.86rem;
+  }
+  .replay-links {
+    gap: 1rem;
+  }
+}
+
+#results,
+.case-shell .gf-install {
+  max-width: none;
+  margin: 2.75rem 0;
+  scroll-margin-top: 1.5rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--line-light);
+  border-radius: 1.2rem;
+  background: var(--white);
+}
+#results h2,
+.gf-install h2 {
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+#results .gf-label {
+  font: 600 0.8rem var(--mono-font);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0 0 0.6rem;
+}
+#results > p,
+.gf-install > p {
+  max-width: 77ch;
+}
+.gf-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.gf-scores > div {
+  background: var(--paper-deep);
+  border-radius: 0.85rem;
+  padding: 1.4rem;
+}
+.gf-scores > div:last-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+.gf-scores h3 {
+  font: 600 1rem var(--body-font);
+  margin: 0;
+  color: inherit;
+}
+.gf-scores strong {
+  display: block;
+  font: 500 clamp(2.2rem, 4vw, 3.2rem) var(--display-font);
+  margin: 0.4rem 0;
+}
+.gf-rail {
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #dbd1b4;
+  margin-top: 1rem;
+}
+.gf-rail i {
+  display: block;
+  width: 57.5%;
+  height: 100%;
+  background: var(--ink);
+}
+.gf-scores > div:last-child .gf-rail {
+  background: #514b3b;
+}
+.gf-scores > div:last-child i {
+  width: 79.166667%;
+  background: var(--yellow);
+}
+.gf-install pre {
+  overflow: auto;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 1.15rem;
+  border-radius: 0.6rem;
+}
+.gf-install pre code {
+  color: inherit;
+  background: transparent;
+  font: 500 1rem var(--mono-font);
+}
+#results .replay-links,
+.gf-install .replay-links {
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .gf-scores {
+    grid-template-columns: 1fr;
+  }
+  .gf-scores > div {
+    padding: 1rem;
+  }
+  .gf-install pre code {
+    font-size: 0.83rem;
+  }
+}

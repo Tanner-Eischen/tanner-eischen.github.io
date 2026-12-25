@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-25",
+  "content_fingerprint": "8f5009c3e2b4e7730311f570b62781e9dc9c1e4edde7cd91404e790237d0ad99",
+  "scope": "Ghostfolio case study and all three shared cards",
+  "tests": [
+    "All four keyboard decisions, explanations, results and layout at 390 px",
+    "All four keyboard decisions, explanations, results and layout at 768 px",
+    "All four keyboard decisions, explanations, results and layout at 1366 px",
+    "Downloaded RC2, verified SHA-256 and matched report and trial files to build manifest",
+    "Report pagination, alternative scoring and task filter",
+    "Four readable decisions with JavaScript disabled",
+    "Card, image and links on /",
+    "Card, image and links on /for/ai-evaluation/",
+    "Card, image and links on /for/software/"
+  ],
+  "sha256": {
+    "ghostfolio-agent-0.2.0-rc.2.zip": "02d0bc9c711bf1da991ef5ca3757718619a89ec48dcd2119c0e50e543cd739dd",
+    "ghostfolio-agent-0.2.0-rc.2.zip.sha256": "b1b53ad7ff874f6a62a3def523b87507bea4b3a7ae8178a0dc11839b11952562",
+    "ghostfolio-cloud-evidence.zip": "4b595e5fb360ba6bd0a8a707c180630ecf4b9974e519f4fa17287ce0a006f0aa",
+    "ghostfolio-cloud-evaluation.html": "a424b82393d59b73a1cf4711a78e4d1d11ecdd789e7cc194930f9fbffc460a2a"
+  },
+  "browser": "158.0.8127.108"
+}

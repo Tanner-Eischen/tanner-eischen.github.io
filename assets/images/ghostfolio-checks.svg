@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">One price, two different claims</title>
+<desc id="desc">In a fixed example, the updated checker accepts $180 as the AAPL price and rejects it as the total of a $30,000 portfolio.</desc>
+<rect width="1200" height="620" fill="#17140d"/>
+<g font-family="Arial, sans-serif">
+<text x="80" y="100" fill="#f5cf3d" font-size="30" font-weight="bold" letter-spacing="4">GHOSTFOLIO AGENT</text>
+<text x="74" y="200" fill="#fffdf5" font-size="76" font-family="Georgia,serif">Where does $180 belong?</text>
+<rect x="76" y="260" width="1048" height="114" rx="18" fill="#fffdf5"/>
+<rect x="76" y="394" width="1048" height="114" rx="18" fill="#f5cf3d"/>
+<g fill="#17140d" font-size="43">
+<text x="115" y="332">AAPL share price</text><text x="630" y="332">$180</text><text x="862" y="332" font-weight="bold">Accepted</text>
+<text x="115" y="467">Portfolio total</text><text x="630" y="467">$180</text><text x="862" y="467" font-weight="bold">Rejected</text>
+</g><text x="80" y="575" fill="#eee6ca" font-size="32">Sample portfolio  ·  $9,000 AAPL + $21,000 MSFT = $30,000</text></g></svg>
