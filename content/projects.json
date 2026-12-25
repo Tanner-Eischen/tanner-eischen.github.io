@@ -265,16 +265,18 @@
       "title": "Ghostfolio Agent",
       "category": "Application evaluation",
       "short_summary": "I built a portfolio assistant that checks answers against account records and market quotes.",
-      "contribution": "I built a React and FastAPI assistant with seven portfolio tools. I compared its answers across 240 live model attempts and tested the Docker download against a disposable Ghostfolio server.",
+      "contribution": "I built a React and FastAPI portfolio assistant, tested its Docker setup against Ghostfolio, and evaluated 240 live attempts on the published RC2 version.",
       "current_readiness": "local_evidence",
-      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "source_revision": "02c4ffe868dd8ac6d88170d05717d00bcac24054",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ghostfolio-agent",
       "source_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
       "demo_url": "/case-studies/ghostfolio-agent.html#replay",
-      "report_url": "assets/downloads/ghostfolio-cloud-evaluation.html",
+      "report_url": "assets/downloads/ghostfolio-rc2-live.html",
       "verification_date": "2026-12-25",
       "evidence": [
+        "assets/evidence/ghostfolio-rc2-live.json",
+        "assets/downloads/ghostfolio-rc2-live-evidence.zip",
         "assets/evidence/ghostfolio-cloud-2026-12-25.json",
         "assets/evidence/ghostfolio-replay.json",
         "assets/downloads/ghostfolio-cloud-evidence.zip",
@@ -284,7 +286,7 @@
         "content/source-snapshots/ghostfolio-agent-readme.txt"
       ],
       "limits": [
-        "The 240 live attempts compared the earlier app and RC1 using synthetic cases. RC2 was tested with a separate replay of the captured drafts."
+        "All 240 attempts used RC2 with 40 synthetic scenarios already examined in development. The earlier live comparison and offline replay are archived separately."
       ],
       "pages": [
         "index.html",
@@ -300,8 +302,8 @@
       },
       "card": {
         "case_url": "/case-studies/ghostfolio-agent.html",
-        "evidence_line": "The automatic grader matched 69 of 120 answers in the original app and 95 of 120 in RC1.",
-        "scope_line": "The demo shows why a $180 share price can’t stand in for a $30,000 portfolio balance.",
+        "evidence_line": "RC2 matched the automatic answer key on 226 of 240 live attempts.",
+        "scope_line": "I ran each of 40 synthetic scenarios six times. Try the demo to see how a share price passed as a portfolio total.",
         "tags": ["FastAPI", "React", "Typed tools"],
         "actions": [
           {

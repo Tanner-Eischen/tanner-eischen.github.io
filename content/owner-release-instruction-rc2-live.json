@@ -1,0 +1,5 @@
+{
+  "date": "2026-12-25",
+  "scope": "Ghostfolio Agent evaluation on GitHub and the existing GitHub Pages site",
+  "instruction": "Run 240 live RC2 attempts with the same free cloud model and publish the results on GitHub and the personal website."
+}

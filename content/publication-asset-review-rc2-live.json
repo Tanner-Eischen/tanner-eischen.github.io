@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-25",
+  "scope": "RC2 live score report and updated Ghostfolio project cards",
+  "review": "Only synthetic fixtures, recorded responses and project-owned presentation assets are included. The tested app ZIP and older reports retain their previous identities.",
+  "study_commit": "02c4ffe868dd8ac6d88170d05717d00bcac24054",
+  "files": {
+    "assets/downloads/ghostfolio-rc2-live.html": "635bc5881871fd01df4c7bec5c43fa6836aa1e4c6a26d4b0ec07b787649c65a8",
+    "assets/downloads/ghostfolio-rc2-live-evidence.zip": "3cfc332f437570bf647b64a63856b4532c37b4c6eec0318a5a8067da233a5a7e",
+    "assets/evidence/ghostfolio-rc2-live.json": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip": "02d0bc9c711bf1da991ef5ca3757718619a89ec48dcd2119c0e50e543cd739dd",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip.sha256": "b1b53ad7ff874f6a62a3def523b87507bea4b3a7ae8178a0dc11839b11952562",
+    "assets/images/ghostfolio-checks.svg": "6e873ede3b6e871940b7c91b768d3f24ed171958d74fb2d2772de57da8725e97"
+  }
+}

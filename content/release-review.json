@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Ghostfolio Agent demo, release download, evaluation results and shared project cards.",
+  "scope": "Ghostfolio Agent RC2 live evaluation, report downloads and three shared cards.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "Reviewed project-owned artwork, release files and synthetic evaluation records.",
-      "evidence": "content/publication-asset-review-2026-12-25.json",
-      "evidence_sha256": "c5edc69679dfb654098fee423f1adf7af3007e8c5f4f9f52bb721530fc1d7b80"
+      "reason": "Reviewed synthetic evaluation inputs, outputs and public downloads.",
+      "evidence": "content/publication-asset-review-rc2-live.json",
+      "evidence_sha256": "a13e0d00811ac17fa9705c50962b32e754920a413d292310e2e23246436e3cac"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Chrome checked all four demo decisions and explanations at three widths, no-script fallback, three project cards, download checksums, report pagination and filters.",
-      "evidence": "reports/ghostfolio-2026-12-25/browser.json",
-      "evidence_sha256": "2add3ad80a1fbdc4106c2759f16a5bacca456b4744a7a7e136cc4f22c8403d9c"
+      "reason": "Chrome checked 240 RC2 records, both scoring modes, corrections, filtering and downloads at three widths. The demo and all three cards were checked again.",
+      "evidence": "reports/ghostfolio-rc2-live/browser.json",
+      "evidence_sha256": "841a24e78d5450e62bfcff48a39be951ab9dba1ea293f5fa34b9b11cd5096167"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested publication of the app and the Ghostfolio portfolio update.",
-      "evidence": "content/owner-release-instruction-2026-12-25.json",
-      "evidence_sha256": "759b68b000973a69a2fa1b2cada89dc651fd07387d772e9450399eeface43a6b"
+      "reason": "The owner requested publication of the new live RC2 results on both repositories.",
+      "evidence": "content/owner-release-instruction-rc2-live.json",
+      "evidence_sha256": "f36df5d9d95f74a7c9b2fa7be772611392aae6bdf983e3c32a4747a921277b94"
     }
   ]
 }

@@ -1047,7 +1047,7 @@
     },
     {
       "id": "ghostfolio-agent-headline",
-      "wording": "The automatic grader matched 69 of 120 answers in the original app and 95 of 120 in RC1.",
+      "wording": "RC2 matched the automatic answer key on 226 of 240 live attempts.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -1057,50 +1057,39 @@
       ],
       "evidence": [
         {
-          "path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
-          "sha256": "15ae314e120cf35650812541783161d8298fb8d7745fb1653a52b452f0ae44c4",
+          "path": "assets/evidence/ghostfolio-rc2-live.json",
+          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
           "kind": "independently_artifact_checked"
         }
       ],
       "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
-      "scope": "Ghostfolio Agent RC2, recorded examples and a separately scored comparison between 3afbf8c and RC1.",
-      "qualification": "The release ZIP includes later fixes. The live comparison measures answers on synthetic inputs.",
+      "scope": "Live inference on the published RC2 archive only.",
+      "qualification": "The earlier original-versus-RC1 study used separate attempts.",
       "verification_date": "2026-12-25",
       "owner_approval_state": "confirmed",
       "hold_publication": false,
       "quantities": [
         {
-          "name": "original_matches",
-          "value": 69,
+          "name": "rc2_automatic_matches",
+          "value": 226,
           "unit": "count",
-          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
-          "denominator": "120 attempts per app version",
-          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
-          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
-          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
-          "json_pointer": "/summary/before/tasks"
+          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
+          "denominator": "240 RC2 attempts",
+          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
+          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "json_pointer": "/total/automatic"
         },
         {
-          "name": "rc1_matches",
-          "value": 95,
+          "name": "rc2_attempts",
+          "value": 240,
           "unit": "count",
-          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
-          "denominator": "120 attempts per app version",
-          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
-          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
-          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
-          "json_pointer": "/summary/after/tasks"
-        },
-        {
-          "name": "attempts_per_version",
-          "value": 120,
-          "unit": "count",
-          "dataset_scenario": "40 synthetic scenarios with three repeats per app version",
-          "denominator": "120 attempts per app version",
-          "selection_protocol": "Paired revisions used the same Qwen model. The fixed grader included application errors.",
-          "limitation": "Eight task families. This live comparison predates the RC2 replay.",
-          "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
-          "json_pointer": "/summary/after/attempts"
+          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
+          "denominator": "40 scenarios repeated six times",
+          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
+          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "json_pointer": "/total/attempts"
         }
       ]
     },
@@ -1131,7 +1120,7 @@
     },
     {
       "id": "ghostfolio-agent-limits",
-      "wording": "The demo shows why a $180 share price can’t stand in for a $30,000 portfolio balance.",
+      "wording": "I ran each of 40 synthetic scenarios six times. Try the demo to see how a share price passed as a portfolio total.",
       "claim_type": "qualitative",
       "state": "rendered",
       "surfaces": [
@@ -1141,14 +1130,19 @@
       ],
       "evidence": [
         {
+          "path": "assets/evidence/ghostfolio-rc2-live.json",
+          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
+          "kind": "independently_artifact_checked"
+        },
+        {
           "path": "assets/evidence/ghostfolio-replay.json",
           "sha256": "256302ee3c5a28f649269bb83d27caeb061438502ebd08074e5d0ebd45d9063d",
           "kind": "independently_artifact_checked"
         }
       ],
       "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
-      "scope": "Ghostfolio Agent RC2, recorded examples and a separately scored comparison between 3afbf8c and RC1.",
-      "qualification": "The release ZIP includes later fixes. The live comparison measures answers on synthetic inputs.",
+      "scope": "Six live repeats and four recorded verification examples.",
+      "qualification": "No real account data was used in model evaluation.",
       "verification_date": "2026-12-25",
       "owner_approval_state": "confirmed",
       "hold_publication": false
@@ -1471,6 +1465,72 @@
           "limitation": "Previously examined inputs. No new live inference.",
           "evidence_path": "assets/evidence/ghostfolio-cloud-2026-12-25.json",
           "json_pointer": "/offline_replay/rc2/matches_key"
+        }
+      ]
+    },
+    {
+      "id": "ghostfolio-rc2-live-review",
+      "wording": "The supplementary review credited 239 of 240 answers.",
+      "claim_type": "quantitative",
+      "state": "rendered",
+      "surfaces": ["case-studies/ghostfolio-agent.html"],
+      "evidence": [
+        {
+          "path": "assets/evidence/ghostfolio-rc2-live.json",
+          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
+          "kind": "independently_artifact_checked"
+        }
+      ],
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Assistant review of distinct replies with fixed grades hidden.",
+      "qualification": "The earlier original-versus-RC1 study used separate attempts.",
+      "verification_date": "2026-12-25",
+      "owner_approval_state": "confirmed",
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "rc2_review",
+          "value": 239,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
+          "denominator": "240 RC2 attempts",
+          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
+          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "json_pointer": "/total/review"
+        }
+      ]
+    },
+    {
+      "id": "ghostfolio-rc2-live-followup",
+      "wording": "RC2 matched the key on 29 of 30 follow-up conversations.",
+      "claim_type": "quantitative",
+      "state": "rendered",
+      "surfaces": ["case-studies/ghostfolio-agent.html"],
+      "evidence": [
+        {
+          "path": "assets/evidence/ghostfolio-rc2-live.json",
+          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
+          "kind": "independently_artifact_checked"
+        }
+      ],
+      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
+      "scope": "Five share-count scenarios with six repeats each.",
+      "qualification": "The earlier original-versus-RC1 study used separate attempts.",
+      "verification_date": "2026-12-25",
+      "owner_approval_state": "confirmed",
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "rc2_followup",
+          "value": 29,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
+          "denominator": "30 two-turn attempts",
+          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
+          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "json_pointer": "/topics/followup/automatic"
         }
       ]
     }

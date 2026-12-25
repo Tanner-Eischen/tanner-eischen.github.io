@@ -189,7 +189,7 @@
 }
 .gf-rail i {
   display: block;
-  width: 57.5%;
+  width: 94.16667%;
   height: 100%;
   background: var(--ink);
 }
@@ -197,7 +197,7 @@
   background: #514b3b;
 }
 .gf-scores > div:last-child i {
-  width: 79.166667%;
+  width: 99.58333%;
   background: var(--yellow);
 }
 .gf-install pre {

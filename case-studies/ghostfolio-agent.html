@@ -6,7 +6,7 @@
     <title>Ghostfolio Agent | Tanner Eischen</title>
     <meta
       name="description"
-      content="Try four portfolio checks, compare 240 live model attempts and download Ghostfolio Agent to run locally with Docker."
+      content="Try Ghostfolio Agent, explore 240 live RC2 attempts on synthetic accounts and download the tested Docker app."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Try four portfolio checks, compare 240 live model attempts and download Ghostfolio Agent to run locally with Docker."
+      content="Try Ghostfolio Agent, explore 240 live RC2 attempts on synthetic accounts and download the tested Docker app."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -49,7 +49,7 @@
         </p>
         <div class="replay-links">
           <a href="#replay">Try the demo ↓</a>
-          <a href="#results">See the results</a>
+          <a href="#results">Live RC2 results</a>
           <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip" download
             >Download RC2 (ZIP)</a
           >
@@ -141,72 +141,103 @@
           what it could not verify.
         </p>
       </section>
+
       <section id="results" aria-labelledby="results-title">
-        <p class="gf-label">Live model evaluation · December 2026</p>
-        <h2 id="results-title">How often did the answer match?</h2>
+        <p class="gf-label">RC2 live evaluation · December 2026</p>
+        <h2 id="results-title">How did the downloadable version do?</h2>
         <p>
-          I sent 40 synthetic scenarios through two versions of the app,
-          repeating each one three times. All 240 attempts used the same Qwen
-          model on AI Horde. The automatic grader checked the displayed answer
-          and the saved conversation.
+          I ran 40 scenarios six times each through the published RC2 app. Every
+          attempt started a new conversation with the same Qwen model on AI
+          Horde. All 240 attempts used fictional portfolio data.
         </p>
         <div class="gf-scores">
           <div>
-            <h3>Original app</h3>
-            <strong>69 / 120</strong>
-            <span>57.5% matched the key</span>
+            <h3>Fixed automatic grader</h3>
+            <strong>226 / 240</strong>
+            <span>94.2% matched the answer key</span>
             <div class="gf-rail" aria-hidden="true"><i></i></div>
           </div>
           <div>
-            <h3>First release candidate · RC1</h3>
-            <strong>95 / 120</strong>
-            <span>79.2% matched the key</span>
+            <h3>Answer review</h3>
+            <strong>239 / 240</strong>
+            <span>99.6% met the factual request</span>
             <div class="gf-rail" aria-hidden="true"><i></i></div>
           </div>
         </div>
         <p>
-          Of the 120 pairs, 32 improved, 6 regressed and 82 stayed the same. The
-          original app failed to save a reply on 18 attempts. RC1 saved all 120.
-          With only eight task categories, the size of the improvement remains
-          uncertain.
+          <strong>Why two scores?</strong> The automatic grader checks facts and
+          saved history using fixed wording rules. The supplementary review
+          credited 239 of 240 answers. An AI assistant reviewed distinct replies
+          with those grades hidden. For example, RC2 correctly withheld stale
+          prices but sometimes used wording the fixed grader missed. The review
+          also caught an unsupported balance.
         </p>
         <p>
-          <strong>Where the score fell short.</strong> The automatic grader
-          missed some valid wording and bold numbers. A separate review of the
-          answers counted 89 of 120 for the original app and 101 of 120 for RC1.
-          Both counts include application failures.
+          <strong>One mistake the grader missed.</strong> Asked about an
+          unspecified account, the assistant reported a zero balance before
+          asking whether to check another account. The automated check credited
+          the question. The review marked the guess as a failure.
+          <a href="/assets/downloads/ghostfolio-rc2-live.html#account"
+            >Inspect the example</a
+          >.
+        </p>
+        <p>
+          <strong>What improved?</strong> RC2 matched the key on 29 of 30
+          follow-up conversations. RC1 had scored 0 of 15 on those questions. A
+          typical conversation asks how many Apple shares the user owns, then
+          asks the same about Microsoft. In one trial the model guessed one
+          Microsoft share. RC2 checked the account and showed the correct three.
+          <a href="/assets/downloads/ghostfolio-rc2-live.html#followup"
+            >Compare the drafts and answers</a
+          >.
+        </p>
+        <p>
+          240 of 240 saved conversations matched the answers and verification
+          states shown in chat. The questions had already informed development,
+          so these results describe repeatability on familiar tasks.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-cloud-evaluation.html"
-            >Explore all 120 pairs →</a
+          <a href="/assets/downloads/ghostfolio-rc2-live.html"
+            >Explore all 240 RC2 attempts →</a
           >
-          <a href="/assets/downloads/ghostfolio-cloud-evidence.zip" download
+          <a href="/assets/downloads/ghostfolio-rc2-live-evidence.zip" download
             >Trial records (ZIP)</a
           >
-          <a href="/assets/evidence/ghostfolio-cloud-2026-12-25.json" download
+          <a href="/assets/evidence/ghostfolio-rc2-live.json" download
             >Results (JSON)</a
           >
         </div>
       </section>
       <section>
-        <h2>What I fixed in RC2</h2>
+        <h2>Comparing releases</h2>
         <p>
-          RC1 struggled with follow-up questions. When the model reused an
-          earlier share count, the checker sometimes withheld an answer because
-          it had no fresh evidence. RC2 can retrieve a current holding when the
-          question clearly identifies one stock and the account is unambiguous.
+          The earlier live comparison split 240 attempts between two versions.
+          The original app matched 69 of 120 answers, and RC1 matched 95 of 120.
+          On the same 40 scenarios, the first three live repeats of RC2 matched
+          112 of 120. The next three matched 114 of 120.
         </p>
         <p>
-          I replayed the 120 recorded RC1 attempts through RC2 without calling
-          the model again.
-          <strong>104 of 120 matched the automatic key.</strong> This measures
-          how the new code handled earlier drafts. A fresh live run could
-          produce different answers.
+          I also replayed RC1’s recorded drafts through RC2 before running it
+          live. <strong>104 of 120 matched the automatic key.</strong> The
+          replay tested how the revised code handled existing answers. The new
+          live study measured fresh responses.
         </p>
         <p>
           <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/main/docs/evaluations/cloud-qwen/REPORT.md"
-            >Read the method, limitations and follow-up results</a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/02c4ffe868dd8ac6d88170d05717d00bcac24054/docs/evaluations/rc2-live/REPORT.md"
+            >RC2 methods and limitations</a
+          >
+          ·
+          <a href="/assets/downloads/ghostfolio-cloud-evaluation.html"
+            >Earlier comparison</a
+          >
+          ·
+          <a href="/assets/downloads/ghostfolio-cloud-evidence.zip" download
+            >Earlier records (ZIP)</a
+          >
+          ·
+          <a href="/assets/evidence/ghostfolio-cloud-2026-12-25.json" download
+            >Earlier results (JSON)</a
           >
         </p>
       </section>
