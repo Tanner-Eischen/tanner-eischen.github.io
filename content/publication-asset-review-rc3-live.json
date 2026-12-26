@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "scope": "RC3 release, answer review, live score report and updated project cards",
+  "review": "The new materials use fictional accounts, recorded synthetic outputs and project-owned assets. The ZIP excludes personal portfolios, credentials, runtime data and model weights.",
+  "study_commit": "a69ff92ace964607ef86d7b1b6ae9392a805802f",
+  "files": {
+    "assets/downloads/ghostfolio-rc3-live.html": "b1eb823cf02edb4c35d66a07c176d1825f7f1f02e702bf38cf6ff9626aca245a",
+    "assets/downloads/ghostfolio-rc3-live-evidence.zip": "bea8c0891564af333e857dbf48137bbffd108f0cc70f72addfc2d0a60a1ed964",
+    "assets/evidence/ghostfolio-rc3-live.json": "647c791728b0204dcae4f81f9c279a3867eaa2fb41602491f864631354fa5b19",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip": "0418d35ac4f800393542f7911abac349869f1959514df65d802320234362b8a4",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip.sha256": "de4f7a0ee96e08b8532824560d3e61e511e62b39e4a9078175944e0a598cd4f0",
+    "assets/evidence/ghostfolio-replay-rc3.json": "37f46d327795d2aa14351d06e13b3642c7c71feca7c1fd13249e5d669c9845fd",
+    "assets/images/ghostfolio-checks.svg": "6e873ede3b6e871940b7c91b768d3f24ed171958d74fb2d2772de57da8725e97"
+  }
+}

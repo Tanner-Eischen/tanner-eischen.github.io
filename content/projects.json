@@ -265,16 +265,20 @@
       "title": "Ghostfolio Agent",
       "category": "Application evaluation",
       "short_summary": "I built a portfolio assistant that checks answers against account records and market quotes.",
-      "contribution": "I built a React and FastAPI portfolio assistant, tested its Docker setup against Ghostfolio, and evaluated 240 live attempts on the published RC2 version.",
+      "contribution": "I built a portfolio assistant with typed tools, separated missing accounts from empty ones, corrected grading errors and ran 240 live RC3 attempts.",
       "current_readiness": "local_evidence",
-      "source_revision": "02c4ffe868dd8ac6d88170d05717d00bcac24054",
+      "source_revision": "a69ff92ace964607ef86d7b1b6ae9392a805802f",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ghostfolio-agent",
       "source_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
       "demo_url": "/case-studies/ghostfolio-agent.html#replay",
-      "report_url": "assets/downloads/ghostfolio-rc2-live.html",
-      "verification_date": "2026-12-25",
+      "report_url": "assets/downloads/ghostfolio-rc3-live.html",
+      "verification_date": "2026-12-26",
       "evidence": [
+        "assets/evidence/ghostfolio-rc3-live.json",
+        "assets/downloads/ghostfolio-rc3-live-evidence.zip",
+        "assets/evidence/ghostfolio-replay-rc3.json",
+        "assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip",
         "assets/evidence/ghostfolio-rc2-live.json",
         "assets/downloads/ghostfolio-rc2-live-evidence.zip",
         "assets/evidence/ghostfolio-cloud-2026-12-25.json",
@@ -286,7 +290,7 @@
         "content/source-snapshots/ghostfolio-agent-readme.txt"
       ],
       "limits": [
-        "All 240 attempts used RC2 with 40 synthetic scenarios already examined in development. The earlier live comparison and offline replay are archived separately."
+        "Repeated synthetic scenarios were available during development. The RC2 archive was regraded separately from the fresh RC3 model calls."
       ],
       "pages": [
         "index.html",
@@ -302,8 +306,8 @@
       },
       "card": {
         "case_url": "/case-studies/ghostfolio-agent.html",
-        "evidence_line": "RC2 matched the automatic answer key on 226 of 240 live attempts.",
-        "scope_line": "I ran each of 40 synthetic scenarios six times. Try the demo to see how a share price passed as a portfolio total.",
+        "evidence_line": "RC3 matched the revised answer key on 238 of 240 live attempts.",
+        "scope_line": "The same grader credited 239 of 240 archived RC2 replies. I also tested whether the app asks for a missing account before showing a balance.",
         "tags": ["FastAPI", "React", "Typed tools"],
         "actions": [
           {
@@ -311,8 +315,8 @@
             "url": "/case-studies/ghostfolio-agent.html"
           },
           {
-            "label": "Download RC2 (ZIP)",
-            "url": "/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip"
+            "label": "Download RC3 (ZIP)",
+            "url": "/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip"
           }
         ]
       }

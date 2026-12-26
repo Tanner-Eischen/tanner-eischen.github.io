@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Ghostfolio Agent RC3 downloadable archive",
+  "scope": "Ghostfolio Agent RC3 results, app and evidence downloads, and project cards.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "The RC3 archive contains the project source, synthetic tests and license. Verified that its checksum matches the tested build.",
-      "evidence": "reports/ghostfolio-rc3-download/browser.json",
-      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
+      "reason": "Reviewed synthetic inputs and responses, application code and public downloads.",
+      "evidence": "content/publication-asset-review-rc3-live.json",
+      "evidence_sha256": "59346d54ab98152d94d56d68ea3a463c09224f4c7d48430b4cfd7516463a09e7"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Chrome checked the case study, release archive, checksum and existing results.",
-      "evidence": "reports/ghostfolio-rc3-download/browser.json",
-      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
+      "reason": "Chrome checked all 240 RC3 records, the 12 account requests, both graders, the review, three project cards, filters and downloads. The demo and summary were checked without JavaScript.",
+      "evidence": "reports/ghostfolio-rc3-live/browser.json",
+      "evidence_sha256": "7a8119e7dae26f20c6146c1c27d9acbe3ff5991aada73bc6fd7a74d1c56d9ccf"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested publication of the fixes in progress.",
-      "evidence": "reports/ghostfolio-rc3-download/browser.json",
-      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
+      "reason": "The owner requested the RC3 fixes, live retest and publication.",
+      "evidence": "content/owner-release-instruction-rc3-live.json",
+      "evidence_sha256": "29e6d899ce9b402a459adc1ee1effa93126a0a0a79c84ea8608c326616bec7d1"
     }
   ]
 }

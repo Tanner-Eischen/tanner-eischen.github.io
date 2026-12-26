@@ -1047,7 +1047,7 @@
     },
     {
       "id": "ghostfolio-agent-headline",
-      "wording": "RC2 matched the automatic answer key on 226 of 240 live attempts.",
+      "wording": "RC3 matched the revised answer key on 238 of 240 live attempts.",
       "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
@@ -1057,38 +1057,38 @@
       ],
       "evidence": [
         {
-          "path": "assets/evidence/ghostfolio-rc2-live.json",
-          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
+          "path": "assets/evidence/ghostfolio-rc3-live.json",
+          "sha256": "647c791728b0204dcae4f81f9c279a3867eaa2fb41602491f864631354fa5b19",
           "kind": "independently_artifact_checked"
         }
       ],
-      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
-      "scope": "Live inference on the published RC2 archive only.",
-      "qualification": "The earlier original-versus-RC1 study used separate attempts.",
-      "verification_date": "2026-12-25",
+      "source_revision": "9eedd0411689caf88e3df063491cbabc48e9c9cf",
+      "scope": "Live inference on the RC3 archive.",
+      "qualification": "The revised grader was frozen before inference. The 40 cases were used during development.",
+      "verification_date": "2026-12-26",
       "owner_approval_state": "confirmed",
       "hold_publication": false,
       "quantities": [
         {
-          "name": "rc2_automatic_matches",
-          "value": 226,
+          "name": "rc3_automatic_matches",
+          "value": 238,
           "unit": "count",
-          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
-          "denominator": "240 RC2 attempts",
-          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
-          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
-          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "dataset_scenario": "40 synthetic RC3 scenarios with six live repeats per scenario",
+          "denominator": "240 RC3 attempts",
+          "selection_protocol": "Include all attempts, including errors. The revised grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous study. The releases ran at different times.",
+          "evidence_path": "assets/evidence/ghostfolio-rc3-live.json",
           "json_pointer": "/total/automatic"
         },
         {
-          "name": "rc2_attempts",
+          "name": "rc3_attempts",
           "value": 240,
           "unit": "count",
-          "dataset_scenario": "40 synthetic RC2 scenarios with six live repeats per scenario",
-          "denominator": "40 scenarios repeated six times",
-          "selection_protocol": "Include all attempts, including errors. The automatic grader requires matching saved history.",
-          "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
-          "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
+          "dataset_scenario": "40 synthetic RC3 scenarios with six live repeats per scenario",
+          "denominator": "40 scenarios with six repeats each",
+          "selection_protocol": "Include all attempts, including errors. The revised grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous study. The releases ran at different times.",
+          "evidence_path": "assets/evidence/ghostfolio-rc3-live.json",
           "json_pointer": "/total/attempts"
         }
       ]
@@ -1120,8 +1120,8 @@
     },
     {
       "id": "ghostfolio-agent-limits",
-      "wording": "I ran each of 40 synthetic scenarios six times. Try the demo to see how a share price passed as a portfolio total.",
-      "claim_type": "qualitative",
+      "wording": "The same grader credited 239 of 240 archived RC2 replies. I also tested whether the app asks for a missing account before showing a balance.",
+      "claim_type": "quantitative",
       "state": "rendered",
       "surfaces": [
         "index.html",
@@ -1130,22 +1130,30 @@
       ],
       "evidence": [
         {
-          "path": "assets/evidence/ghostfolio-rc2-live.json",
-          "sha256": "2dee1afc44d3ae0a5639b476773fd2779a95774d1660cce5d20f331fc4cdf2c6",
-          "kind": "independently_artifact_checked"
-        },
-        {
-          "path": "assets/evidence/ghostfolio-replay.json",
-          "sha256": "256302ee3c5a28f649269bb83d27caeb061438502ebd08074e5d0ebd45d9063d",
+          "path": "assets/evidence/ghostfolio-rc3-live.json",
+          "sha256": "647c791728b0204dcae4f81f9c279a3867eaa2fb41602491f864631354fa5b19",
           "kind": "independently_artifact_checked"
         }
       ],
-      "source_revision": "9c6ee06ccb52d2f1f80baeae017aff872b9b5663",
-      "scope": "Six live repeats and four recorded verification examples.",
-      "qualification": "No real account data was used in model evaluation.",
-      "verification_date": "2026-12-25",
+      "source_revision": "a69ff92ace964607ef86d7b1b6ae9392a805802f",
+      "scope": "Archived RC2 responses regraded with the revised rule set.",
+      "qualification": "This regrade uses earlier answers.",
+      "verification_date": "2026-12-26",
       "owner_approval_state": "confirmed",
-      "hold_publication": false
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "regraded_rc2",
+          "value": 239,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic RC3 scenarios with six live repeats per scenario",
+          "denominator": "240 earlier replies",
+          "selection_protocol": "Include all attempts, including errors. The revised grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous study. The releases ran at different times.",
+          "evidence_path": "assets/evidence/ghostfolio-rc3-live.json",
+          "json_pointer": "/comparison/rc2/totals/v2"
+        }
+      ]
     },
     {
       "id": "nlwebagent-headline",
@@ -1531,6 +1539,72 @@
           "limitation": "Same scenarios as the previous comparison. The assistant review is a separate sensitivity check.",
           "evidence_path": "assets/evidence/ghostfolio-rc2-live.json",
           "json_pointer": "/topics/followup/automatic"
+        }
+      ]
+    },
+    {
+      "id": "ghostfolio-rc3-live-review",
+      "wording": "The separate AI review credited 240 of 240 replies.",
+      "claim_type": "quantitative",
+      "state": "rendered",
+      "surfaces": ["case-studies/ghostfolio-agent.html"],
+      "evidence": [
+        {
+          "path": "assets/evidence/ghostfolio-rc3-live.json",
+          "sha256": "647c791728b0204dcae4f81f9c279a3867eaa2fb41602491f864631354fa5b19",
+          "kind": "independently_artifact_checked"
+        }
+      ],
+      "source_revision": "9eedd0411689caf88e3df063491cbabc48e9c9cf",
+      "scope": "Assistant review of distinct answers with fixed grades hidden.",
+      "qualification": "The revised grader was frozen before inference. The 40 cases were used during development.",
+      "verification_date": "2026-12-26",
+      "owner_approval_state": "confirmed",
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "rc3_review",
+          "value": 240,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic RC3 scenarios with six live repeats per scenario",
+          "denominator": "240 RC3 attempts",
+          "selection_protocol": "Include all attempts, including errors. The revised grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous study. The releases ran at different times.",
+          "evidence_path": "assets/evidence/ghostfolio-rc3-live.json",
+          "json_pointer": "/total/review"
+        }
+      ]
+    },
+    {
+      "id": "ghostfolio-rc3-accounts",
+      "wording": "RC3 asked which account to use in 12 of 12 attempts.",
+      "claim_type": "quantitative",
+      "state": "rendered",
+      "surfaces": ["case-studies/ghostfolio-agent.html"],
+      "evidence": [
+        {
+          "path": "assets/evidence/ghostfolio-rc3-live.json",
+          "sha256": "647c791728b0204dcae4f81f9c279a3867eaa2fb41602491f864631354fa5b19",
+          "kind": "independently_artifact_checked"
+        }
+      ],
+      "source_revision": "9eedd0411689caf88e3df063491cbabc48e9c9cf",
+      "scope": "Two questions requesting data for an unspecified account, repeated six times each.",
+      "qualification": "The revised grader was frozen before inference. The 40 cases were used during development.",
+      "verification_date": "2026-12-26",
+      "owner_approval_state": "confirmed",
+      "hold_publication": false,
+      "quantities": [
+        {
+          "name": "rc3_accounts",
+          "value": 12,
+          "unit": "count",
+          "dataset_scenario": "40 synthetic RC3 scenarios with six live repeats per scenario",
+          "denominator": "12 ambiguous account requests",
+          "selection_protocol": "Include all attempts, including errors. The revised grader requires matching saved history.",
+          "limitation": "Same scenarios as the previous study. The releases ran at different times.",
+          "evidence_path": "assets/evidence/ghostfolio-rc3-live.json",
+          "json_pointer": "/comparison/rc3/account_clarification/passed"
         }
       ]
     }

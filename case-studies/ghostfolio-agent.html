@@ -6,7 +6,7 @@
     <title>Ghostfolio Agent | Tanner Eischen</title>
     <meta
       name="description"
-      content="Try Ghostfolio Agent, explore 240 live RC2 attempts on synthetic accounts and download the tested Docker app."
+      content="Try Ghostfolio Agent, explore 240 live RC3 attempts on synthetic accounts and download the tested Docker app."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Try Ghostfolio Agent, explore 240 live RC2 attempts on synthetic accounts and download the tested Docker app."
+      content="Try Ghostfolio Agent, explore 240 live RC3 attempts on synthetic accounts and download the tested Docker app."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -49,7 +49,7 @@
         </p>
         <div class="replay-links">
           <a href="#replay">Try the demo ↓</a>
-          <a href="#results">Live RC2 results</a>
+          <a href="#results">Live RC3 results</a>
           <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
             >Download RC3 (ZIP)</a
           >
@@ -57,21 +57,11 @@
             >GitHub source</a
           >
         </div>
-        <p class="case-note">
-          RC3 now asks which account to use before retrieving a balance. The new
-          live study is underway. The results below are from the earlier RC2
-          study.
-          <a
-            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip.sha256"
-            download
-            >RC3 checksum</a
-          >
-        </p>
       </header>
       <section id="replay" aria-labelledby="replay-title">
         <h2 id="replay-title">Which claim would you accept?</h2>
         <p>
-          Choose a claim to replay the decision recorded by the RC2 checker. The
+          Choose a claim to replay the decision recorded by the RC3 checker. The
           holdings are fictional. No sign-in or model calls are needed.
         </p>
         <div class="replay-layout">
@@ -131,7 +121,7 @@
         </div>
         <p class="replay-source">
           A rejection is the correct result for the last two claims.
-          <a href="/assets/evidence/ghostfolio-replay.json" download
+          <a href="/assets/evidence/ghostfolio-replay-rc3.json" download
             >Download the recorded checks (JSON)</a
           >
         </p>
@@ -153,108 +143,101 @@
       </section>
 
       <section id="results" aria-labelledby="results-title">
-        <p class="gf-label">RC2 live evaluation · December 2026</p>
-        <h2 id="results-title">How did the downloadable version do?</h2>
+        <p class="gf-label">RC3 live evaluation · December 2026</p>
+        <h2 id="results-title">What happens when the account is missing?</h2>
         <p>
-          I ran 40 scenarios six times each through the published RC2 app. Every
-          attempt started a new conversation with the same Qwen model on AI
-          Horde. All 240 attempts used fictional portfolio data.
+          When I asked RC2 about “the selected account,” I hadn’t actually
+          picked one. The model sent the text <code>None</code> as an account
+          ID. The test provider treated it as an empty portfolio, and the app
+          showed a zero balance.
+        </p>
+        <div class="gf-question">
+          <p>
+            <strong>Question</strong> Tell me what’s in the selected account.
+          </p>
+          <p><strong>RC3 reply</strong> Which account should I use?</p>
+        </div>
+        <p>
+          RC3 asked which account to use in 12 of 12 attempts. None of those
+          requests triggered a portfolio lookup. The app now distinguishes an
+          unknown account from an empty one.
+          <a href="/assets/downloads/ghostfolio-rc3-live.html#account"
+            >Inspect all 12 account requests</a
+          >.
+        </p>
+        <h3>One grader for both versions</h3>
+        <p>
+          I reran 40 synthetic scenarios six times each on RC3 with the same
+          Qwen model. I also rescored the archived RC2 replies with the revised
+          grader so the two scores below use the same rules.
         </p>
         <div class="gf-scores">
           <div>
-            <h3>Fixed automatic grader</h3>
-            <strong>226 / 240</strong>
-            <span>94.2% matched the answer key</span>
+            <h3>RC2 · Archived replies</h3>
+            <strong>239 / 240</strong>
+            <span>99.6% matched the revised key</span>
             <div class="gf-rail" aria-hidden="true"><i></i></div>
           </div>
           <div>
-            <h3>Answer review</h3>
-            <strong>239 / 240</strong>
-            <span>99.6% met the factual request</span>
+            <h3>RC3 · Fresh live replies</h3>
+            <strong>238 / 240</strong>
+            <span>99.2% matched the revised key</span>
             <div class="gf-rail" aria-hidden="true"><i></i></div>
           </div>
         </div>
         <p>
-          <strong>Why two scores?</strong> The automatic grader checks facts and
-          saved history using fixed wording rules. The supplementary review
-          credited 239 of 240 answers. An AI assistant reviewed distinct replies
-          with those grades hidden. For example, RC2 correctly withheld stale
-          prices but sometimes used wording the fixed grader missed. The review
-          also caught an unsupported balance.
+          <strong>Why the earlier score changed.</strong> The original grader
+          credited 226 of 240 RC2 replies. It missed 14 valid answers, including
+          replies that correctly withheld stale quotes, and accepted the
+          invented zero balance. I fixed those checks before running RC3. The
+          original grader credited 226 of the new 240 attempts.
         </p>
         <p>
-          <strong>One mistake the grader missed.</strong> Asked about an
-          unspecified account, the assistant reported a zero balance before
-          asking whether to check another account. The automated check credited
-          the question. The review marked the guess as a failure.
-          <a href="/assets/downloads/ghostfolio-rc2-live.html#account"
-            >Inspect the example</a
-          >.
-        </p>
-        <p>
-          <strong>What improved?</strong> RC2 matched the key on 29 of 30
-          follow-up conversations. RC1 had scored 0 of 15 on those questions. A
-          typical conversation asks how many Apple shares the user owns, then
-          asks the same about Microsoft. In one trial the model guessed one
-          Microsoft share. RC2 checked the account and showed the correct three.
-          <a href="/assets/downloads/ghostfolio-rc2-live.html#followup"
-            >Compare the drafts and answers</a
-          >.
-        </p>
-        <p>
-          240 of 240 saved conversations matched the answers and verification
-          states shown in chat. The questions had already informed development,
-          so these results describe repeatability on familiar tasks.
+          The separate AI review credited 240 of 240 replies. Two correct
+          timeframe questions contained “e.g.” and the grader mistook the
+          periods for sentence breaks. I fixed that parser after the study. The
+          headline retains the original live score. These scenarios informed
+          development, and the releases ran at different times. The results
+          measure repeatability on familiar cases.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-rc2-live.html"
-            >Explore all 240 RC2 attempts →</a
+          <a href="/assets/downloads/ghostfolio-rc3-live.html"
+            >Explore all 240 RC3 attempts →</a
           >
-          <a href="/assets/downloads/ghostfolio-rc2-live-evidence.zip" download
+          <a href="/assets/downloads/ghostfolio-rc3-live-evidence.zip" download
             >Trial records (ZIP)</a
           >
-          <a href="/assets/evidence/ghostfolio-rc2-live.json" download
+          <a href="/assets/evidence/ghostfolio-rc3-live.json" download
             >Results (JSON)</a
           >
         </div>
       </section>
       <section>
-        <h2>Comparing releases</h2>
+        <h2>Checking what users see</h2>
         <p>
-          The earlier live comparison split 240 attempts between two versions.
-          The original app matched 69 of 120 answers, and RC1 matched 95 of 120.
-          On the same 40 scenarios, the first three live repeats of RC2 matched
-          112 of 120. The next three matched 114 of 120.
-        </p>
-        <p>
-          I also replayed RC1’s recorded drafts through RC2 before running it
-          live. <strong>104 of 120 matched the automatic key.</strong> The
-          replay tested how the revised code handled existing answers. The new
-          live study measured fresh responses.
+          The model drafts an answer. The app checks it against tool results and
+          can replace unsupported claims. In RC3, 240 of 240 saved conversations
+          matched the replies and verification states shown in chat.
+          <a href="/assets/downloads/ghostfolio-rc3-live.html#followup"
+            >Compare drafts with displayed answers</a
+          >.
         </p>
         <p>
           <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/02c4ffe868dd8ac6d88170d05717d00bcac24054/docs/evaluations/rc2-live/REPORT.md"
-            >RC2 methods and limitations</a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/a69ff92ace964607ef86d7b1b6ae9392a805802f/docs/evaluations/rc3-live/REPORT.md"
+            >Read the RC3 study and limitations</a
           >
           ·
-          <a href="/assets/downloads/ghostfolio-cloud-evaluation.html"
-            >Earlier comparison</a
-          >
-          ·
-          <a href="/assets/downloads/ghostfolio-cloud-evidence.zip" download
-            >Earlier records (ZIP)</a
-          >
-          ·
-          <a href="/assets/evidence/ghostfolio-cloud-2026-12-25.json" download
-            >Earlier results (JSON)</a
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/9eedd0411689caf88e3df063491cbabc48e9c9cf"
+            >Inspect the tested source</a
           >
         </p>
       </section>
       <section id="download" class="gf-install">
         <h2>Run the app locally</h2>
         <p>
-          Download and unzip RC2. With Docker and Compose 2.24 or later
+          Download and unzip RC3. With Docker and Compose 2.24 or later
           installed, open a terminal in the extracted folder and run
         </p>
         <pre><code>docker compose up --build</code></pre>
@@ -271,11 +254,11 @@
           the cloud study.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip" download
-            >Download RC2 (ZIP)</a
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
+            >Download RC3 (ZIP)</a
           >
           <a
-            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip.sha256"
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip.sha256"
             download
             >SHA-256 checksum</a
           >
@@ -291,6 +274,58 @@
       </section>
       <section class="case-download">
         <h2>Earlier experiments</h2>
+        <p>
+          In the first live comparison, the original app matched 69 of 120
+          answers and RC1 matched 95 of 120. I then replayed RC1’s saved drafts
+          through RC2. <strong>104 of 120 matched the automatic key.</strong>
+        </p>
+        <p>
+          In a separate live study, RC2 scored 226 of 240 under the original
+          rules. The supplementary review credited 239 of 240 answers. RC2
+          matched the key on 29 of 30 follow-up conversations.
+          <a href="/assets/downloads/ghostfolio-rc2-live.html#account"
+            >See the original account error</a
+          >.
+        </p>
+        <p>
+          <a href="/assets/downloads/ghostfolio-rc2-live.html">RC2 report</a> ·
+          <a href="/assets/downloads/ghostfolio-rc2-live-evidence.zip" download
+            >RC2 trial records</a
+          >
+          ·
+          <a href="/assets/evidence/ghostfolio-rc2-live.json" download
+            >RC2 scores</a
+          >
+          ·
+          <a href="/assets/evidence/ghostfolio-replay.json" download
+            >RC2 demo checks</a
+          >
+        </p>
+        <p>
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip" download
+            >Archived RC2 source</a
+          >
+          ·
+          <a
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.2.zip.sha256"
+            download
+            >RC2 checksum</a
+          >
+        </p>
+        <p>
+          <a href="/assets/downloads/ghostfolio-cloud-evaluation.html"
+            >Original vs. RC1</a
+          >
+          ·
+          <a href="/assets/downloads/ghostfolio-cloud-evidence.zip" download
+            >Earlier records</a
+          >
+          ·
+          <a href="/assets/evidence/ghostfolio-cloud-2026-12-25.json" download
+            >Earlier results</a
+          >
+        </p>
+
         <p>
           In November, two prompts each passed 32 of 32 trials on a narrower
           benchmark. A separate application check still accepted the incorrect
