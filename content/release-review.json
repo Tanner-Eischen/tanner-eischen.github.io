@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Ghostfolio Agent RC2 live evaluation, report downloads and three shared cards.",
+  "scope": "Ghostfolio Agent RC3 downloadable archive",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "Reviewed synthetic evaluation inputs, outputs and public downloads.",
-      "evidence": "content/publication-asset-review-rc2-live.json",
-      "evidence_sha256": "a13e0d00811ac17fa9705c50962b32e754920a413d292310e2e23246436e3cac"
+      "reason": "The RC3 archive contains the project source, synthetic tests and license. Verified that its checksum matches the tested build.",
+      "evidence": "reports/ghostfolio-rc3-download/browser.json",
+      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Chrome checked 240 RC2 records, both scoring modes, corrections, filtering and downloads at three widths. The demo and all three cards were checked again.",
-      "evidence": "reports/ghostfolio-rc2-live/browser.json",
-      "evidence_sha256": "841a24e78d5450e62bfcff48a39be951ab9dba1ea293f5fa34b9b11cd5096167"
+      "reason": "Chrome checked the case study, release archive, checksum and existing results.",
+      "evidence": "reports/ghostfolio-rc3-download/browser.json",
+      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested publication of the new live RC2 results on both repositories.",
-      "evidence": "content/owner-release-instruction-rc2-live.json",
-      "evidence_sha256": "f36df5d9d95f74a7c9b2fa7be772611392aae6bdf983e3c32a4747a921277b94"
+      "reason": "The owner requested publication of the fixes in progress.",
+      "evidence": "reports/ghostfolio-rc3-download/browser.json",
+      "evidence_sha256": "ac0d39c07c729809df203558d0ea1755870de14aa153a923f9e38c5f289ed211"
     }
   ]
 }

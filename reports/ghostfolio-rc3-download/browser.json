@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-26",
+  "content_fingerprint": "4d4b84a0b6fe54f8e27d5ba5d688e86934f8018d9f8e52ef66e776e6bf5f21cd",
+  "scope": "Publish the verified RC3 archive while retaining the earlier RC2 study",
+  "tests": [
+    "All four keyboard decisions, explanations, results and layout at 390 px",
+    "Live report totals, 240 trials, scoring modes, filters, paging and disclosures at 390 px",
+    "All four keyboard decisions, explanations, results and layout at 768 px",
+    "Live report totals, 240 trials, scoring modes, filters, paging and disclosures at 768 px",
+    "All four keyboard decisions, explanations, results and layout at 1366 px",
+    "Downloaded RC3, verified SHA-256 and matched report and trial files to build manifest",
+    "Verified live result summary against the 240-attempt manifest",
+    "Live report totals, 240 trials, scoring modes, filters, paging and disclosures at 1366 px",
+    "Four readable decisions and RC2 results with JavaScript disabled",
+    "Card, image and links on /",
+    "Card, image and links on /for/ai-evaluation/",
+    "Card, image and links on /for/software/"
+  ],
+  "sha256": {
+    "ghostfolio-agent-0.2.0-rc.3.zip": "0418d35ac4f800393542f7911abac349869f1959514df65d802320234362b8a4",
+    "ghostfolio-agent-0.2.0-rc.3.zip.sha256": "de4f7a0ee96e08b8532824560d3e61e511e62b39e4a9078175944e0a598cd4f0",
+    "ghostfolio-cloud-evidence.zip": "4b595e5fb360ba6bd0a8a707c180630ecf4b9974e519f4fa17287ce0a006f0aa",
+    "ghostfolio-cloud-evaluation.html": "a424b82393d59b73a1cf4711a78e4d1d11ecdd789e7cc194930f9fbffc460a2a",
+    "ghostfolio-rc2-live-evidence.zip": "3cfc332f437570bf647b64a63856b4532c37b4c6eec0318a5a8067da233a5a7e",
+    "ghostfolio-rc2-live.html": "635bc5881871fd01df4c7bec5c43fa6836aa1e4c6a26d4b0ec07b787649c65a8"
+  },
+  "browser": "158.0.8127.108",
+  "owner_instruction": "The owner requested publication of the fixes in progress.",
+  "assets": "The RC3 archive contains the project source, synthetic tests and license. Verified that its checksum matches the tested build."
+}
