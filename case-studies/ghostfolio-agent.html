@@ -6,7 +6,7 @@
     <title>Ghostfolio Agent | Tanner Eischen</title>
     <meta
       name="description"
-      content="Try Ghostfolio Agent, explore 240 live RC3 attempts on synthetic accounts and download the tested Docker app."
+      content="Ask questions about a Ghostfolio portfolio. Compare three models on synthetic accounts, inspect the evidence behind each answer and download the Docker app."
     />
     <link rel="icon" href="../favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="Ghostfolio Agent | Tanner Eischen" />
     <meta
       property="og:description"
-      content="Try Ghostfolio Agent, explore 240 live RC3 attempts on synthetic accounts and download the tested Docker app."
+      content="Ask questions about a Ghostfolio portfolio. Compare three models on synthetic accounts, inspect the evidence behind each answer and download the Docker app."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -43,15 +43,21 @@
       <header class="case-head">
         <h1>Ghostfolio Agent</h1>
         <p class="case-intro">
-          My portfolio assistant accepted a $180 share price as the total of a
-          $30,000 account. I changed how it matches numbers to financial
-          records, then tested what visitors would actually see in chat.
+          I built an assistant so you can ask questions about your Ghostfolio
+          accounts and holdings. At one point it accepted a $180 share price as
+          the total of a $30,000 portfolio. Both numbers were in the data. That
+          was the problem with my first check.
         </p>
         <div class="replay-links">
-          <a href="#replay">Try the demo ↓</a>
-          <a href="#results">Live RC3 results</a>
-          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
-            >Download RC3 (ZIP)</a
+          <a href="/assets/downloads/ghostfolio-agent-lab.html"
+            >Follow one answer →</a
+          >
+          <a href="/assets/downloads/ghostfolio-agent-lab.html#models"
+            >Compare three models</a
+          >
+          <a href="#replay">Try the checker ↓</a>
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip" download
+            >Download RC4 (ZIP)</a
           >
           <a href="https://github.com/Tanner-Eischen/ghostfolio-agent"
             >GitHub source</a
@@ -142,8 +148,147 @@
         </p>
       </section>
 
+      <section id="comparison" aria-labelledby="compare-title">
+        <p class="gf-label">RC4 · Live model comparison</p>
+        <h2 id="compare-title">What did the model actually get right?</h2>
+        <p>
+          In one of my tests I asked about Apple and then Microsoft. The model
+          said I owned one Microsoft share. The test account held three. If I’d
+          only looked at the saved answer, I would have given the model credit
+          for something my code fixed.
+          <a href="/assets/downloads/ghostfolio-agent-lab.html"
+            >Step through that RC3 conversation</a
+          >.
+        </p>
+        <p>
+          So this time I saved both. I gave Qwen4, Qwen3 and Llama the same set
+          of fictional portfolios. I kept six controls separate and ran each of
+          the 16 new questions once per model. I used free community inference
+          on AI Horde. No personal holdings went into this test.
+        </p>
+        <div class="gf-question">
+          <p>
+            <strong>Draft</strong> The raw drafts matched the key on 29 of 48
+            attempts.
+          </p>
+          <p>
+            <strong>Final</strong> The app matched the answer key on 28 of 48
+            held-out attempts.
+          </p>
+        </div>
+        <table class="gf-models">
+          <caption>
+            Answer key matches and median app time
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Draft</th>
+              <th scope="col">Final</th>
+              <th scope="col">Median</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Qwen4</th>
+              <td>13/16</td>
+              <td>
+                <span aria-hidden="true" class="gf-bar"
+                  ><i class="gf-count-14"></i></span
+                >14/16
+              </td>
+              <td>6.54 s</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen3</th>
+              <td>14/16</td>
+              <td>
+                <span aria-hidden="true" class="gf-bar"
+                  ><i class="gf-count-12"></i></span
+                >12/16
+              </td>
+              <td>19.38 s</td>
+            </tr>
+            <tr>
+              <th scope="row">Llama</th>
+              <td>2/16</td>
+              <td>
+                <span aria-hidden="true" class="gf-bar"
+                  ><i class="gf-count-2"></i></span
+                >2/16
+              </td>
+              <td>9.34 s</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Llama never called a tool through this provider. Its two passes were
+          clarification questions. The grader marked 19 final answers incomplete
+          and flagged one for an extra claim. All 48 requests completed.
+        </p>
+        <p>
+          My checker cost me a correct answer overall. It fixed three drafts and
+          got in the way of four others. Twice, Qwen3 put MSFT on one line and
+          the correct share count on the next. My code couldn’t put the two
+          together.
+        </p>
+        <p>
+          The flagged answer is worth a look. I asked for just the brokerage
+          balance. Qwen3 gave me the right number ($106.25), then added that I
+          owned five shares of Apple. Also true. I kept the failing grade
+          because I’d asked for the balance alone.
+        </p>
+        <p>
+          Compare a separate run without tools to the raw draft, verification
+          decision and saved answer. Open the evidence to check the numbers and
+          token counts yourself.
+        </p>
+        <div class="replay-links">
+          <a href="/assets/downloads/ghostfolio-agent-lab.html#models"
+            >Compare the recordings →</a
+          >
+          <a href="/assets/downloads/ghostfolio-rc4-evidence.zip" download
+            >Trial records (ZIP)</a
+          >
+          <a href="/assets/evidence/ghostfolio-rc4.json" download
+            >Score breakdown (JSON)</a
+          >
+        </div>
+        <h3>A literal “null” made it through</h3>
+        <p>
+          When I asked for my total portfolio value, Qwen4 supplied the word
+          <code>null</code> as the account ID. The app asked which account I
+          meant. I hadn’t asked about any one account. I changed the app to make
+          a fresh lookup when the question clearly specifies the whole
+          portfolio. An ambiguous selection still requires clarification.
+        </p>
+        <p>
+          I reran the three affected control questions on all three models.
+          Qwen4 sent the same <code>null</code> argument again. This time the
+          app looked up the portfolio and returned $30,000. The follow-up
+          matched the key on 7 of 9 attempts. The 48 attempts above are from the
+          frozen build before that fix. I haven’t counted the retest as new
+          held-out evidence.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c471ea7c84ec41492533d34deb40b820ccefe763/docs/evaluations/rc4/REPORT.md"
+            >Method, limits and results by model</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/23e32a041b7cf7358ce6789acf1b311ede0e318b"
+            >Tested source</a
+          >
+          ·
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c471ea7c84ec41492533d34deb40b820ccefe763/docs/OPERATIONS.md"
+            >Data handling and reliability</a
+          >
+        </p>
+      </section>
       <section id="results" aria-labelledby="results-title">
-        <p class="gf-label">RC3 live evaluation · December 2026</p>
+        <p class="gf-label">Earlier RC3 evaluation · December 2026</p>
         <h2 id="results-title">What happens when the account is missing?</h2>
         <p>
           When I asked RC2 about “the selected account,” I hadn’t actually
@@ -237,7 +382,7 @@
       <section id="download" class="gf-install">
         <h2>Run the app locally</h2>
         <p>
-          Download and unzip RC3. With Docker and Compose 2.24 or later
+          Download and unzip RC4. With Docker and Compose 2.24 or later
           installed, open a terminal in the extracted folder and run
         </p>
         <pre><code>docker compose up --build</code></pre>
@@ -254,11 +399,11 @@
           the cloud study.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
-            >Download RC3 (ZIP)</a
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip" download
+            >Download RC4 (ZIP)</a
           >
           <a
-            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip.sha256"
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip.sha256"
             download
             >SHA-256 checksum</a
           >
@@ -274,6 +419,17 @@
       </section>
       <section class="case-download">
         <h2>Earlier experiments</h2>
+        <p>
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
+            >Archived RC3 source</a
+          >
+          ·
+          <a
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip.sha256"
+            download
+            >RC3 checksum</a
+          >
+        </p>
         <p>
           In the first live comparison, the original app matched 69 of 120
           answers and RC1 matched 95 of 120. I then replayed RC1’s saved drafts

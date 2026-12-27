@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "scope": "Ghostfolio Agent RC4, comparison lab, independent key and downloads",
+  "review": "The model calls use synthetic portfolios. Source packaging excludes credentials, runtime state and model weights. The site reuses the project illustration.",
+  "study_commit": "23e32a041b7cf7358ce6789acf1b311ede0e318b",
+  "release_commit": "c471ea7c84ec41492533d34deb40b820ccefe763",
+  "files": {
+    "assets/downloads/ghostfolio-agent-lab.html": "82f754b4cc47523059241e0659cfca373024f4addc7190169d42d09b57a8a5d1",
+    "assets/downloads/ghostfolio-rc4-evidence.zip": "ff66696ff4cd7839eee19583cdf66e314868d1ac33035f1b8de4f271224f2da1",
+    "assets/evidence/ghostfolio-rc4.json": "ebceb8d963c77cfe2f860e75513cd1c4740caa8a611c5a41bf5453ecf48996f0",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip": "a8db233a08ffcc0dbd9c56ac94e83875613dde92ed3d2a39b21e46495d253ab7",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip.sha256": "8c83e157f1b37150efe87757ffd6309c93ebc49efc6e732866a2dc9fb4d186d6",
+    "assets/images/ghostfolio-checks.svg": "6e873ede3b6e871940b7c91b768d3f24ed171958d74fb2d2772de57da8725e97"
+  }
+}

@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Ghostfolio Agent RC3 results, app and evidence downloads, and project cards.",
+  "scope": "Ghostfolio Agent RC4, lab, controls, held-out results, retest and project cards.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "Reviewed synthetic inputs and responses, application code and public downloads.",
-      "evidence": "content/publication-asset-review-rc3-live.json",
-      "evidence_sha256": "59346d54ab98152d94d56d68ea3a463c09224f4c7d48430b4cfd7516463a09e7"
+      "reason": "Checked the synthetic records, application archive and project assets.",
+      "evidence": "content/publication-asset-review-rc4.json",
+      "evidence_sha256": "d50286b83c006760aa63b61f2b71a0b6a4419398609411351af10ccdb2a48cb5"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Chrome checked all 240 RC3 records, the 12 account requests, both graders, the review, three project cards, filters and downloads. The demo and summary were checked without JavaScript.",
-      "evidence": "reports/ghostfolio-rc3-live/browser.json",
-      "evidence_sha256": "7a8119e7dae26f20c6146c1c27d9acbe3ff5991aada73bc6fd7a74d1c56d9ccf"
+      "reason": "Chrome exercised the four recorded conversations and 25 case selections across all four stages at three widths, the RC3 archive, keyboard and script-free fallback, download checksums and three project cards.",
+      "evidence": "reports/ghostfolio-rc4/browser.json",
+      "evidence_sha256": "78d7d503b84a353935da5368a0fa09f978c8c7cc21a5ccb664173e52cc882229"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested the RC3 fixes, live retest and publication.",
-      "evidence": "content/owner-release-instruction-rc3-live.json",
-      "evidence_sha256": "29e6d899ce9b402a459adc1ee1effa93126a0a0a79c84ea8608c326616bec7d1"
+      "reason": "The owner requested the improvements, free cloud evaluation and publication.",
+      "evidence": "content/owner-release-instruction-rc4.json",
+      "evidence_sha256": "f48e41820955c06d733bafd62f3ea805185742bc09b5b5998c589517ea1a6748"
     }
   ]
 }
