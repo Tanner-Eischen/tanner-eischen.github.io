@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-28",
+  "content_fingerprint": "65ca5ef17a9cdf447f1df174dd5e69bee434e9e2509389566bb3984565ff86d5",
+  "scope": "Ghostfolio case study and all three shared cards",
+  "tests": [
+    "All four keyboard decisions, explanations, results and layout at 390 px",
+    "Live report totals, 240 trials, account filter, both graders, review, paging and corrections at 390 px",
+    "All execution stages, 25 case selections, four stages and three models at 390 px",
+    "All four keyboard decisions, explanations, results and layout at 768 px",
+    "Live report totals, 240 trials, account filter, both graders, review, paging and corrections at 768 px",
+    "All execution stages, 25 case selections, four stages and three models at 768 px",
+    "All four keyboard decisions, explanations, results and layout at 1366 px",
+    "Downloaded RC5, verified SHA-256 and matched report and trial files to build manifest",
+    "Verified the RC3, RC4 and RC5 releases and score archive with 75 primary RC5 attempts",
+    "Verified live result summary against the 240-attempt manifest",
+    "Live report totals, 240 trials, account filter, both graders, review, paging and corrections at 1366 px",
+    "All execution stages, 25 case selections, four stages and three models at 1366 px",
+    "Four readable decisions and RC3 results with JavaScript disabled",
+    "Card, image and links on /",
+    "Card, image and links on /for/ai-evaluation/",
+    "Card, image and links on /for/software/"
+  ],
+  "sha256": {
+    "ghostfolio-agent-0.2.0-rc.5.zip": "0a7363062a409bd4be7fe680058f209c5028c9116327710f927c7bc70ae59c8f",
+    "ghostfolio-agent-0.2.0-rc.5.zip.sha256": "028e5942b88e5e3098042dafa73e1e7e490307c1cd0feccbeff2f6aa4b71364e",
+    "ghostfolio-rc5-evidence.zip": "52f540002f2fb6bff1712fae5c4acfff9efcb5121fb3ccc2403e1b856cfe9c70",
+    "ghostfolio-agent-0.2.0-rc.4.zip": "a8db233a08ffcc0dbd9c56ac94e83875613dde92ed3d2a39b21e46495d253ab7",
+    "ghostfolio-agent-0.2.0-rc.4.zip.sha256": "8c83e157f1b37150efe87757ffd6309c93ebc49efc6e732866a2dc9fb4d186d6",
+    "ghostfolio-agent-0.2.0-rc.3.zip": "0418d35ac4f800393542f7911abac349869f1959514df65d802320234362b8a4",
+    "ghostfolio-agent-0.2.0-rc.3.zip.sha256": "de4f7a0ee96e08b8532824560d3e61e511e62b39e4a9078175944e0a598cd4f0",
+    "ghostfolio-agent-lab.html": "b78d6bc2a82ae93f9ad79e486270993387fb133d98ca3bdb4f6eb8b2aa564d06",
+    "ghostfolio-rc4-evidence.zip": "ff66696ff4cd7839eee19583cdf66e314868d1ac33035f1b8de4f271224f2da1",
+    "ghostfolio-agent-0.2.0-rc.2.zip": "02d0bc9c711bf1da991ef5ca3757718619a89ec48dcd2119c0e50e543cd739dd",
+    "ghostfolio-agent-0.2.0-rc.2.zip.sha256": "b1b53ad7ff874f6a62a3def523b87507bea4b3a7ae8178a0dc11839b11952562",
+    "ghostfolio-rc2-live-evidence.zip": "3cfc332f437570bf647b64a63856b4532c37b4c6eec0318a5a8067da233a5a7e",
+    "ghostfolio-rc2-live.html": "635bc5881871fd01df4c7bec5c43fa6836aa1e4c6a26d4b0ec07b787649c65a8",
+    "ghostfolio-cloud-evidence.zip": "4b595e5fb360ba6bd0a8a707c180630ecf4b9974e519f4fa17287ce0a006f0aa",
+    "ghostfolio-cloud-evaluation.html": "a424b82393d59b73a1cf4711a78e4d1d11ecdd789e7cc194930f9fbffc460a2a",
+    "ghostfolio-rc3-live-evidence.zip": "bea8c0891564af333e857dbf48137bbffd108f0cc70f72addfc2d0a60a1ed964",
+    "ghostfolio-rc3-live.html": "b1eb823cf02edb4c35d66a07c176d1825f7f1f02e702bf38cf6ff9626aca245a"
+  },
+  "browser": "158.0.8127.108"
+}

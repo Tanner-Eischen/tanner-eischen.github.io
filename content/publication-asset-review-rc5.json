@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-28",
+  "scope": "Ghostfolio Agent RC5, paired comparison lab and downloads",
+  "review": "Fictional portfolios and recorded cloud replies only. No account credentials, runtime state or model weights are part of the release.",
+  "release_commit": "c6777c65d29b7026116455e43a5f43565cd6686f",
+  "files": {
+    "assets/downloads/ghostfolio-agent-lab.html": "b78d6bc2a82ae93f9ad79e486270993387fb133d98ca3bdb4f6eb8b2aa564d06",
+    "assets/downloads/ghostfolio-rc5-evidence.zip": "52f540002f2fb6bff1712fae5c4acfff9efcb5121fb3ccc2403e1b856cfe9c70",
+    "assets/evidence/ghostfolio-rc5.json": "6f5250700cf21bef6a363774eb7f1f0154b7d1db683a319d54b2d56f1965800a",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip": "0a7363062a409bd4be7fe680058f209c5028c9116327710f927c7bc70ae59c8f",
+    "assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip.sha256": "028e5942b88e5e3098042dafa73e1e7e490307c1cd0feccbeff2f6aa4b71364e",
+    "assets/images/ghostfolio-checks.svg": "6e873ede3b6e871940b7c91b768d3f24ed171958d74fb2d2772de57da8725e97"
+  }
+}

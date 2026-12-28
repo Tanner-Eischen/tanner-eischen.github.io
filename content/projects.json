@@ -265,16 +265,19 @@
       "title": "Ghostfolio Agent",
       "category": "Application evaluation",
       "short_summary": "I built a portfolio assistant that checks answers against account records and market quotes.",
-      "contribution": "I built the portfolio assistant, linked financial claims to tool results, and evaluated three models with the independent answer key.",
+      "contribution": "I fixed multiline share verification, added independent reads for missing tool calls and compared 75 paired trials on three free models.",
       "current_readiness": "local_evidence",
-      "source_revision": "c471ea7c84ec41492533d34deb40b820ccefe763",
+      "source_revision": "c6777c65d29b7026116455e43a5f43565cd6686f",
       "source_access": "public",
       "source_repository": "Tanner-Eischen/ghostfolio-agent",
       "source_url": "https://github.com/Tanner-Eischen/ghostfolio-agent",
-      "demo_url": "/assets/downloads/ghostfolio-agent-lab.html",
+      "demo_url": "/assets/downloads/ghostfolio-agent-lab.html#models",
       "report_url": "assets/downloads/ghostfolio-agent-lab.html",
-      "verification_date": "2026-12-27",
+      "verification_date": "2026-12-28",
       "evidence": [
+        "assets/evidence/ghostfolio-rc5.json",
+        "assets/downloads/ghostfolio-rc5-evidence.zip",
+        "assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip",
         "assets/evidence/ghostfolio-rc4.json",
         "assets/downloads/ghostfolio-rc4-evidence.zip",
         "assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip",
@@ -293,7 +296,7 @@
         "content/source-snapshots/ghostfolio-agent-readme.txt"
       ],
       "limits": [
-        "One attempt per held-out question and model. Synthetic records. The follow-up tests reuse three controls."
+        "The regression questions were public before this run. An app read can recover a missed model call. The study uses synthetic accounts."
       ],
       "pages": [
         "index.html",
@@ -309,7 +312,7 @@
       },
       "card": {
         "case_url": "/case-studies/ghostfolio-agent.html",
-        "evidence_line": "RC4 matched the answer key on 28 of 48 held-out attempts across three models.",
+        "evidence_line": "RC5 matched the key on 70 of 75 attempts, compared with 46 for RC4.",
         "scope_line": "RC3 matched the revised answer key on 238 of 240 live attempts. The same grader credited 239 of 240 archived RC2 replies. I also tested whether the app asks for a missing account before showing a balance.",
         "tags": ["LangGraph", "FastAPI", "Model evaluation"],
         "actions": [
@@ -318,8 +321,8 @@
             "url": "/case-studies/ghostfolio-agent.html"
           },
           {
-            "label": "Download RC4 (ZIP)",
-            "url": "/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip"
+            "label": "Download RC5 (ZIP)",
+            "url": "/assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip"
           }
         ]
       }

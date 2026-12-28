@@ -1,0 +1,5 @@
+{
+  "date": "2026-12-28",
+  "scope": "Ghostfolio Agent and its case study on GitHub Pages",
+  "instruction": "Fix multiline verification and inconsistent tool calling, rerun all 75 evaluations on the same free cloud models and publish the results on GitHub and the personal website."
+}

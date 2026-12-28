@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "scope": "Ghostfolio Agent RC4, lab, controls, held-out results, retest and project cards.",
+  "scope": "Ghostfolio Agent RC5, matched model trials, new archive, interactive comparison and project cards.",
   "gates": [
     {
       "id": "asset-rights-review",
       "state": "satisfied",
-      "reason": "Checked the synthetic records, application archive and project assets.",
-      "evidence": "content/publication-asset-review-rc4.json",
-      "evidence_sha256": "d50286b83c006760aa63b61f2b71a0b6a4419398609411351af10ccdb2a48cb5"
+      "reason": "Checked synthetic evidence, the release ZIP and project-owned assets.",
+      "evidence": "content/publication-asset-review-rc5.json",
+      "evidence_sha256": "960a7d5fbcd386ce4dd61d6afa633cd1e0038d9d1a50533dfdce86ad3efc443d"
     },
     {
       "id": "interactive-verification",
       "state": "satisfied",
-      "reason": "Chrome exercised the four recorded conversations and 25 case selections across all four stages at three widths, the RC3 archive, keyboard and script-free fallback, download checksums and three project cards.",
-      "evidence": "reports/ghostfolio-rc4/browser.json",
-      "evidence_sha256": "78d7d503b84a353935da5368a0fa09f978c8c7cc21a5ccb664173e52cc882229"
+      "reason": "Chrome exercised the four recorded conversations and 25 case selections across all four stages at three widths, RC4 and RC5 evidence, the RC3 archive, keyboard and script-free fallback, download checksums and three project cards.",
+      "evidence": "reports/ghostfolio-rc5/browser.json",
+      "evidence_sha256": "0891617424b23c1a11d9321ce8577e59223c13939bcfb602f249869aaffba6dc"
     },
     {
       "id": "publication-approval",
       "state": "satisfied",
-      "reason": "The owner requested the improvements, free cloud evaluation and publication.",
-      "evidence": "content/owner-release-instruction-rc4.json",
-      "evidence_sha256": "f48e41820955c06d733bafd62f3ea805185742bc09b5b5998c589517ea1a6748"
+      "reason": "The project owner requested both fixes, the 75-trial rerun and publication.",
+      "evidence": "content/owner-release-instruction-rc5.json",
+      "evidence_sha256": "80fd35d17441f99ae792f71ed597326e3931824e24a1062561be3153d11a7280"
     }
   ]
 }

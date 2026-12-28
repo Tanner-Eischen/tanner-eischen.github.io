@@ -49,21 +49,172 @@
           was the problem with my first check.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-agent-lab.html"
-            >Follow one answer →</a
-          >
           <a href="/assets/downloads/ghostfolio-agent-lab.html#models"
-            >Compare three models</a
+            >Compare RC4 and RC5 →</a
+          >
+          <a href="#comparison">See the results</a>
+          <a href="/assets/downloads/ghostfolio-agent-lab.html"
+            >Follow one answer</a
           >
           <a href="#replay">Try the checker ↓</a>
-          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip" download
-            >Download RC4 (ZIP)</a
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip" download
+            >Download RC5 (ZIP)</a
           >
           <a href="https://github.com/Tanner-Eischen/ghostfolio-agent"
             >GitHub source</a
           >
         </div>
       </header>
+      <section id="comparison" aria-labelledby="compare-title">
+        <p class="gf-label">RC5 · December 2026 · Free cloud evaluation</p>
+        <h2 id="compare-title">A line break cost me two correct answers.</h2>
+        <p>
+          I asked how many Microsoft shares I owned in two test portfolios.
+          Qwen3 got both right. My checker threw out both answers because it
+          expected the ticker and share count on the same line.
+        </p>
+        <div class="gf-example">
+          <div>
+            <span>Qwen3 draft</span><samp>MSFT<br />7.5 shares</samp>
+          </div>
+          <div>
+            <span>Original evidence</span><strong>Accepted</strong
+            ><small>7.5 shares in the account</small>
+          </div>
+          <div>
+            <span>Evidence swapped</span><strong>Rejected</strong
+            ><small>19 shares in the account</small>
+          </div>
+        </div>
+        <p>
+          I saved the drafts and ran each one against both portfolios. The new
+          check accepted the two correct matches and rejected the two swapped
+          ones. Then Qwen3 repeated both two-line answers in the live rerun.
+          This time both made it through to chat.
+          <a
+            href="/assets/downloads/ghostfolio-agent-lab.html?panel=heldout&amp;case=split#models"
+            >Inspect the share-count trial</a
+          >.
+        </p>
+        <h3>What happens when the model skips the lookup?</h3>
+        <p>
+          I asked Llama for two prices. It typed out something that looked like
+          a call to <code>market_data_lookup</code> and gave me $283.11 for
+          MSFT. I checked the log. It hadn’t called anything.
+        </p>
+        <p>
+          It gave me the same $283.11 in the rerun. This time the app made the
+          lookup itself, found $400 in the test data and told me the other quote
+          was missing. Llama still gets zero credit for calling the tool.
+        </p>
+        <div class="replay-links">
+          <a
+            href="/assets/downloads/ghostfolio-agent-lab.html?panel=controls&amp;case=partial#models"
+            >Inspect Llama’s draft and the lookup →</a
+          >
+        </div>
+        <div class="gf-scores">
+          <div>
+            <h3>RC4 · Final answers</h3>
+            <strong>46 / 75</strong><span>40 of 63 lookups covered</span>
+          </div>
+          <div>
+            <h3>RC5 · Final answers</h3>
+            <strong>70 / 75</strong><span>62 of 63 lookups covered</span>
+          </div>
+        </div>
+        <table class="gf-models">
+          <caption>
+            Answers matching the key and independent app reads
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">RC4</th>
+              <th scope="col">RC5</th>
+              <th scope="col">App reads</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Qwen4</th>
+              <td>21/25</td>
+              <td>
+                <span class="gf-bar" aria-hidden="true"
+                  ><i class="gf-score-24"></i></span
+                >24/25
+              </td>
+              <td>1/21</td>
+            </tr>
+            <tr>
+              <th scope="row">Qwen3</th>
+              <td>18/25</td>
+              <td>
+                <span class="gf-bar" aria-hidden="true"
+                  ><i class="gf-score-21"></i></span
+                >21/25
+              </td>
+              <td>0/21</td>
+            </tr>
+            <tr>
+              <th scope="row">Llama</th>
+              <td>7/25</td>
+              <td>
+                <span class="gf-bar" aria-hidden="true"
+                  ><i class="gf-score-25"></i></span
+                >25/25
+              </td>
+              <td>21/21</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Each model got 25 questions. Four needed a clarification. For the
+          other 21, I checked whether the tool returned evidence for the right
+          account, period or symbols. A confirmed missing quote counts as a
+          lookup.
+        </p>
+        <p>
+          On the 16 questions I originally held out for each model, the app went
+          from 28/48 to 46/48. Look at Llama in particular. It went from 2/16 to
+          16/16 without making a single tool call through this provider. The app
+          handled all 14 lookups. The other two questions needed clarification.
+        </p>
+        <p>
+          Both Qwen models got the $106.25 brokerage balance right and still
+          failed that question. I asked for the balance alone. Both added the
+          five shares of Apple. I kept the original grading rule so the
+          comparison stayed consistent.
+        </p>
+        <p>
+          One thing my checker still misses is a phrase like “this holding” in a
+          second sentence. In the scope retest it couldn’t connect that phrase
+          to MSFT and withheld a correct answer.
+        </p>
+        <p>
+          I ran all 75 attempts again with the same grading rules, fictional
+          accounts and free AI Horde models. 26 attempts gained credit and 2
+          lost it. One Qwen3 request timed out. It passed on a separate retry,
+          and I kept the timeout in the score. These questions helped me find
+          the bugs, so this measures how well I fixed them. It doesn’t tell me
+          how often the app will get a new question right.
+        </p>
+        <div class="replay-links">
+          <a href="/assets/downloads/ghostfolio-agent-lab.html#models"
+            >Compare the recordings →</a
+          >
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c6777c65d29b7026116455e43a5f43565cd6686f/docs/evaluations/rc5/REPORT.md"
+            >Method and misses</a
+          >
+          <a href="/assets/downloads/ghostfolio-rc5-evidence.zip" download
+            >Trial records (ZIP)</a
+          >
+          <a href="/assets/evidence/ghostfolio-rc5.json" download
+            >Scores (JSON)</a
+          >
+        </div>
+      </section>
       <section id="replay" aria-labelledby="replay-title">
         <h2 id="replay-title">Which claim would you accept?</h2>
         <p>
@@ -148,145 +299,6 @@
         </p>
       </section>
 
-      <section id="comparison" aria-labelledby="compare-title">
-        <p class="gf-label">RC4 · Live model comparison</p>
-        <h2 id="compare-title">What did the model actually get right?</h2>
-        <p>
-          In one of my tests I asked about Apple and then Microsoft. The model
-          said I owned one Microsoft share. The test account held three. If I’d
-          only looked at the saved answer, I would have given the model credit
-          for something my code fixed.
-          <a href="/assets/downloads/ghostfolio-agent-lab.html"
-            >Step through that RC3 conversation</a
-          >.
-        </p>
-        <p>
-          So this time I saved both. I gave Qwen4, Qwen3 and Llama the same set
-          of fictional portfolios. I kept six controls separate and ran each of
-          the 16 new questions once per model. I used free community inference
-          on AI Horde. No personal holdings went into this test.
-        </p>
-        <div class="gf-question">
-          <p>
-            <strong>Draft</strong> The raw drafts matched the key on 29 of 48
-            attempts.
-          </p>
-          <p>
-            <strong>Final</strong> The app matched the answer key on 28 of 48
-            held-out attempts.
-          </p>
-        </div>
-        <table class="gf-models">
-          <caption>
-            Answer key matches and median app time
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Draft</th>
-              <th scope="col">Final</th>
-              <th scope="col">Median</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Qwen4</th>
-              <td>13/16</td>
-              <td>
-                <span aria-hidden="true" class="gf-bar"
-                  ><i class="gf-count-14"></i></span
-                >14/16
-              </td>
-              <td>6.54 s</td>
-            </tr>
-            <tr>
-              <th scope="row">Qwen3</th>
-              <td>14/16</td>
-              <td>
-                <span aria-hidden="true" class="gf-bar"
-                  ><i class="gf-count-12"></i></span
-                >12/16
-              </td>
-              <td>19.38 s</td>
-            </tr>
-            <tr>
-              <th scope="row">Llama</th>
-              <td>2/16</td>
-              <td>
-                <span aria-hidden="true" class="gf-bar"
-                  ><i class="gf-count-2"></i></span
-                >2/16
-              </td>
-              <td>9.34 s</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>
-          Llama never called a tool through this provider. Its two passes were
-          clarification questions. The grader marked 19 final answers incomplete
-          and flagged one for an extra claim. All 48 requests completed.
-        </p>
-        <p>
-          My checker cost me a correct answer overall. It fixed three drafts and
-          got in the way of four others. Twice, Qwen3 put MSFT on one line and
-          the correct share count on the next. My code couldn’t put the two
-          together.
-        </p>
-        <p>
-          The flagged answer is worth a look. I asked for just the brokerage
-          balance. Qwen3 gave me the right number ($106.25), then added that I
-          owned five shares of Apple. Also true. I kept the failing grade
-          because I’d asked for the balance alone.
-        </p>
-        <p>
-          Compare a separate run without tools to the raw draft, verification
-          decision and saved answer. Open the evidence to check the numbers and
-          token counts yourself.
-        </p>
-        <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-agent-lab.html#models"
-            >Compare the recordings →</a
-          >
-          <a href="/assets/downloads/ghostfolio-rc4-evidence.zip" download
-            >Trial records (ZIP)</a
-          >
-          <a href="/assets/evidence/ghostfolio-rc4.json" download
-            >Score breakdown (JSON)</a
-          >
-        </div>
-        <h3>A literal “null” made it through</h3>
-        <p>
-          When I asked for my total portfolio value, Qwen4 supplied the word
-          <code>null</code> as the account ID. The app asked which account I
-          meant. I hadn’t asked about any one account. I changed the app to make
-          a fresh lookup when the question clearly specifies the whole
-          portfolio. An ambiguous selection still requires clarification.
-        </p>
-        <p>
-          I reran the three affected control questions on all three models.
-          Qwen4 sent the same <code>null</code> argument again. This time the
-          app looked up the portfolio and returned $30,000. The follow-up
-          matched the key on 7 of 9 attempts. The 48 attempts above are from the
-          frozen build before that fix. I haven’t counted the retest as new
-          held-out evidence.
-        </p>
-        <p>
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c471ea7c84ec41492533d34deb40b820ccefe763/docs/evaluations/rc4/REPORT.md"
-            >Method, limits and results by model</a
-          >
-          ·
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/tree/23e32a041b7cf7358ce6789acf1b311ede0e318b"
-            >Tested source</a
-          >
-          ·
-          <a
-            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c471ea7c84ec41492533d34deb40b820ccefe763/docs/OPERATIONS.md"
-            >Data handling and reliability</a
-          >
-        </p>
-      </section>
       <section id="results" aria-labelledby="results-title">
         <p class="gf-label">Earlier RC3 evaluation · December 2026</p>
         <h2 id="results-title">What happens when the account is missing?</h2>
@@ -382,7 +394,7 @@
       <section id="download" class="gf-install">
         <h2>Run the app locally</h2>
         <p>
-          Download and unzip RC4. With Docker and Compose 2.24 or later
+          Download and unzip RC5. With Docker and Compose 2.24 or later
           installed, open a terminal in the extracted folder and run
         </p>
         <pre><code>docker compose up --build</code></pre>
@@ -399,11 +411,11 @@
           the cloud study.
         </p>
         <div class="replay-links">
-          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip" download
-            >Download RC4 (ZIP)</a
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip" download
+            >Download RC5 (ZIP)</a
           >
           <a
-            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip.sha256"
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.5.zip.sha256"
             download
             >SHA-256 checksum</a
           >
@@ -419,6 +431,37 @@
       </section>
       <section class="case-download">
         <h2>Earlier experiments</h2>
+        <p>
+          RC4 matched 28 of 48 answers on the 16 questions originally held out
+          for each of three models. Including the known controls and scope
+          retest brings the baseline to 46 of 75.
+          <a
+            href="/assets/downloads/ghostfolio-agent-lab.html?version=rc4#models"
+            >Inspect RC4 first</a
+          >
+          or
+          <a
+            href="https://github.com/Tanner-Eischen/ghostfolio-agent/blob/c471ea7c84ec41492533d34deb40b820ccefe763/docs/evaluations/rc4/REPORT.md"
+            >read the original report</a
+          >.
+        </p>
+        <p>
+          <a href="/assets/downloads/ghostfolio-rc4-evidence.zip" download
+            >RC4 trial records</a
+          >
+          ·
+          <a href="/assets/evidence/ghostfolio-rc4.json" download>RC4 scores</a>
+          ·
+          <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip" download
+            >Archived RC4 source</a
+          >
+          ·
+          <a
+            href="/assets/downloads/ghostfolio-agent-0.2.0-rc.4.zip.sha256"
+            download
+            >RC4 checksum</a
+          >
+        </p>
         <p>
           <a href="/assets/downloads/ghostfolio-agent-0.2.0-rc.3.zip" download
             >Archived RC3 source</a
